@@ -30,6 +30,7 @@ jobs:
         uses: cicirello/user-statistician@v1
         with:
           image-file: assets/raw-languages.svg
+          commit-and-push: false
           colors: dark-dimmed
           custom-title: LANGUAGE DISTRIBUTION
           hide-keys: general, contributions, repositories
@@ -41,6 +42,7 @@ jobs:
         uses: cicirello/user-statistician@v1
         with:
           image-file: assets/raw-contributions.svg
+          commit-and-push: false
           colors: dark-dimmed
           custom-title: CONTRIBUTION ACTIVITY
           hide-keys: general, languages, repositories
@@ -51,6 +53,7 @@ jobs:
         uses: cicirello/user-statistician@v1
         with:
           image-file: assets/raw-repositories.svg
+          commit-and-push: false
           colors: dark-dimmed
           custom-title: REPOSITORY OVERVIEW
           hide-keys: general, languages, contributions
