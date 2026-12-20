@@ -1,4 +1,4 @@
-name: Refresh GitHub profile statistics
+name: Refresh GitHub profile analytics
 
 on:
   schedule:
@@ -7,8 +7,9 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/profile-metrics.yml'
-      - 'README.md'
+      - ".github/workflows/profile-metrics.yml"
+      - "scripts/render-profile-stats.py"
+      - "README.md"
 
 permissions:
   contents: write
@@ -25,10 +26,10 @@ jobs:
       - name: Checkout profile repository
         uses: actions/checkout@v4
 
-      - name: Generate language distribution
+      - name: Generate raw language data
         uses: cicirello/user-statistician@v1
         with:
-          image-file: assets/github-languages.svg
+          image-file: assets/raw-languages.svg
           colors: dark-dimmed
           custom-title: LANGUAGE DISTRIBUTION
           hide-keys: general, contributions, repositories
@@ -36,22 +37,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate contribution statistics
+      - name: Generate raw contribution data
         uses: cicirello/user-statistician@v1
         with:
-          image-file: assets/github-contributions.svg
+          image-file: assets/raw-contributions.svg
           colors: dark-dimmed
           custom-title: CONTRIBUTION ACTIVITY
           hide-keys: general, languages, repositories
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate repository statistics
+      - name: Generate raw repository data
         uses: cicirello/user-statistician@v1
         with:
-          image-file: assets/github-repositories.svg
+          image-file: assets/raw-repositories.svg
           colors: dark-dimmed
           custom-title: REPOSITORY OVERVIEW
           hide-keys: general, languages, contributions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render shadcn-inspired cards
+        run: python scripts/render-profile-stats.py
+
+      - name: Commit refreshed analytics cards
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: refresh shadcn-style profile analytics"
+          file_pattern: "assets/*.svg"
