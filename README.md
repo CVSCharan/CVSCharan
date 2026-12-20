@@ -115,19 +115,19 @@ My foundation is in **TypeScript, JavaScript, React and Node.js**. I've also wor
   <sub>Three focused reports — no oversized all-in-one graphic.</sub>
 </div>
 
-### Contribution activity
-<p align="center">
-  <img src="./assets/github-contributions.svg" width="100%" alt="GitHub contribution statistics"/>
-</p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./assets/github-contributions.svg" width="100%" alt="Contribution activity: commits, pull requests and repositories contributed to"/>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./assets/github-languages.svg" width="100%" alt="Programming language distribution"/>
+    </td>
+  </tr>
+</table>
 
-### Language distribution
 <p align="center">
-  <img src="./assets/github-languages.svg" width="100%" alt="Programming language distribution across public repositories"/>
-</p>
-
-### Repository overview
-<p align="center">
-  <img src="./assets/github-repositories.svg" width="100%" alt="GitHub repository statistics"/>
+  <img src="./assets/github-repositories.svg" width="68%" alt="Repository overview: total repositories, non-forks, stars, forks and watchers"/>
 </p>
 
 <details>
