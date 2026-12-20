@@ -74,7 +74,7 @@ def language_card():
     <rect x="170" y="{y-9}" width="{bar_width:.1f}" height="5" rx="2.5" fill="#22d3ee"/>
     <text x="494" y="{y}" fill="#a1a1aa" font-size="10" text-anchor="end">{pct:.2f}%</text>""")
     body = '<g font-family="Inter,ui-sans-serif,system-ui,sans-serif">' + "".join(rows) + "</g>"
-    write_card("github-languages.svg", "What I build with", "02 / Language distribution", body, height=248)
+    write_card("github-languages.svg", "What I build with", "02 / Language distribution", body, height=270)
 
 def repository_card():
     items = svg_text("raw-repositories.svg")
