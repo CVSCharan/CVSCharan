@@ -1,80 +1,52 @@
-name: Refresh GitHub profile cards
+name: Refresh GitHub profile statistics
 
 on:
   schedule:
     - cron: "17 1 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/profile-metrics.yml"
-      - "README.md"
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-cards
+  group: profile-statistics
   cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v4
 
-      - name: Generate contribution calendar
-        uses: lowlighter/metrics@latest
+      - name: Generate language distribution
+        uses: cicirello/user-statistician@v1
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: CVSCharan
-          filename: assets/metrics-calendar.svg
-          base: ""
-          config_theme: github_dark
-          config_timezone: Asia/Kolkata
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          output_action: none
-          plugins_errors_fatal: yes
+          image-file: assets/github-languages.svg
+          colors: dark-dimmed
+          custom-title: LANGUAGE DISTRIBUTION
+          hide-keys: general, contributions, repositories
+          max-languages: 12
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate language breakdown
-        uses: lowlighter/metrics@latest
+      - name: Generate contribution statistics
+        uses: cicirello/user-statistician@v1
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: CVSCharan
-          filename: assets/metrics-languages.svg
-          base: ""
-          config_theme: github_dark
-          config_timezone: Asia/Kolkata
-          plugin_languages: yes
-          plugin_languages_indepth: yes
-          plugin_languages_limit: 8
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_analysis_timeout: 15
-          output_action: none
-          plugins_errors_fatal: yes
+          image-file: assets/github-contributions.svg
+          colors: dark-dimmed
+          custom-title: CONTRIBUTION ACTIVITY
+          hide-keys: general, languages, repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate recent activity
-        uses: lowlighter/metrics@latest
+      - name: Generate repository statistics
+        uses: cicirello/user-statistician@v1
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: CVSCharan
-          filename: assets/metrics-activity.svg
-          base: ""
-          config_theme: github_dark
-          config_timezone: Asia/Kolkata
-          plugin_activity: yes
-          plugin_activity_limit: 8
-          plugin_activity_days: 30
-          plugin_activity_timestamps: yes
-          plugin_activity_filter: push, issue, pr, release, fork, review, ref/create
-          output_action: none
-          plugins_errors_fatal: yes
-
-      - name: Publish generated cards
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: refresh profile metric cards"
-          file_pattern: "assets/*.svg"
+          image-file: assets/github-repositories.svg
+          colors: dark-dimmed
+          custom-title: REPOSITORY OVERVIEW
+          hide-keys: general, languages, contributions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
