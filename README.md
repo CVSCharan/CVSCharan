@@ -112,20 +112,29 @@ My foundation is in **TypeScript, JavaScript, React and Node.js**. I've also wor
 
 <div align="center">
   <h3>Consistency is built one commit at a time.</h3>
-  <sub>Contribution rhythm · commit activity · language distribution · repository signals</sub>
-  <br/><br/>
-  <img src="./github-metrics.svg" width="100%" alt="GitHub contribution calendar, activity and language metrics"/>
+  <sub>Three focused reports — no oversized all-in-one graphic.</sub>
 </div>
+
+### Contribution activity
+<p align="center">
+  <img src="./assets/github-contributions.svg" width="100%" alt="GitHub contribution statistics"/>
+</p>
+
+### Language distribution
+<p align="center">
+  <img src="./assets/github-languages.svg" width="100%" alt="Programming language distribution across public repositories"/>
+</p>
+
+### Repository overview
+<p align="center">
+  <img src="./assets/github-repositories.svg" width="100%" alt="GitHub repository statistics"/>
+</p>
 
 <details>
   <summary><strong>How to read these numbers</strong></summary>
   <br/>
-  GitHub contribution activity is a useful signal of public work, not a measure of engineering quality. Language statistics depend on repository visibility and GitHub's language detection. A separate local audit scanned 300 of my 333 non-fork repositories and detected 24 languages; TypeScript accounted for 88.9% of detected language bytes in that sample.
+  These reports are generated from GitHub's public account data. Contribution activity is a signal of public work, not a measure of engineering quality. A separate local audit scanned 300 of my 333 non-fork repositories and detected 24 languages; TypeScript accounted for 88.9% of detected language bytes in that sample. The scan did not include the remaining 33 repositories.
 </details>
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/CVSCharan/CVSCharan/output/github-contribution-grid-snake-dark.svg" alt="Animated contribution graph"/>
-</div>
 
 ---
 
