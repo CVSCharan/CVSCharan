@@ -1,132 +1,161 @@
-<!--
-  CVS CHARAN — GitHub Profile README
-  Keep this file in the CVSCharan/CVSCharan repository.
--->
+<!-- CVS CHARAN | Profile README -->
 
 <div align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=venom&height=220&color=0:09090b,45:172554,100:0891b2&text=CVS%20CHARAN&fontColor=ffffff&fontSize=58&fontAlignY=42&desc=ENGINEERING%20%7C%20AI%20%7C%20SYSTEMS&descAlignY=63&descSize=16&animation=fadeIn"
-    width="100%"
-    alt="CVS CHARAN — Engineering, AI, Systems"
-  />
 
-  <br/>
+# CVS CHARAN
 
-  <a href="https://charan-cvs.dev">
-    <img src="https://img.shields.io/badge/PORTFOLIO-0891B2?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/>
-  </a>
-  <a href="https://www.linkedin.com/in/charan-cvs/">
-    <img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="mailto:charan.cvs@gmail.com">
-    <img src="https://img.shields.io/badge/LET'S_TALK-18181B?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-  <br/><br/>
-  <img src="https://komarev.com/ghpvc/?username=CVSCharan&style=flat-square&color=0891b2&label=PROFILE+VIEWS" alt="Profile views"/>
-</div>
+### Software Engineer · Full-stack · AI & Backend Systems
+
+Building products, developer tools and infrastructure — from the interface to the systems behind it.
+
+[**Portfolio**](https://charan-cvs.dev) &nbsp;·&nbsp; [**LinkedIn**](https://www.linkedin.com/in/charan-cvs/) &nbsp;·&nbsp; [**Email**](mailto:charan.cvs@gmail.com)
 
 <br/>
 
-<div align="center">
-
-### I like turning complicated ideas into software that actually works.
-
-**Full-stack development · Backend engineering · AI infrastructure · Data systems**
+<img src="https://komarev.com/ghpvc/?username=CVSCharan&label=PROFILE%20VIEWS&color=0e7490&style=flat" alt="Profile views" />
 
 </div>
 
 ---
 
-## `whoami`
+## 01 / About
 
-I'm **CVS CHARAN** — a developer who enjoys working where product engineering meets systems thinking.
+I’m a software engineer who enjoys turning complex requirements into dependable products. My core stack is **TypeScript, JavaScript and React**, with hands-on work across backend services, data platforms and cloud infrastructure.
 
-My day-to-day comfort zone is **TypeScript / JavaScript**: building interfaces, APIs, and the glue that connects services. Lately, a lot of my curiosity has moved toward **AI infrastructure** — model gateways, orchestration, developer tooling, and the engineering around reliable AI applications.
+Recently, I’ve been spending more time on **AI infrastructure and developer platforms** — model routing, orchestration, observability and the engineering needed to make AI applications useful in production.
 
-I've also worked across data platforms and analytics, and I'm currently exploring native desktop development with **C++, Qt, and QML**.
+I also work with Python and data engineering, and I’m exploring native desktop development with C++, Qt and QML.
 
-```text
-FOCUS       Full-stack products      Backend systems
-BUILDING    AI tools & infrastructure  Developer platforms
-TOOLBOX     TypeScript · JavaScript · Python · Go
-ALSO        Data engineering · C++ / Qt · Cloud
-MINDSET     Understand the system. Build the thing. Improve it.
+```yaml
+currently:
+  building: AI infrastructure | backend services | product experiences
+  strongest_with: TypeScript, JavaScript, React, Node.js
+  working_across: Python, PostgreSQL, cloud, data platforms
+  exploring: C++ | Qt | QML
 ```
 
-## ⚡ What I'm building
+## 02 / Selected work
 
-<div align="center">
-  <a href="https://github.com/CVSCharan/orp-gateway">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=CVSCharan&repo=orp-gateway&theme=github_dark&hide_border=true" alt="ORP Gateway repository card"/>
-  </a>
-  <a href="https://github.com/CVSCharan/orp-cloud">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=CVSCharan&repo=orp-cloud&theme=github_dark&hide_border=true" alt="ORP Cloud repository card"/>
-  </a>
-  <a href="https://github.com/CVSCharan/opscopilot">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=CVSCharan&repo=opscopilot&theme=github_dark&hide_border=true" alt="OpsCopilot repository card"/>
-  </a>
-  <a href="https://github.com/CVSCharan/otp-service">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=CVSCharan&repo=otp-service&theme=github_dark&hide_border=true" alt="OTP Service repository card"/>
-  </a>
-</div>
+<table>
+<tr>
+<td width="50%" valign="top">
 
-| Project | The interesting bit |
-|:--|:--|
-| [ORP Gateway](https://github.com/CVSCharan/orp-gateway) | Local-first AI gateway, model routing, and request orchestration. |
-| [ORP Cloud](https://github.com/CVSCharan/orp-cloud) | Cloud companion for AI development, identity, and usage management. |
-| [OpsCopilot](https://github.com/CVSCharan/opscopilot) | An active developer-tooling project. |
-| [OTP Service](https://github.com/CVSCharan/otp-service) | Backend service built with Go. |
-| [Activity Tracker Desktop](https://github.com/CVSCharan/activity-tracker-desktop-cpp) | Native desktop exploration with C++, Qt, and QML. |
-| [Portfolio V5](https://github.com/CVSCharan/portfolio-v5) | My personal web presence. |
+### [ORP Gateway ↗](https://github.com/CVSCharan/orp-gateway)
+
+A local-first AI gateway focused on model routing, request orchestration and a reliable developer workflow.
+
+**Focus:** AI infrastructure · API design · observability
+
+</td>
+<td width="50%" valign="top">
+
+### [ORP Cloud ↗](https://github.com/CVSCharan/orp-cloud)
+
+The cloud companion to ORP, exploring identity, usage controls and a developer-facing control plane.
+
+**Focus:** platform engineering · identity · cloud
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [OpsCopilot ↗](https://github.com/CVSCharan/opscopilot)
+
+An active project in my developer-tooling portfolio.
+
+**Focus:** product engineering · automation
+
+</td>
+<td width="50%" valign="top">
+
+### [OTP Service ↗](https://github.com/CVSCharan/otp-service)
+
+A backend service built with Go.
+
+**Focus:** Go · backend engineering
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [Activity Tracker Desktop ↗](https://github.com/CVSCharan/activity-tracker-desktop-cpp)
+
+A native desktop application exploration using C++, Qt and QML.
+
+**Focus:** C++ · Qt · desktop engineering
+
+</td>
+<td width="50%" valign="top">
+
+### [AI Trading Monolith ↗](https://github.com/CVSCharan/ai-trading-monolith)
+
+An active repository in my trading-systems exploration.
+
+**Focus:** system design · application engineering
+
+</td>
+</tr>
+</table>
 
 <details>
-  <summary><b>More experiments & builds</b></summary>
-  <br/>
-  <a href="https://github.com/CVSCharan/ai-trading-monolith">AI Trading Monolith</a> ·
-  <a href="https://github.com/CVSCharan/lead-forge-web">Lead Forge Web</a> ·
-  <a href="https://github.com/CVSCharan/lead-forge-engine">Lead Forge Engine</a> ·
-  <a href="https://github.com/CVSCharan/signal-scout">Signal Scout</a> ·
-  <a href="https://github.com/CVSCharan/devpulse">DevPulse</a> ·
-  <a href="https://github.com/CVSCharan/specforge">SpecForge</a> ·
-  <a href="https://github.com/CVSCharan/ott-monolith">OTT Monolith</a> ·
-  <a href="https://github.com/CVSCharan/swamyshotfoods-pwa">Swamy Shot Foods PWA</a> ·
-  <a href="https://github.com/CVSCharan/swamyshotfoods-api">Swamy Shot Foods API</a>
+<summary><b>More projects and experiments</b></summary>
+
+- [Lead Forge Web](https://github.com/CVSCharan/lead-forge-web) · [Lead Forge Engine](https://github.com/CVSCharan/lead-forge-engine)
+- [Signal Scout](https://github.com/CVSCharan/signal-scout) · [DevPulse](https://github.com/CVSCharan/devpulse) · [SpecForge](https://github.com/CVSCharan/specforge)
+- [OTT Monolith](https://github.com/CVSCharan/ott-monolith)
+- [Swamy Shot Foods PWA](https://github.com/CVSCharan/swamyshotfoods-pwa) · [API](https://github.com/CVSCharan/swamyshotfoods-api)
+- [Portfolio V5](https://github.com/CVSCharan/portfolio-v5)
+
 </details>
 
-*Some are active builds, some are experiments, and some are works in progress.*
-
-## 🧰 My toolbox
+## 03 / Technology
 
 <div align="center">
-  <br/>
-  <img src="https://skillicons.dev/icons?i=ts,js,python,go,react,nextjs,nodejs,express,fastapi,postgres,mongodb,redis,docker,kubernetes,azure,git,github,cpp,qt&perline=10&theme=dark" alt="TypeScript, JavaScript, Python, Go, React, Next.js, Node.js, Express, FastAPI, PostgreSQL, MongoDB, Redis, Docker, Kubernetes, Azure, Git, GitHub, C++ and Qt"/>
-  <br/><br/>
+
+<img src="https://skillicons.dev/icons?i=ts,js,python,go,react,nextjs,nodejs,express,fastapi,postgres,mongodb,redis,docker,kubernetes,azure,git,github,cpp,qt&perline=10&theme=dark" alt="Technology stack" />
+
 </div>
 
-| Area | Tools & technologies |
+| Discipline | Tools |
 |:--|:--|
-| **Languages** | TypeScript, JavaScript, Python, Go; exploring C++ |
-| **Frontend** | React, Next.js, React Native, CSS |
-| **Backend** | Node.js, Express, FastAPI, REST APIs |
-| **Data** | PostgreSQL, MongoDB, Redis, Snowflake, PySpark, Azure Databricks |
-| **AI** | LLM integrations, model routing, RAG, vector search |
-| **Infrastructure** | Docker, Kubernetes, Azure, CI/CD |
-| **Desktop** | Qt, QML, CMake |
+| **Languages** | TypeScript · JavaScript · Python · Go · C++ |
+| **Frontend** | React · Next.js · React Native |
+| **Backend** | Node.js · Express · FastAPI · REST APIs |
+| **Data** | PostgreSQL · MongoDB · Redis · Snowflake · PySpark · Databricks |
+| **AI engineering** | LLM integrations · model routing · RAG · vector search |
+| **Cloud & delivery** | Azure · Docker · Kubernetes · CI/CD |
+| **Desktop** | Qt · QML · CMake |
 
-## 📊 GitHub activity & consistency
+## 04 / GitHub signal
+
+I care more about sustained, meaningful work than chasing a contribution streak. This live report tracks my public GitHub activity, coding patterns, language mix and contribution calendar.
 
 <div align="center">
-  <img src="./github-metrics.svg" alt="CVS CHARAN GitHub metrics: contribution calendar, activity, coding habits, and language breakdown" width="100%"/>
+
+<img src="./github-metrics.svg" alt="GitHub activity, consistency, languages and contribution calendar for CVS CHARAN" width="100%" />
+
 </div>
 
-<sub>Automatically refreshed by GitHub Actions. The contribution calendar shows activity across the year; coding-habit charts summarize recent public GitHub events. These are activity indicators, not a measure of code quality.</sub>
+<sub>Generated by GitHub Actions and stored in this repository. Activity charts reflect GitHub events and are indicators of consistency, not a measure of code quality.</sub>
 
+### Repository snapshot
+
+Based on a local audit of my **300 most recently pushed non-fork repositories** (out of 333 non-fork repositories; the remaining 33 were not included in that scan):
+
+| Repositories scanned | Languages detected | TypeScript repositories |
+|:--:|:--:|:--:|
+| **300** | **24** | **202** |
+
+TypeScript represents **88.9% of detected language bytes** in that 300-repository sample. This is a sample-based snapshot, not a complete account-wide language census.
 
 ---
 
 <div align="center">
-  <h3>Build boldly. Learn relentlessly. Ship thoughtfully.</h3>
-  <sub>Thanks for stopping by — have a look around my repositories.</sub>
-  <br/><br/>
-  <img src="https://capsule-render.vercel.app/api?type=rect&height=8&section=footer&color=0:09090b,50:0891b2,100:1d4ed8" width="100%" alt=""/>
+
+**Build with intent. Keep learning. Ship useful things.**
+
+[charan-cvs.dev](https://charan-cvs.dev) &nbsp;·&nbsp; [GitHub](https://github.com/CVSCharan) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/charan-cvs/)
+
 </div>
