@@ -113,16 +113,14 @@ MINDSET     Understand the system. Build the thing. Improve it.
 | **Infrastructure** | Docker, Kubernetes, Azure, CI/CD |
 | **Desktop** | Qt, QML, CMake |
 
-## 📈 The GitHub side of things
+## 📊 GitHub activity & consistency
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=CVSCharan&show_icons=true&hide_border=true&bg_color=0d1117&title_color=38bdf8&icon_color=38bdf8&text_color=c9d1d9&rank_icon=github" alt="CVS CHARAN GitHub statistics"/>
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=CVSCharan&layout=compact&langs_count=8&hide_border=true&bg_color=0d1117&title_color=38bdf8&text_color=c9d1d9" alt="Most used languages"/>
+  <img src="./github-metrics.svg" alt="CVS CHARAN GitHub metrics: contribution calendar, activity, coding habits, and language breakdown" width="100%"/>
 </div>
 
-<div align="center">
-  <img width="96%" src="https://github-readme-activity-graph.vercel.app/graph?username=CVSCharan&bg_color=0d1117&color=c9d1d9&line=0891b2&point=38bdf8&area=true&hide_border=true" alt="Contribution activity graph"/>
-</div>
+<sub>Automatically refreshed by GitHub Actions. The contribution calendar shows activity across the year; coding-habit charts summarize recent public GitHub events. These are activity indicators, not a measure of code quality.</sub>
+
 
 ---
 
