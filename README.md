@@ -110,31 +110,15 @@ My foundation is in **TypeScript, JavaScript, React and Node.js**. I've also wor
 
 ## `04` &nbsp; / &nbsp; THE ACTIVITY
 
-<div align="center">
-  <h3>Consistency is built one commit at a time.</h3>
-  <sub>Three focused reports — no oversized all-in-one graphic.</sub>
-</div>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./assets/github-contributions.svg" width="100%" alt="Contribution activity: commits, pull requests and repositories contributed to"/>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./assets/github-languages.svg" width="100%" alt="Programming language distribution"/>
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <img src="./assets/github-repositories.svg" width="68%" alt="Repository overview: total repositories, non-forks, stars, forks and watchers"/>
+  <img src="./assets/github-contributions.svg" width="49%" alt="Contribution activity over the past year"/>
+  &nbsp;
+  <img src="./assets/github-languages.svg" width="49%" alt="Language distribution across public repositories"/>
 </p>
 
-<details>
-  <summary><strong>How to read these numbers</strong></summary>
-  <br/>
-  These reports are generated from GitHub's public account data. Contribution activity is a signal of public work, not a measure of engineering quality. A separate local audit scanned 300 of my 333 non-fork repositories and detected 24 languages; TypeScript accounted for 88.9% of detected language bytes in that sample. The scan did not include the remaining 33 repositories.
-</details>
+<p align="center">
+  <img src="./assets/github-repositories.svg" width="520" alt="GitHub repository footprint"/>
+</p>
 
 ---
 
