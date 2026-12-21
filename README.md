@@ -1,231 +1,202 @@
-<!-- CVS CHARAN | profile README -->
+<!-- CVS CHARAN · ENGINEERING PORTFOLIO -->
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09090B,45:164E63,100:0E7490&height=220&section=header&text=CVS%20CHARAN&fontSize=58&fontColor=F8FAFC&fontAlignY=38&desc=FULL-STACK%20ENGINEERING%20%E2%80%A2%20BACKEND%20SYSTEMS%20%E2%80%A2%20AI%20TOOLS&descAlignY=60&descSize=14&animation=fadeIn" width="100%" alt="CVS CHARAN — Full-stack engineering, backend systems and AI tools" />
-  <p>
-    <a href="https://charan-cvs.dev"><img src="https://img.shields.io/badge/Portfolio-Visit%20my%20work-0E7490?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-    <a href="https://www.linkedin.com/in/charan-cvs/"><img src="https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-    <a href="mailto:charan.cvs@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20hello-52525B?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  </p>
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&duration=2800&pause=900&color=67E8F9&center=true&vCenter=true&width=760&lines=I+like+building+software+that+does+useful+work.;From+data+pipelines+to+full-stack+products.;Currently+exploring+AI+infrastructure+and+developer+tools." alt="A little about what I build" />
+  <img src="./assets/hero.svg" width="100%" alt="CVS CHARAN — Full-stack engineer building products, backend systems and AI tooling" />
+  <br/>
+  <a href="https://charan-cvs.dev"><img src="https://img.shields.io/badge/PORTFOLIO-charan--cvs.dev-0e7490?style=for-the-badge&labelColor=09090b" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/charan-cvs/"><img src="https://img.shields.io/badge/LINKEDIN-connect-2563eb?style=for-the-badge&labelColor=09090b" alt="LinkedIn"/></a>
+  <a href="mailto:charan.cvs@gmail.com"><img src="https://img.shields.io/badge/EMAIL-say_hello-52525b?style=for-the-badge&labelColor=09090b" alt="Email"/></a>
+</div>
+
+<br/>
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1000&color=67E8F9&center=true&vCenter=true&width=760&lines=I+build+things+that+make+work+easier.;From+product+interfaces+to+the+systems+behind+them.;Currently+deepening+my+work+in+AI+infrastructure+and+agents." alt="Rotating engineering interests"/>
 </div>
 
 ---
 
-## Hey, I'm Charan 👋
+## A little about me
 
-I build software across the stack — from the interface people use to the APIs, data and infrastructure behind it.
+I'm CVS Charan. I enjoy taking an idea from a rough problem statement to something people can actually use — the interface, the API, the data model and the bits that keep it running.
 
-**My usual toolkit:** TypeScript · JavaScript · React · Node.js  
-**Also worked with:** Python · Go · SQL · Azure · Databricks · Snowflake  
-**Currently curious about:** AI infrastructure · model routing · agent workflows · observability
+My foundation is in **TypeScript, JavaScript, React and backend development**, with hands-on experience across **Python, data platforms and cloud workflows**. Lately, a lot of my curiosity has moved toward AI infrastructure: model gateways, agent tools, workflow automation and observability.
 
-A few things you'll notice in my work:
+- I prefer building and testing over collecting tools.
+- I care about secure defaults, clear boundaries and useful documentation.
+- I like systems that are understandable six months after they ship.
 
-- I like understanding a problem before reaching for a framework.
-- I care about clean APIs, secure defaults and maintainable code.
-- I enjoy turning repetitive work into small, useful tools.
-- I learn best by building, testing and iterating on real projects.
+## What I like building
 
-## What I build
+<div align="center">
+  <img src="./assets/engineering-map.svg" width="100%" alt="Engineering map connecting product engineering, backend systems, data and AI infrastructure"/>
+</div>
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>01 · Product engineering</h3>
-      <p>Web apps, dashboards and mobile experiences that are practical to use and maintain.</p>
-      <sub>React · Next.js · TypeScript · React Native</sub>
-    </td>
-    <td width="33%" valign="top">
-      <h3>02 · Backend systems</h3>
-      <p>APIs, authentication, data models, background jobs and service integrations.</p>
-      <sub>Node.js · Bun · FastAPI · Go · PostgreSQL</sub>
-    </td>
-    <td width="33%" valign="top">
-      <h3>03 · Data & AI tooling</h3>
-      <p>Data workflows, model gateways, agent tools and developer-focused automation.</p>
-      <sub>Python · Databricks · Snowflake · MCP · OpenTelemetry</sub>
-    </td>
-  </tr>
-</table>
+## Selected work
 
-## Selected projects
-
-*The projects below show the areas I enjoy working in — product development, backend design, automation and AI tooling.*
+A few repositories that show the kind of problems I like working on.
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/CVSCharan/orp-gateway">◈ ORP Gateway</a></h3>
-      <sub>LOCAL AI GATEWAY · OPEN SOURCE</sub>
-      <p>Routes AI requests across models and gives developers a local workspace to manage usage, costs and guardrails.</p>
-      <p><strong>Highlights</strong></p>
-      <ul>
-        <li>Primary/fallback model routing</li>
-        <li>Local usage ledger and budget controls</li>
-        <li>MCP tools and IDE integrations</li>
-      </ul>
-      <code>Python</code> <code>FastAPI</code> <code>SQLite</code> <code>OpenTelemetry</code>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/CVSCharan/orp-cloud">◈ ORP Cloud</a></h3>
-      <sub>MULTI-TENANT AI CONTROL PLANE</sub>
-      <p>Cloud-side control for provider credentials, model usage and repository-based developer workflows.</p>
-      <p><strong>Highlights</strong></p>
-      <ul>
-        <li>Encrypted BYOK credential vault</li>
-        <li>Usage metering and fallback routing</li>
-        <li>Remote MCP and sandbox job queue</li>
-      </ul>
-      <code>TypeScript</code> <code>Bun</code> <code>PostgreSQL</code> <code>MCP</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/CVSCharan/opscopilot">◈ OpsCopilot</a></h3>
-      <sub>AI OPERATIONS AGENT</sub>
-      <p>An operations assistant that searches runbook knowledge and drafts action proposals, with a human approval gate before execution.</p>
-      <p><strong>Highlights</strong></p>
-      <ul>
-        <li>SQLite-backed knowledge lookup</li>
-        <li>Human-in-the-loop action approval</li>
-        <li>Audit log and optional MCP tools</li>
-      </ul>
-      <code>Python</code> <code>Google ADK</code> <code>SQLite</code> <code>MCP</code>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/CVSCharan/otp-service">◈ OTP Service</a></h3>
-      <sub>SELF-HOSTED AUTHENTICATION GATEWAY</sub>
-      <p>A hardened OTP gateway with an admin control plane for SMS/email verification and operational visibility.</p>
-      <p><strong>Highlights</strong></p>
-      <ul>
-        <li>Atomic rate limits and hashed OTP storage</li>
-        <li>Provider failover and audit logging</li>
-        <li>Admin API and monitoring stack</li>
-      </ul>
-      <code>Go</code> <code>Redis</code> <code>PostgreSQL</code> <code>React</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/CVSCharan/ai-trading-monolith">◈ AI Trading Monolith</a></h3>
-      <sub>QUANTITATIVE TRADING PLATFORM</sub>
-      <p>A multi-broker trading platform with strategy research, a web app and a separately managed execution engine.</p>
-      <p><strong>Highlights</strong></p>
-      <ul>
-        <li>Broker adapters and market data feeds</li>
-        <li>Backtesting and strategy engine</li>
-        <li>Risk limits, audit trails and kill switch</li>
-      </ul>
-      <code>TypeScript</code> <code>Bun</code> <code>React</code> <code>PostgreSQL</code>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp">◈ Activity Tracker</a></h3>
-      <sub>C++ / QT LEARNING PROJECT</sub>
-      <p>A small native desktop app built to learn the Qt object model and connect typed C++ data models to a QML interface.</p>
-      <p><strong>Highlights</strong></p>
-      <ul>
-        <li>QAbstractListModel and signals/slots</li>
-        <li>C++ and QML integration</li>
-        <li>Local JSON persistence</li>
-      </ul>
-      <code>C++17</code> <code>Qt 6</code> <code>QML</code> <code>CMake</code>
-    </td>
-  </tr>
+<tr>
+<td width="50%" valign="top">
+
+### ◈ [ORP Gateway](https://github.com/CVSCharan/orp-gateway)
+<sub>AI DEVELOPER INFRASTRUCTURE · OPEN SOURCE</sub>
+
+A local-first gateway for working with multiple AI providers without losing control of usage, routing or visibility.
+
+- Primary and fallback model routing
+- Local usage ledger and budget controls
+- MCP tools and IDE integrations
+- OpenTelemetry-oriented observability
+
+**Python** · **FastAPI** · **SQLite** · **OpenTelemetry**
+
+</td>
+<td width="50%" valign="top">
+
+### ◈ [ORP Cloud](https://github.com/CVSCharan/orp-cloud)
+<sub>MULTI-TENANT CONTROL PLANE</sub>
+
+The cloud companion exploring identity, provider credentials and developer-facing controls around AI workloads.
+
+- Encrypted BYOK credential handling
+- Usage metering and policy boundaries
+- PostgreSQL-backed tenant isolation
+- Remote MCP and sandbox job concepts
+
+**TypeScript** · **Bun** · **PostgreSQL** · **MCP**
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ◈ [OpsCopilot](https://github.com/CVSCharan/opscopilot)
+<sub>AI OPERATIONS ASSISTANT</sub>
+
+An operations assistant that searches runbook knowledge and prepares action proposals, with a human approval step before execution.
+
+- Runbook knowledge lookup
+- Human-in-the-loop action approval
+- Audit history and optional MCP tools
+
+**Python** · **Google ADK** · **SQLite** · **MCP**
+
+</td>
+<td width="50%" valign="top">
+
+### ◈ [OTP Service](https://github.com/CVSCharan/otp-service)
+<sub>AUTHENTICATION & SERVICE OPERATIONS</sub>
+
+A self-hosted OTP service focused on safer verification flows and operational visibility.
+
+- Hashed OTP storage and rate limits
+- Provider failover and audit logging
+- Admin API and monitoring surface
+
+**Go** · **Redis** · **PostgreSQL** · **React**
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ◈ [AI Trading Monolith](https://github.com/CVSCharan/ai-trading-monolith)
+<sub>TRADING SYSTEM ARCHITECTURE</sub>
+
+A multi-broker platform bringing strategy research, market data and execution concerns into a structured application.
+
+- Broker adapters and market data feeds
+- Backtesting and strategy engine
+- Risk limits, audit trails and kill switch
+
+**TypeScript** · **Bun** · **React** · **PostgreSQL**
+
+</td>
+<td width="50%" valign="top">
+
+### ◈ [Activity Tracker](https://github.com/CVSCharan/activity-tracker-desktop-cpp)
+<sub>NATIVE DESKTOP · LEARNING PROJECT</sub>
+
+A hands-on project for understanding Qt's object model and connecting typed C++ data models to a QML interface.
+
+- QAbstractListModel and signals/slots
+- C++ and QML integration
+- Local JSON persistence
+
+**C++17** · **Qt 6** · **QML** · **CMake**
+
+</td>
+</tr>
 </table>
 
 <details>
-  <summary><strong>More projects & experiments</strong></summary>
-  <br/>
-  <a href="https://github.com/CVSCharan/lead-forge-web">Lead Forge Web</a> ·
-  <a href="https://github.com/CVSCharan/lead-forge-engine">Lead Forge Engine</a> ·
-  <a href="https://github.com/CVSCharan/signal-scout">Signal Scout</a> ·
-  <a href="https://github.com/CVSCharan/devpulse">DevPulse</a> ·
-  <a href="https://github.com/CVSCharan/specforge">SpecForge</a> ·
-  <a href="https://github.com/CVSCharan/ott-monolith">OTT Monolith</a> ·
-  <a href="https://github.com/CVSCharan/portfolio-v5">Portfolio V5</a> ·
-  <a href="https://github.com/CVSCharan?tab=repositories">All repositories</a>
-</details>
+<summary><strong>More experiments and product work</strong></summary>
 
-## The tools I work with
+[Lead Forge Web](https://github.com/CVSCharan/lead-forge-web) · [Lead Forge Engine](https://github.com/CVSCharan/lead-forge-engine) · [Signal Scout](https://github.com/CVSCharan/signal-scout) · [DevPulse](https://github.com/CVSCharan/devpulse) · [SpecForge](https://github.com/CVSCharan/specforge) · [OTT Monolith](https://github.com/CVSCharan/ott-monolith) · [Portfolio V5](https://github.com/CVSCharan/portfolio-v5) · [All repositories](https://github.com/CVSCharan?tab=repositories)
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,python,go,cpp,react,nextjs,nodejs,fastapi,postgres,mongodb,redis,docker,azure,git,github&perline=8&theme=dark" alt="Core languages, frameworks, databases and tools" />
-</p>
-
-**PRODUCT DEVELOPMENT**  
-TypeScript · JavaScript · React · Next.js · React Native · Tailwind CSS
-
-**BACKEND & DATA**  
-Node.js · Bun · FastAPI · Go · PostgreSQL · MongoDB · Redis · Snowflake · PySpark · Databricks
-
-**AI & DEVELOPER INFRASTRUCTURE**  
-Google ADK · MCP · OpenTelemetry · model routing · LLM integrations · RAG
-
-**CLOUD & SYSTEMS**  
-Azure · Docker · Kubernetes · CI/CD · Qt · QML · CMake
-
----
-
-## What I'm learning lately
-
-A few things I'm exploring by building small experiments and applying them to real projects.
-
-**01 / Workflow automation**  
-[n8n](https://n8n.io) · Webhooks · Event-driven workflows · API integrations  
-*Learning where visual automation helps, and where core application logic should stay in code.*
-
-**02 / AI agents & tool use**  
-[OpenBot](https://github.com/CopilotKit/OpenBot) · Google ADK · MCP · AG-UI · Human-in-the-loop  
-*Exploring agent workspaces, tool permissions, approval steps and ways to connect agents to useful systems.*
-
-**03 / Reliable AI systems**  
-Model routing · OpenTelemetry · Usage tracking · Guardrails · Evaluation  
-*Making model-backed features easier to inspect, control and improve.*
-
-**04 / Systems & native development**  
-Docker · Caddy · Linux/VPS operations · C++ · Qt · QML  
-*Getting more comfortable with deployment boundaries, service isolation and native desktop development.*
-
-<details>
-  <summary><strong>How I like to build</strong></summary>
-  <br/>
-  - Understand the problem before choosing the tool.
-  - Keep permissions and security boundaries explicit.
-  - Prefer deterministic workflows for predictable tasks; use agents when decisions genuinely need context.
-  - Ship in small, testable steps and document the trade-offs.
 </details>
 
 ---
 
-## GitHub at a glance
+## My toolkit
 
-<p align="center">
-  <img src="./assets/github-calendar.svg" width="100%" alt="GitHub contribution calendar for the last 12 months, with daily activity and streak summary" />
-</p>
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=ts,js,python,go,cpp,react,nextjs,nodejs,fastapi,postgres,mongodb,redis,docker,azure,git,github&perline=8&theme=dark" alt="Languages and core engineering tools"/>
+</div>
 
-<p align="center">
-  <img src="./assets/github-streak.svg" width="49%" alt="Current contribution streak, longest streak and total contributions" />
-  <img src="./assets/github-languages.svg" width="49%" alt="Language distribution across public repositories" />
-</p>
+| AREA | TOOLS I USE |
+|:--|:--|
+| **Product** | TypeScript, JavaScript, React, Next.js, React Native |
+| **Backend** | Node.js, Bun, Express, FastAPI, Go, REST APIs |
+| **Data** | PostgreSQL, MongoDB, Redis, Snowflake, PySpark, Databricks |
+| **AI systems** | Google ADK, MCP, LLM integrations, model routing, OpenTelemetry |
+| **Cloud & delivery** | Azure, Docker, Kubernetes, CI/CD |
+| **Native** | C++, Qt, QML, CMake |
 
-<p align="center">
-  <img src="./assets/github-contributions.svg" width="49%" alt="Contribution activity metrics" />
-  <img src="./assets/github-repositories.svg" width="49%" alt="Repository overview" />
-</p>
-<p align="center">
-  <img src="./assets/github-languages.svg" width="49%" alt="Language distribution across public repositories" />
-  <img src="./assets/github-repositories.svg" width="49%" alt="Repository overview" />
-</p>
+## Currently exploring
+
+Not a list of buzzwords — these are areas I'm learning through prototypes, project work and documentation.
+
+<div align="center">
+  <img src="https://img.shields.io/badge/01-n8n%20%26%20workflow%20automation-ea4b71?style=for-the-badge&labelColor=09090b" alt="n8n workflow automation"/>
+  <img src="https://img.shields.io/badge/02-AI%20agents%20%26%20tool%20use-22d3ee?style=for-the-badge&labelColor=09090b" alt="AI agents and tool use"/>
+  <img src="https://img.shields.io/badge/03-MCP%20%26%20AG--UI-a78bfa?style=for-the-badge&labelColor=09090b" alt="MCP and AG-UI"/>
+  <img src="https://img.shields.io/badge/04-OpenBot%20%26%20agent%20workspaces-f59e0b?style=for-the-badge&labelColor=09090b" alt="OpenBot and agent workspaces"/>
+  <img src="https://img.shields.io/badge/05-OpenTelemetry%20%26%20AI%20observability-34d399?style=for-the-badge&labelColor=09090b" alt="OpenTelemetry and AI observability"/>
+  <img src="https://img.shields.io/badge/06-C%2B%2B%20%26%20Qt%2FQML-60a5fa?style=for-the-badge&labelColor=09090b" alt="C++ and Qt"/>
+</div>
+
+- **Workflow automation:** n8n, webhooks and event-driven integrations — learning where visual workflows help and where code is the better home for business logic.
+- **Agent systems:** OpenBot, Google ADK, MCP and AG-UI — exploring tool access, agent workspaces, approvals and human-in-the-loop patterns.
+- **Reliable AI:** model routing, tracing, usage controls and evaluation — making AI-backed features easier to inspect and operate.
+- **Systems:** Docker, Caddy, Linux/VPS operations and native C++/Qt development.
+
+## GitHub activity
+
+<div align="center">
+  <img src="./assets/github-calendar.svg" width="100%" alt="Contribution activity over the last twelve months"/>
+</div>
+
+<div align="center">
+  <img src="./assets/github-streak.svg" width="100%" alt="Current contribution streak, longest streak and total contributions"/>
+</div>
+
+<div align="center">
+  <img src="./assets/github-contributions.svg" width="49%" alt="Commit and pull request activity"/>
+  <img src="./assets/github-languages.svg" width="49%" alt="Language distribution across public repositories"/>
+</div>
 
 ---
 
 <div align="center">
-  <h3>Want to build something useful?</h3>
-  <p>I'm always glad to connect with people who enjoy solving real problems and making thoughtful software.</p>
-  <a href="https://charan-cvs.dev">Portfolio</a> ·
-  <a href="https://www.linkedin.com/in/charan-cvs/">LinkedIn</a> ·
-  <a href="mailto:charan.cvs@gmail.com">Email</a>
-  <br/><br/>
-  <sub>CVS CHARAN · India</sub>
+
+### Have an interesting problem to solve?
+
+I'm always happy to connect with people who enjoy building thoughtful software.
+
+[Portfolio](https://charan-cvs.dev) · [LinkedIn](https://www.linkedin.com/in/charan-cvs/) · [Email](mailto:charan.cvs@gmail.com)
+
+<sub>Built with curiosity, shipped one iteration at a time. · CVS CHARAN</sub>
+
 </div>
