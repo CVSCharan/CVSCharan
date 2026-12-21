@@ -110,24 +110,21 @@ My foundation is in **TypeScript, JavaScript, React and Node.js**. I've also wor
 
 ## `04` &nbsp; / &nbsp; THE ACTIVITY
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./assets/github-contributions.svg" width="100%" alt="Contribution activity — commits, pull requests and private contributions"/>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./assets/github-streak.svg" width="100%" alt="GitHub total contributions, current streak and longest streak"/>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./assets/github-languages.svg" width="100%" alt="Programming language distribution across public repositories"/>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./assets/github-repositories.svg" width="100%" alt="Repository totals, non-fork repositories, stars, forks and watchers"/>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="./assets/github-contributions.svg" width="100%" alt="Contribution activity — commits, pull requests and private contributions"/>
+</p>
+
+<p align="center">
+  <img src="./assets/github-streak.svg" width="100%" alt="Total contributions, current streak and longest streak"/>
+</p>
+
+<p align="center">
+  <img src="./assets/github-languages.svg" width="100%" alt="Programming language distribution across public repositories"/>
+</p>
+
+<p align="center">
+  <img src="./assets/github-repositories.svg" width="100%" alt="Repository totals, non-fork repositories, stars, forks and watchers"/>
+</p>
 
 ---
 
