@@ -172,11 +172,11 @@ Azure · Docker · Kubernetes · CI/CD · Qt · QML · CMake
 A few things I'm exploring by building small experiments and applying them to real projects.
 
 **01 / Workflow automation**  
-n8n · Webhooks · Event-driven workflows · API integrations  
+[n8n](https://n8n.io) · Webhooks · Event-driven workflows · API integrations  
 *Learning where visual automation helps, and where core application logic should stay in code.*
 
 **02 / AI agents & tool use**  
-OpenBot · Google ADK · MCP · AG-UI · Human-in-the-loop  
+[OpenBot](https://github.com/CopilotKit/OpenBot) · Google ADK · MCP · AG-UI · Human-in-the-loop  
 *Exploring agent workspaces, tool permissions, approval steps and ways to connect agents to useful systems.*
 
 **03 / Reliable AI systems**  
