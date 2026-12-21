@@ -147,46 +147,56 @@ A few things you'll notice in my work:
   <a href="https://github.com/CVSCharan?tab=repositories">All repositories</a>
 </details>
 
-## Tech stack
+## The tools I work with
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,python,go,cpp,react,nextjs,nodejs,express,fastapi,postgres,mongodb,redis,docker,kubernetes,azure,git,github,qt&perline=10&theme=dark" alt="Languages, frameworks, databases and developer tools" />
+  <img src="https://skillicons.dev/icons?i=ts,js,python,go,cpp,react,nextjs,nodejs,fastapi,postgres,mongodb,redis,docker,azure,git,github&perline=8&theme=dark" alt="Core languages, frameworks, databases and tools" />
 </p>
 
-| Focus | Tools I reach for |
-|:--|:--|
-| **Languages** | TypeScript · JavaScript · Python · Go · C++ |
-| **Frontend** | React · Next.js · React Native · HTML · CSS · Tailwind CSS |
-| **Backend** | Node.js · Express · Bun · FastAPI · REST APIs |
-| **Data** | PostgreSQL · MongoDB · Redis · SQLite · Snowflake · PySpark · Databricks |
-| **AI & automation** | LLM integrations · Model routing · Google ADK · MCP · RAG |
-| **Cloud & delivery** | Azure · Docker · Kubernetes · CI/CD · Vercel · Render |
-| **Desktop** | Qt · QML · CMake |
+**PRODUCT DEVELOPMENT**  
+TypeScript · JavaScript · React · Next.js · React Native · Tailwind CSS
 
-## On my workbench
+**BACKEND & DATA**  
+Node.js · Bun · FastAPI · Go · PostgreSQL · MongoDB · Redis · Snowflake · PySpark · Databricks
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Currently exploring</h3>
-      <ul>
-        <li>Model routing, AI gateways and usage governance</li>
-        <li>Agent workflows with explicit approval and audit trails</li>
-        <li>OpenTelemetry for AI and backend services</li>
-        <li>Native desktop development with C++ and Qt</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>How I like to work</h3>
-      <ul>
-        <li>Understand the problem first</li>
-        <li>Keep the architecture understandable</li>
-        <li>Ship in small, testable steps</li>
-        <li>Write down decisions and trade-offs</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+**AI & DEVELOPER INFRASTRUCTURE**  
+Google ADK · MCP · OpenTelemetry · model routing · LLM integrations · RAG
+
+**CLOUD & SYSTEMS**  
+Azure · Docker · Kubernetes · CI/CD · Qt · QML · CMake
+
+---
+
+## What I'm learning lately
+
+A few things I'm exploring by building small experiments and applying them to real projects.
+
+**01 / Workflow automation**  
+n8n · Webhooks · Event-driven workflows · API integrations  
+*Learning where visual automation helps, and where core application logic should stay in code.*
+
+**02 / AI agents & tool use**  
+OpenBot · Google ADK · MCP · AG-UI · Human-in-the-loop  
+*Exploring agent workspaces, tool permissions, approval steps and ways to connect agents to useful systems.*
+
+**03 / Reliable AI systems**  
+Model routing · OpenTelemetry · Usage tracking · Guardrails · Evaluation  
+*Making model-backed features easier to inspect, control and improve.*
+
+**04 / Systems & native development**  
+Docker · Caddy · Linux/VPS operations · C++ · Qt · QML  
+*Getting more comfortable with deployment boundaries, service isolation and native desktop development.*
+
+<details>
+  <summary><strong>How I like to build</strong></summary>
+  <br/>
+  - Understand the problem before choosing the tool.
+  - Keep permissions and security boundaries explicit.
+  - Prefer deterministic workflows for predictable tasks; use agents when decisions genuinely need context.
+  - Ship in small, testable steps and document the trade-offs.
+</details>
+
+---
 
 ## GitHub at a glance
 
