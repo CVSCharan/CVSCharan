@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/profile-metrics.yml"
       - "scripts/render-profile-stats.py"
+      - "scripts/generate-language-trends.py"
 
 permissions:
   contents: write
@@ -20,22 +21,10 @@ concurrency:
 jobs:
   stats:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v4
-
-      - name: Generate raw language data
-        uses: cicirello/user-statistician@v1
-        with:
-          image-file: assets/raw-languages.svg
-          commit-and-push: false
-          colors: dark-dimmed
-          custom-title: LANGUAGE DISTRIBUTION
-          hide-keys: general, contributions, repositories
-          max-languages: 12
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate raw contribution data
         uses: cicirello/user-statistician@v1
@@ -66,16 +55,21 @@ jobs:
           path: assets/raw-streak.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Generate language evolution graph
+        run: python scripts/generate-language-trends.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate contribution calendar
         run: python scripts/generate-contribution-calendar.py
         env:
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
 
-      - name: Render shadcn-inspired cards
+      - name: Render contribution and repository cards
         run: python scripts/render-profile-stats.py
 
-      - name: Commit refreshed analytics cards
+      - name: Commit refreshed analytics
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh shadcn-style profile analytics"
+          commit_message: "chore: refresh GitHub profile analytics"
           file_pattern: "assets/*.svg"
