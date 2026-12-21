@@ -19,7 +19,7 @@ def number_after(items, label, offset=1):
     except (ValueError, IndexError):
         return "—"
 
-def write_card(path, title, eyebrow, body, width=520, height=248):
+def write_card(path, title, eyebrow, body, width=520, height=260):
     content = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title)}">
   <rect x="0.75" y="0.75" width="{width-1.5}" height="{height-1.5}" rx="14" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
   <circle cx="25" cy="28" r="4" fill="#22d3ee"/>
@@ -45,14 +45,14 @@ def activity_card():
     <text x="202" y="112" fill="#fafafa" font-size="31" font-weight="700">{escape(prs_year)}</text>
     <text x="202" y="132" fill="#a1a1aa" font-size="11">Pull requests · past year</text>
     <text x="378" y="112" fill="#fafafa" font-size="31" font-weight="700">{escape(contributed)}</text>
-    <text x="378" y="132" fill="#a1a1aa" font-size="11">Repositories contributed to</text>
+    <text x="378" y="132" fill="#a1a1aa" font-size="11">Repos contributed to</text>
     <path d="M24 153 H496" stroke="#27272a"/>
     <text x="26" y="178" fill="#a1a1aa" font-size="11">All-time commits</text>
     <text x="494" y="178" fill="#e4e4e7" font-size="12" font-weight="600" text-anchor="end">{escape(commits_total)}</text>
     <text x="26" y="201" fill="#a1a1aa" font-size="11">Private contributions</text>
     <text x="494" y="201" fill="#e4e4e7" font-size="12" font-weight="600" text-anchor="end">{escape(private)}</text>
   </g>"""
-    write_card("github-contributions.svg", "A year of building", "01 / Contribution activity", body)
+    write_card("github-contributions.svg", "Contribution activity", "PAST 12 MONTHS", body)
 
 def language_card():
     items = svg_text("raw-languages.svg")
@@ -74,7 +74,7 @@ def language_card():
     <rect x="170" y="{y-9}" width="{bar_width:.1f}" height="5" rx="2.5" fill="#22d3ee"/>
     <text x="494" y="{y}" fill="#a1a1aa" font-size="10" text-anchor="end">{pct:.2f}%</text>""")
     body = '<g font-family="Inter,ui-sans-serif,system-ui,sans-serif">' + "".join(rows) + "</g>"
-    write_card("github-languages.svg", "What I build with", "02 / Language distribution", body, height=270)
+    write_card("github-languages.svg", "Language distribution", "PUBLIC REPOSITORIES", body, height=260)
 
 def repository_card():
     items = svg_text("raw-repositories.svg")
@@ -97,7 +97,7 @@ def repository_card():
     <text x="390" y="184" fill="#a1a1aa" font-size="11">Watched</text>
     <text x="494" y="184" fill="#e4e4e7" font-size="12" font-weight="600" text-anchor="end">{escape(watched)}</text>
   </g>"""
-    write_card("github-repositories.svg", "The repository footprint", "03 / Repository overview", body)
+    write_card("github-repositories.svg", "Repository footprint", "ACCOUNT OVERVIEW", body)
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
