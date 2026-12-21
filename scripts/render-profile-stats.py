@@ -29,6 +29,30 @@ def write_card(path, title, eyebrow, body, width=520, height=260):
 </svg>"""
     (ASSETS / path).write_text(content, encoding="utf-8")
 
+def streak_card():
+    items = svg_text("raw-streak.svg")
+    total = number_after(items, "Total Contributions", -1)
+    total_range = number_after(items, "Total Contributions", 1)
+    current_range = number_after(items, "Current Streak", 1)
+    current = number_after(items, "Current Streak", 2)
+    longest = number_after(items, "Longest Streak", -1)
+    longest_range = number_after(items, "Longest Streak", 1)
+    body = f"""
+  <g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+    <text x="26" y="116" fill="#fafafa" font-size="30" font-weight="700">{escape(total)}</text>
+    <text x="26" y="138" fill="#a1a1aa" font-size="11">Total contributions</text>
+    <text x="26" y="157" fill="#71717a" font-size="9">{escape(total_range)}</text>
+    <text x="260" y="116" fill="#22d3ee" font-size="30" font-weight="700" text-anchor="middle">{escape(current)}</text>
+    <text x="260" y="138" fill="#a1a1aa" font-size="11" text-anchor="middle">Current streak · days</text>
+    <text x="260" y="157" fill="#71717a" font-size="9" text-anchor="middle">{escape(current_range)}</text>
+    <text x="494" y="116" fill="#fafafa" font-size="30" font-weight="700" text-anchor="end">{escape(longest)}</text>
+    <text x="494" y="138" fill="#a1a1aa" font-size="11" text-anchor="end">Longest streak · days</text>
+    <text x="494" y="157" fill="#71717a" font-size="9" text-anchor="end">{escape(longest_range)}</text>
+    <path d="M24 184 H496" stroke="#27272a"/>
+    <text x="26" y="211" fill="#a1a1aa" font-size="10">Consistency is measured in daily contribution activity.</text>
+  </g>"""
+    write_card("github-streak.svg", "Streak & consistency", "CONTRIBUTION HISTORY", body)
+
 def activity_card():
     items = svg_text("raw-contributions.svg")
     commits_year = number_after(items, "Commits", 1)
@@ -72,7 +96,7 @@ def language_card():
     <rect x="170" y="{y-9}" width="{bar_width:.1f}" height="5" rx="2.5" fill="#22d3ee"/>
     <text x="494" y="{y}" fill="#a1a1aa" font-size="10" text-anchor="end">{pct:.2f}%</text>""")
     body = '<g font-family="Inter,ui-sans-serif,system-ui,sans-serif">' + "".join(rows) + "</g>"
-    write_card("github-languages.svg", "Language distribution", "PUBLIC REPOSITORIES", body, height=260)
+    write_card("github-languages.svg", "Language distribution", "PUBLIC REPOSITORIES", body)
 
 def repository_card():
     items = svg_text("raw-repositories.svg")
@@ -99,9 +123,10 @@ def repository_card():
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
-    for required in ("raw-contributions.svg", "raw-languages.svg", "raw-repositories.svg"):
+    for required in ("raw-contributions.svg", "raw-languages.svg", "raw-repositories.svg", "raw-streak.svg"):
         if not (ASSETS / required).exists():
             raise SystemExit(f"Missing generated source: {required}")
     activity_card()
+    streak_card()
     language_card()
     repository_card()
