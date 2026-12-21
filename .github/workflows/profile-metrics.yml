@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/profile-metrics.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-metrics.yml"
 
 permissions:
   contents: write
