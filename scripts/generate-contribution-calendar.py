@@ -89,7 +89,6 @@ def main():
         for week in weeks
         for item in week["contributionDays"]
     }
-    current_streak, longest_streak = streaks(days, today)
 
     cell = 11
     gap = 4
@@ -108,10 +107,10 @@ def main():
         '<text x="38" y="31" fill="#a1a1aa" font-size="10" font-weight="650" letter-spacing="1.5">GITHUB CONTRIBUTIONS · LAST 12 MONTHS</text>',
         f'<text x="25" y="66" fill="#fafafa" font-size="25" font-weight="700">{calendar["totalContributions"]:,}</text>',
         '<text x="25" y="82" fill="#a1a1aa" font-size="10">contributions</text>',
-        f'<text x="{width//2}" y="66" fill="#22d3ee" font-size="25" font-weight="700" text-anchor="middle">{current_streak}</text>',
-        f'<text x="{width//2}" y="82" fill="#a1a1aa" font-size="10" text-anchor="middle">current streak · days</text>',
-        f'<text x="{width-25}" y="66" fill="#fafafa" font-size="25" font-weight="700" text-anchor="end">{longest_streak}</text>',
-        f'<text x="{width-25}" y="82" fill="#a1a1aa" font-size="10" text-anchor="end">longest streak · days</text>',
+        f'<text x="{width//2}" y="66" fill="#22d3ee" font-size="15" font-weight="650" text-anchor="middle">A year of showing up</text>',
+        f'<text x="{width//2}" y="82" fill="#a1a1aa" font-size="10" text-anchor="middle">Daily contributions · Sunday to Saturday</text>',
+        f'<text x="{width-25}" y="66" fill="#fafafa" font-size="13" font-weight="650" text-anchor="end">{today.strftime("%d %b %Y")}</text>',
+        f'<text x="{width-25}" y="82" fill="#a1a1aa" font-size="10" text-anchor="end">latest activity window</text>',
     ]
 
     month_seen = set()
