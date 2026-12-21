@@ -4,12 +4,6 @@ on:
   schedule:
     - cron: "17 1 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/profile-metrics.yml"
-      - "scripts/render-profile-stats.py"
-      - "README.md"
 
 permissions:
   contents: write
