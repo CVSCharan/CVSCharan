@@ -49,7 +49,6 @@ def streak_card():
     <text x="494" y="138" fill="#a1a1aa" font-size="11" text-anchor="end">Longest streak · days</text>
     <text x="494" y="157" fill="#71717a" font-size="9" text-anchor="end">{escape(longest_range)}</text>
     <path d="M24 184 H496" stroke="#27272a"/>
-    <text x="26" y="211" fill="#a1a1aa" font-size="10">Consistency is measured in daily contribution activity.</text>
   </g>"""
     write_card("github-streak.svg", "Streak & consistency", "CONTRIBUTION HISTORY", body)
 
