@@ -66,6 +66,11 @@ jobs:
           path: assets/raw-streak.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Generate contribution calendar
+        run: python scripts/generate-contribution-calendar.py
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+
       - name: Render shadcn-inspired cards
         run: python scripts/render-profile-stats.py
 
