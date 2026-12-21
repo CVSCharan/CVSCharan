@@ -26,8 +26,6 @@ def write_card(path, title, eyebrow, body, width=520, height=260):
   <text x="38" y="32" fill="#a1a1aa" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="10" font-weight="650" letter-spacing="1.6">{escape(eyebrow.upper())}</text>
   <text x="24" y="66" fill="#fafafa" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="19" font-weight="650">{escape(title)}</text>
   {body}
-  <path d="M24 {height-30} H{width-24}" stroke="#27272a"/>
-  <text x="24" y="{height-13}" fill="#71717a" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="9">CVS CHARAN  /  GITHUB DATA</text>
 </svg>"""
     (ASSETS / path).write_text(content, encoding="utf-8")
 
