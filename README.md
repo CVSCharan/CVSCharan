@@ -111,13 +111,19 @@ My foundation is in **TypeScript, JavaScript, React and Node.js**. I've also wor
 ## `04` &nbsp; / &nbsp; THE ACTIVITY
 
 <p align="center">
-  <img src="./assets/github-contributions.svg" width="49%" alt="Contribution activity over the past year"/>
-  &nbsp;
-  <img src="./assets/github-languages.svg" width="49%" alt="Language distribution across public repositories"/>
+  <img src="./assets/github-contributions.svg" width="100%" alt="Contribution activity — commits, pull requests and private contributions"/>
 </p>
 
 <p align="center">
-  <img src="./assets/github-repositories.svg" width="520" alt="GitHub repository footprint"/>
+  <img src="./assets/github-streak.svg" width="100%" alt="GitHub total contributions, current streak and longest streak"/>
+</p>
+
+<p align="center">
+  <img src="./assets/github-languages.svg" width="100%" alt="Programming language distribution across public repositories"/>
+</p>
+
+<p align="center">
+  <img src="./assets/github-repositories.svg" width="100%" alt="Repository totals, non-fork repositories, stars, forks and watchers"/>
 </p>
 
 ---
