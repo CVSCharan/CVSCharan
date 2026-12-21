@@ -191,8 +191,17 @@ A few things you'll notice in my work:
 ## GitHub at a glance
 
 <p align="center">
-  <img src="./assets/github-contributions.svg" width="49%" alt="Contribution activity over the past year" />
-  <img src="./assets/github-streak.svg" width="49%" alt="Contribution streak and consistency" />
+  <img src="./assets/github-calendar.svg" width="100%" alt="GitHub contribution calendar for the last 12 months, with daily activity and streak summary" />
+</p>
+
+<p align="center">
+  <img src="./assets/github-streak.svg" width="49%" alt="Current contribution streak, longest streak and total contributions" />
+  <img src="./assets/github-languages.svg" width="49%" alt="Language distribution across public repositories" />
+</p>
+
+<p align="center">
+  <img src="./assets/github-contributions.svg" width="49%" alt="Contribution activity metrics" />
+  <img src="./assets/github-repositories.svg" width="49%" alt="Repository overview" />
 </p>
 <p align="center">
   <img src="./assets/github-languages.svg" width="49%" alt="Language distribution across public repositories" />
