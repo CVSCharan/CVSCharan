@@ -130,7 +130,7 @@ def main():
         for item in week_days:
             day = date.fromisoformat(item["date"])
             count = int(item["contributionCount"])
-            row = day.weekday()
+            row = (day.weekday() + 1) % 7
             if count == 0:
                 fill = "#161b22"
             elif count < 3:
@@ -148,8 +148,8 @@ def main():
                 f'<title>{escape(item["date"])}: {count} contributions</title></rect>'
             )
 
-    # Weekday labels, aligned with the Monday-first contribution calendar.
-    for label, row in (("Mon", 0), ("Wed", 2), ("Fri", 4)):
+    # GitHub's contribution calendar is Sunday-first.
+    for label, row in (("Sun", 0), ("Tue", 2), ("Thu", 4)):
         parts.append(
             f'<text x="{grid_x-9}" y="{grid_y + row*step + 9}" fill="#71717a" '
             f'font-size="8" text-anchor="end">{label}</text>'
