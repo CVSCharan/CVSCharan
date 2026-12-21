@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="290" viewBox="0 0 1120 290" role="img" aria-labelledby="title desc">
+<title id="title">How I build software</title><desc id="desc">A visual map connecting product interfaces, backend systems, data and AI infrastructure.</desc>
+<defs>
+ <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#09090b"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="1" y="1" width="1118" height="288" rx="20" fill="url(#panel)" stroke="#27272a"/>
+<g opacity=".22" stroke="#334155" stroke-width="1"><path d="M32 54H1088M32 236H1088"/><path d="M220 24V266M560 24V266M900 24V266"/></g>
+<g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+ <text x="42" y="42" fill="#67e8f9" font-size="10" font-weight="700" letter-spacing="2">THE ENGINEERING LOOP</text>
+ <text x="1078" y="42" fill="#71717a" font-size="10" text-anchor="end">IDEA → PRODUCT → SYSTEM</text>
+</g>
+<g filter="url(#shadow)">
+ <!-- interface cube -->
+ <g transform="translate(145 83)">
+  <path d="M0 36 62 0 124 36 62 72Z" fill="#164e63" stroke="#67e8f9" stroke-opacity=".8"/>
+  <path d="M0 36 62 72V145L0 109Z" fill="#0e3a4b" stroke="#67e8f9" stroke-opacity=".65"/>
+  <path d="M62 72 124 36V109L62 145Z" fill="#0b2635" stroke="#67e8f9" stroke-opacity=".65"/>
+  <path d="M26 40 62 19 98 40 62 61Z" fill="none" stroke="#a5f3fc" stroke-width="2"/>
+  <path d="M26 54V91L62 112V75Z" fill="none" stroke="#67e8f9" stroke-width="2"/>
+  <path d="M72 75 98 60V96L72 111Z" fill="none" stroke="#67e8f9" stroke-width="2"/>
+ </g>
+ <!-- backend cube -->
+ <g transform="translate(498 83)">
+  <path d="M0 36 62 0 124 36 62 72Z" fill="#312e81" stroke="#c4b5fd" stroke-opacity=".85"/>
+  <path d="M0 36 62 72V145L0 109Z" fill="#24205f" stroke="#a78bfa" stroke-opacity=".65"/>
+  <path d="M62 72 124 36V109L62 145Z" fill="#1e1b4b" stroke="#a78bfa" stroke-opacity=".65"/>
+  <ellipse cx="62" cy="35" rx="31" ry="17" fill="none" stroke="#ddd6fe" stroke-width="2"/>
+  <path d="M31 35V65C31 84 93 84 93 65V35M31 51C31 70 93 70 93 51" fill="none" stroke="#c4b5fd" stroke-width="2"/>
+ </g>
+ <!-- ai cube -->
+ <g transform="translate(851 83)">
+  <path d="M0 36 62 0 124 36 62 72Z" fill="#14532d" stroke="#86efac" stroke-opacity=".85"/>
+  <path d="M0 36 62 72V145L0 109Z" fill="#0f3d25" stroke="#86efac" stroke-opacity=".65"/>
+  <path d="M62 72 124 36V109L62 145Z" fill="#092e1c" stroke="#86efac" stroke-opacity=".65"/>
+  <circle cx="62" cy="36" r="22" fill="none" stroke="#bbf7d0" stroke-width="2"/>
+  <circle cx="62" cy="36" r="7" fill="#86efac"/>
+  <path d="M62 8V14M62 58V64M34 36H40M84 36H90M42 16 47 21M77 51 82 56M82 16 77 21M47 51 42 56" stroke="#bbf7d0" stroke-width="2" stroke-linecap="round"/>
+ </g>
+</g>
+<g fill="none" stroke-width="2" stroke-dasharray="5 7" opacity=".9">
+ <path d="M285 155H475" stroke="#67e8f9"/><path d="M638 155H828" stroke="#a78bfa"/>
+</g>
+<g fill="#e4e4e7" font-family="Inter,ui-sans-serif,system-ui,sans-serif" text-anchor="middle">
+ <text x="207" y="250" font-size="13" font-weight="700">PRODUCT</text><text x="207" y="267" font-size="10" fill="#a1a1aa">React · TypeScript · UX</text>
+ <text x="560" y="250" font-size="13" font-weight="700">SYSTEMS</text><text x="560" y="267" font-size="10" fill="#a1a1aa">APIs · data · infrastructure</text>
+ <text x="913" y="250" font-size="13" font-weight="700">INTELLIGENCE</text><text x="913" y="267" font-size="10" fill="#a1a1aa">Agents · models · observability</text>
+</g>
+</svg>
