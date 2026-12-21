@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "17 1 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-metrics.yml"
 
 permissions:
   contents: write
@@ -53,6 +57,13 @@ jobs:
           hide-keys: general, languages, contributions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate streak statistics
+        uses: DenverCoder1/github-readme-streak-stats@main
+        with:
+          options: user=CVSCharan&theme=dark&background=09090b&border=27272a&stroke=27272a&ring=22d3ee&fire=22d3ee&currStreakNum=fafafa&sideNums=fafafa&currStreakLabel=22d3ee&sideLabels=a1a1aa&dates=71717a&card_width=520&card_height=260&timezone=Asia/Kolkata&disable_animations=true
+          path: assets/github-streak.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Render shadcn-inspired cards
         run: python scripts/render-profile-stats.py
