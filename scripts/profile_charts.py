@@ -112,3 +112,51 @@ def languages(card, data):
         card.text(left+17, baseline, name, 16)
         card.text(left+cell-gap, baseline, f"{percent:.1f}%", 15, "muted", "end", mono=True)
     return card.svg(f"{summary} across {scope}", baseline+28)
+
+
+def trends(card, data):
+    """Vertical bars on wide screens, horizontal bars with a value column on phones."""
+    months = data["months"]
+    small = card.compact
+    green = card.c["green"]
+    peak = max(1, max(count for _, count in months))
+    end = data["through"]
+    change = f'{data["comparison"]}   {data["change"]}'
+    card.text(card.pad, 38 if small else 43, "Monthly contributions", 21 if small else 24, weight=500)
+    card.text(card.right if not small else card.pad, 66 if small else 42,
+              change, 16, "ink", "start" if small else "end", weight=500)
+    period = f"{months[0][0]:%b %Y} – {end.day} {end:%b %Y}  ·  {end:%b} to date"
+    card.text(card.pad, 90 if small else 69, period, 14, "muted")
+
+    if not small:
+        for y in (118, 182, 246):
+            card.line(card.pad, y, card.right, y)
+    for i, (month, count) in enumerate(months):
+        # Distinguish the unfinished month with a lighter fill and outline.
+        style = f'fill="{green}"'
+        if i == len(months) - 1:
+            style += f' fill-opacity=".2" stroke="{green}" stroke-dasharray="3 2"'
+        if small:
+            baseline = 124 + 25*i
+            card.text(card.pad, baseline, month.strftime("%b"), 14, "muted")
+            card.text(card.right, baseline, f"{count:,}", 14, anchor="end")
+            x, y, w, h = card.pad+44, baseline-11, (card.inner-108)*count/peak, 12
+        else:
+            step = card.inner/len(months)
+            center = card.pad + (i+.5)*step
+            h = 128 * count/peak
+            x, y, w = center-17, 246-h, 34
+            card.text(center, y-9, f"{count:,}", 14, anchor="middle")
+            card.text(center, 269, month.strftime("%b"), 14, "muted", "middle")
+        if count:
+            card.add(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="3" {style}/>')
+    divider = 124 + len(months)*25 if small else 294
+    card.line(card.pad, divider, card.right, divider)
+    card.text(card.pad, divider+30, "When I contribute · past 365 days", 14, "muted")
+    for i, (name, count, share) in enumerate(data["split"]):
+        x = card.pad if small else card.pad + i*(card.inner/2+20)
+        right = card.right if small else x + card.inner/2-20
+        y = divider + 62 + (i*28 if small else 0)
+        card.text(x, y, name, 16)
+        card.text(right, y, f"{count:,}  ·  {share}", 16, anchor="end", weight=500)
+    return card.svg("Monthly contributions, month-over-month change and weekday versus weekend totals", y+25)

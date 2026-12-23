@@ -72,11 +72,21 @@ I’m interested in how teams test AI agents and trace failures across services.
 
 <p>
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/github-trends-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/github-trends-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-trends.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/github-trends-light.svg">
+    <img width="100%" src="./assets/github-trends-light.svg" alt="Monthly contributions, change between the last two completed months and weekday versus weekend totals. Figures are listed below.">
+  </picture>
+</p>
+
+<p>
+  <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/github-contributions-mobile.svg">
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/github-contributions-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contributions.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-contributions-light.svg">
-    <img width="100%" src="./assets/github-contributions-light.svg" alt="Contribution history, streaks, commits, pull requests and repository statistics.">
+    <img width="100%" src="./assets/github-contributions-light.svg" alt="Contribution history, streaks, commits, pull requests, issues, code reviews, followers and repository statistics.">
   </picture>
 </p>
 
@@ -100,14 +110,35 @@ The chart shows each language’s share of source bytes across my public reposit
 
 | Activity | 24 Dec 2025 – 23 Dec 2026 |
 | :--- | ---: |
-| Contributions | 2,044 |
+| Contributions | 2,045 |
 | Active days | 153 of 365 (42%) |
 | Daily average | 5.6 |
+| Weekdays | 1,436 (70.2%) |
+| Weekends | 609 (29.8%) |
 | Busiest day | 91 on 1 Sep 2026 |
 | Commits | 1,750 |
 | Pull requests | 75 |
+| Issues opened | 0 |
+| Pull request reviews | 0 |
 | Repositories contributed to | 12 |
 | Private contributions | 160 |
+
+Monthly contributions
+
+| Month | Total | Change |
+| :--- | ---: | ---: |
+| Jan 2026 | 35 | — |
+| Feb 2026 | 32 | -8.6% |
+| Mar 2026 | 90 | +181.2% |
+| Apr 2026 | 16 | -82.2% |
+| May 2026 | 10 | -37.5% |
+| Jun 2026 | 153 | +1430.0% |
+| Jul 2026 | 306 | +100.0% |
+| Aug 2026 | 475 | +55.2% |
+| Sep 2026 | 222 | -53.3% |
+| Oct 2026 | 79 | -64.4% |
+| Nov 2026 | 175 | +121.5% |
+| Dec 2026 | 450 | To date |
 
 | Profile | Total |
 | :--- | ---: |
@@ -117,6 +148,7 @@ The chart shows each language’s share of source bytes across my public reposit
 | Commits | 2,322 |
 | Pull requests | 103 |
 | Repositories | 233 (193 non-forks) |
+| Followers | 3 |
 | Stars received | 9 |
 | Forks by others | 8 |
 | Watchers | 148 |
@@ -127,3 +159,7 @@ TypeScript 70.0% · JavaScript 9.5% · CSS 7.4% · Python 4.6% · HTML 3.4% · Q
 
 </details>
 <!-- metrics:end -->
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=cvscharan&amp;label=Profile%20views&amp;color=137333&amp;style=flat" alt="Profile views counted by Komarev">
+</p>

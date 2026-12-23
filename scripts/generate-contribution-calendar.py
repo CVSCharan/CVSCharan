@@ -18,7 +18,10 @@ def fetch_calendar(start: date, end: date):
     query = """
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
+        followers { totalCount }
         contributionsCollection(from: $from, to: $to) {
+          totalIssueContributions
+          totalPullRequestReviewContributions
           contributionCalendar {
             totalContributions
             weeks {
@@ -56,13 +59,15 @@ def fetch_calendar(start: date, end: date):
     user = result.get("data", {}).get("user")
     if not user:
         raise SystemExit("GitHub did not return the requested user.")
-    return user["contributionsCollection"]["contributionCalendar"]
+    return user
 
 
 def main():
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=364)
-    calendar = fetch_calendar(start, today)
+    user = fetch_calendar(start, today)
+    collection = user["contributionsCollection"]
+    calendar = collection["contributionCalendar"]
     days = {
         item["date"]: int(item["contributionCount"])
         for week in calendar["weeks"]
@@ -71,7 +76,13 @@ def main():
     }
     if len(days) != 365 or sum(days.values()) != calendar["totalContributions"]:
         raise SystemExit("Incomplete calendar or mismatched contribution total.")
-    (ASSETS / "calendar.json").write_text(json.dumps(days, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    snapshot = {
+        "followers": user["followers"]["totalCount"],
+        "issues": collection["totalIssueContributions"],
+        "reviews": collection["totalPullRequestReviewContributions"],
+        "days": dict(sorted(days.items())),
+    }
+    (ASSETS / "calendar.json").write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

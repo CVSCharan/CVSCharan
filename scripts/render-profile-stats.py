@@ -5,7 +5,7 @@ import json
 import xml.etree.ElementTree as ET
 
 from profile_art import engineering_map, hero
-from profile_charts import calendar, languages, overview
+from profile_charts import calendar, languages, overview, trends
 from profile_theme import ASSETS, ROOT, variants
 
 START = "<!-- metrics:start -->"
@@ -70,6 +70,36 @@ def calendar_stats(days):
                 longest=best_run, record=record, reaches_start=first == start)
 
 
+def growth(previous, current):
+    """A zero base has no defined percentage change."""
+    if not previous:
+        return "From zero" if current else "No change"
+    if previous == current:
+        return "0%"
+    return f"{(current - previous) / previous:+.1%}"
+
+
+def activity_trends(days):
+    # Keep full months and the current month to date. Never compare partial months.
+    totals = {}
+    weekend = 0
+    for day, count in days:
+        month = day.replace(day=1)
+        if month >= days[0][0]:
+            totals[month] = totals.get(month, 0) + count
+        if day.weekday() >= 5:
+            weekend += count
+    months = list(totals.items())[-12:]
+    (previous, before), (latest, after) = months[-3:-1]
+    total = sum(count for _, count in days)
+    split = []
+    for name, count in [("Weekdays", total-weekend), ("Weekends", weekend)]:
+        share = f"{count/total:.1%}" if total else "—"
+        split.append((name, count, share))
+    return dict(months=months, through=days[-1][0], split=split,
+                comparison=f"{previous:%b} → {latest:%b}", change=growth(before, after))
+
+
 def profile_stats(days):
     stats = calendar_stats(days)
     streak = raw_values("raw-streak.svg")
@@ -110,18 +140,30 @@ def overview_rows(s):
         [("All-time contributions", f"{s['lifetime']:,}"), ("Current streak", duration(s["current"])),
          ("Longest streak", duration(s["longest"]))],
         [("Commits this past year", f"{s['commits']:,}"), ("Pull requests this past year", f"{s['prs']:,}"),
-         ("Repos contributed to", f"{s['contributed']:,}")],
+         ("Issues opened this past year", f"{s['issues']:,}")],
+        [("PR reviews this past year", f"{s['reviews']:,}"), ("Repos contributed to", f"{s['contributed']:,}"),
+         ("Followers", f"{s['followers']:,}")],
         [("Repositories owned", f"{s['repos']:,}"), ("Stars received", f"{s['stars']:,}"),
          ("Forks by others", f"{s['forks']:,}")],
     ]
 
 
-def update_readme(days, s, lang):
+def update_readme(days, s, lang, trend):
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
     if text.count(START) != 1 or text.count(END) != 1 or text.index(END) < text.index(START):
         raise ValueError("README needs one ordered pair of metrics markers")
     shares = " · ".join(f"{name} {pct:.1f}%" for name, pct in lang["shares"].items())
+    monthly = []
+    previous = None
+    for month, count in trend["months"]:
+        change = growth(previous, count) if previous is not None else "—"
+        if month == trend["months"][-1][0]:
+            change = "To date"
+        monthly.append(f"| {month:%b %Y} | {count:,} | {change} |")
+        previous = count
+    monthly_rows = "\n".join(monthly)
+    split_rows = "\n".join(f"| {name} | {count:,} ({share}) |" for name, count, share in trend["split"])
     block = f"""
 <details>
 <summary>View the numbers as text</summary>
@@ -131,11 +173,20 @@ def update_readme(days, s, lang):
 | Contributions | {s['year']:,} |
 | Active days | {s['active']} of {len(days)} ({s['rate']}) |
 | Daily average | {s['avg']} |
+{split_rows}
 | Busiest day | {s['best']} |
 | Commits | {s['commits']:,} |
 | Pull requests | {s['prs']:,} |
+| Issues opened | {s['issues']:,} |
+| Pull request reviews | {s['reviews']:,} |
 | Repositories contributed to | {s['contributed']:,} |
 | Private contributions | {s['private']:,} |
+
+Monthly contributions
+
+| Month | Total | Change |
+| :--- | ---: | ---: |
+{monthly_rows}
 
 | Profile | Total |
 | :--- | ---: |
@@ -145,6 +196,7 @@ def update_readme(days, s, lang):
 | Commits | {s['all_commits']:,} |
 | Pull requests | {s['all_prs']:,} |
 | Repositories | {s['repos']:,} ({s['originals']:,} non-forks) |
+| Followers | {s['followers']:,} |
 | Stars received | {s['stars']:,} |
 | Forks by others | {s['forks']:,} |
 | Watchers | {s['watchers']:,} |
@@ -159,16 +211,19 @@ def update_readme(days, s, lang):
 
 
 def main():
-    counts = json.loads((ASSETS / "calendar.json").read_text(encoding="utf-8"))
-    days = sorted((date.fromisoformat(day), count) for day, count in counts.items())
+    snapshot = json.loads((ASSETS / "calendar.json").read_text(encoding="utf-8"))
+    days = sorted((date.fromisoformat(day), count) for day, count in snapshot["days"].items())
     lang = json.loads((ASSETS / "languages.json").read_text(encoding="utf-8"))
     stats = profile_stats(days)
+    stats.update({name: snapshot[name] for name in ("followers", "issues", "reviews")})
+    trend = activity_trends(days)
     variants("hero", hero)
     variants("engineering-map", engineering_map)
     variants("github-calendar", calendar, days, stats)
+    variants("github-trends", trends, trend)
     variants("github-contributions", overview, overview_rows(stats))
     variants("github-languages", languages, lang)
-    update_readme(days, stats, lang)
+    update_readme(days, stats, lang, trend)
 
 
 if __name__ == "__main__":
