@@ -8,8 +8,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/profile-metrics.yml"
-      - "scripts/render-profile-stats.py"
-      - "scripts/generate-language-trends.py"
+      - "scripts/*.py"
 
 permissions:
   contents: write
@@ -55,21 +54,21 @@ jobs:
           path: assets/raw-streak.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate language evolution graph
+      - name: Fetch public repository language data
         run: python scripts/generate-language-trends.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate contribution calendar
+      - name: Fetch daily contribution counts
         run: python scripts/generate-contribution-calendar.py
         env:
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
 
-      - name: Render contribution and repository cards
+      - name: Render light and dark graphics and refresh README
         run: python scripts/render-profile-stats.py
 
       - name: Commit refreshed analytics
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh GitHub profile analytics"
-          file_pattern: "assets/*.svg"
+          file_pattern: "README.md assets/*.svg assets/calendar.json assets/languages.json"

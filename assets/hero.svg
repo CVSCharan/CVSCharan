@@ -1,7 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="CVS CHARAN engineering portfolio banner">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09090b"/><stop offset=".52" stop-color="#102a35"/><stop offset="1" stop-color="#164e63"/></linearGradient><linearGradient id="accent"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a5f3fc"/></linearGradient><radialGradient id="glow"><stop stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="330" rx="22" fill="url(#bg)"/><circle cx="1000" cy="80" r="230" fill="url(#glow)"/>
-<path d="M0 260 C240 190 370 350 650 255 S1000 150 1200 215" fill="none" stroke="#22d3ee" stroke-opacity=".16" stroke-width="1.5"/><path d="M0 278 C240 208 370 368 650 273 S1000 168 1200 233" fill="none" stroke="#a5f3fc" stroke-opacity=".1"/>
-<g opacity=".7" stroke="#67e8f9" fill="none"><path d="M850 72h90l28 28v50h-90l-28-28z" stroke-opacity=".35"/><path d="M900 100h68m-68 16h45m-45 16h58" stroke-opacity=".6"/><circle cx="1080" cy="85" r="34" stroke-opacity=".3"/><circle cx="1080" cy="85" r="23" stroke-opacity=".18"/><path d="M1047 85h66M1080 52v66" stroke-opacity=".28"/><path d="M955 215l35-20 35 20v40l-35 20-35-20z" stroke-opacity=".32"/><path d="M990 195v40m-35-20 35 20 35-20" stroke-opacity=".35"/></g>
-<g fill="#67e8f9"><circle cx="850" cy="72" r="3"/><circle cx="968" cy="100" r="3"/><circle cx="1047" cy="85" r="3"/><circle cx="990" cy="195" r="3"/></g>
-<text x="74" y="92" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4">ENGINEERING PORTFOLIO / 2026</text><text x="70" y="174" fill="#f8fafc" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="64" font-weight="750" letter-spacing="-2">CVS CHARAN</text><rect x="74" y="198" width="92" height="4" rx="2" fill="url(#accent)"/><text x="74" y="239" fill="#cbd5e1" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21">Full-stack engineering · Backend systems · AI tooling</text><text x="74" y="278" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">BUILD WITH INTENT. SHIP WITH CARE.</text><rect x="1" y="1" width="1198" height="328" rx="21" fill="none" stroke="#67e8f9" stroke-opacity=".22"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210" role="img" aria-labelledby="title">
+<title id="title">CVS Charan, software engineer in India</title>
+<rect x=".5" y=".5" width="799" height="209" rx="10" fill="#151b23" stroke="#30363d"/>
+<defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="1" fill="#a4aeb9"/>
+  </pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+  <mask id="mesh"><rect x="400" width="400" height="210" fill="url(#fade)"/></mask>
+</defs>
+<rect x="400" y="6" width="394" height="198" fill="url(#dots)" mask="url(#mesh)" opacity=".48"/>
+<g transform="translate(633 105) scale(1)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#a4aeb9" opacity=".55" stroke-width="1.3">
+    <path d="M-75 0h-32l-23 -23H-178 M75 0h28l22 -22h16 M-52 53l-35 18h-44 M50 52l34 18h39 M0 -45v-36"/>
+    <path d="M-54 -45l-39 -20h-28 M52 -44l37 -19h24" stroke-dasharray="3 5"/>
+  </g>
+  <g fill="#0d1117" stroke="#56d364" stroke-width="1.8">
+    <circle cx="-178" cy="-23" r="4"/><circle cx="141" cy="-22" r="4"/>
+    <circle cx="-131" cy="71" r="4"/><circle cx="123" cy="70" r="4"/><circle cy="-81" r="4"/>
+  </g>
+  <g transform="translate(0 31)" stroke="#56d364" stroke-width="1.6">
+    <path d="M-82 0v8L0 49l82 -41V0" fill="#123322"/>
+    <path d="M0 -41L82 0 0 41 -82 0Z" fill="#0d1117"/>
+    <path d="M0 41v8"/>
+  </g>
+  <g transform="translate(0 0)" stroke="#56d364" stroke-width="1.6">
+    <path d="M-82 0v8L0 49l82 -41V0" fill="#123322"/>
+    <path d="M0 -41L82 0 0 41 -82 0Z" fill="#0d1117"/>
+    <path d="M0 41v8"/>
+  </g>
+  <g transform="translate(0 -31)" stroke="#56d364" stroke-width="1.6">
+    <path d="M-82 0v8L0 49l82 -41V0" fill="#123322"/>
+    <path d="M0 -41L82 0 0 41 -82 0Z" fill="#123322"/>
+    <path d="M0 41v8"/>
+  </g>
+  <path d="M-17 -39l-15 8 15 8 M17 -39l15 8 -15 8 M8 -44l-16 26" stroke="#56d364" stroke-width="4"/>
+</g>
+<text x="28" y="109" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="58" font-weight="500" font-variant-numeric="tabular-nums">CVS Charan</text>
+<text x="28" y="148" text-anchor="start" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="400" font-variant-numeric="tabular-nums">Software engineer · India</text>
+</svg>

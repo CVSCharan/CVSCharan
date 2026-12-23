@@ -1,94 +1,175 @@
 #!/usr/bin/env python3
-"""Render compact dark analytics panels from generated GitHub SVG statistics."""
-from pathlib import Path
-from html import escape
+"""Rebuild all README graphics and text from saved data, without network access."""
+from datetime import date, datetime, timedelta
+import json
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "assets"
+from profile_art import engineering_map, hero
+from profile_charts import calendar, languages, overview
+from profile_theme import ASSETS, ROOT, variants
 
-def svg_text(path):
-    root = ET.parse(ASSETS / path).getroot()
-    return [" ".join("".join(node.itertext()).split()) for node in root.iter() if node.tag.endswith("text")]
+START = "<!-- metrics:start -->"
+END = "<!-- metrics:end -->"
 
-def number_after(items, label, offset=1):
+
+def raw_values(filename):
+    return [
+        " ".join("".join(node.itertext()).split())
+        for node in ET.parse(ASSETS / filename).iter()
+        if node.tag.endswith("}text")
+    ]
+
+
+def field(items, label, offset=1):
+    return items[items.index(label) + offset]
+
+
+def number(items, label, offset=1):
+    return int(field(items, label, offset).replace(",", ""))
+
+
+def pretty(day):
+    return f"{day.day} {day:%b %Y}"
+
+
+def date_range(first, last):
+    if first == last:
+        return pretty(last)
+    start = f"{first.day} {first:%b}" if first.year == last.year else pretty(first)
+    return f"{start} – {pretty(last)}"
+
+
+def calendar_stats(days):
+    start, end = days[0][0], days[-1][0]
+    if len(days) != 365 or end-start != timedelta(days=364):
+        raise ValueError("Expected 365 consecutive daily counts")
+    # Keep the dates of the longest visible run for the text version.
+    active = run = best_run = 0
+    record = "—"
+    for day, count in days:
+        if count > 0:
+            active += 1
+            run += 1
+            if run > best_run:
+                best_run = run
+                record = date_range(day - timedelta(days=run-1), day)
+        else:
+            run = 0
+    total = sum(count for _, count in days)
+    best_date, best_count = max(days, key=lambda pair: pair[1])
+    # Allow the current UTC day to be unfinished, like the streak source.
+    last = end if days[-1][1] else end - timedelta(days=1)
+    counts = dict(days)
+    current = 0
+    while counts.get(last - timedelta(days=current), 0):
+        current += 1
+    first = last - timedelta(days=current-1)
+    return dict(year=total, active=active, rate=f"{active/len(days):.0%}", avg=f"{total/len(days):.1f}",
+                best=f"{best_count:,} on {pretty(best_date)}" if active else "—",
+                current=current, dates=date_range(first, last) if current else "—",
+                longest=best_run, record=record, reaches_start=first == start)
+
+
+def profile_stats(days):
+    stats = calendar_stats(days)
+    streak = raw_values("raw-streak.svg")
+    activity = raw_values("raw-contributions.svg")
+    repos = raw_values("raw-repositories.svg")
+    # A run that fills the visible window may have started before the calendar.
+    if stats["reaches_start"] and number(streak, "Current Streak", 2) > stats["current"]:
+        stats.update(current=number(streak, "Current Streak", 2), dates=field(streak, "Current Streak"))
+    longest = number(streak, "Longest Streak", -1)
+    if longest > stats["longest"]:
+        stats.update(longest=longest, record=field(streak, "Longest Streak").replace(" - ", " – "))
+    if stats["current"] > stats["longest"]:
+        stats.update(longest=stats["current"], record=stats["dates"])
+    since = field(streak, "Total Contributions").split(" - ")[0]
     try:
-        i=items.index(label); return items[i+offset]
-    except (ValueError,IndexError): return "—"
+        since = pretty(datetime.strptime(since, "%b %d, %Y").date())
+    except ValueError:
+        pass  # Preserve nonstandard date formats from the upstream SVG.
+    stats.update(
+        lifetime=number(streak, "Total Contributions", -1),
+        since=since,
+        commits=number(activity, "Commits"), all_commits=number(activity, "Commits", 2),
+        prs=number(activity, "Pull Requests"), all_prs=number(activity, "Pull Requests", 2),
+        contributed=number(activity, "Contributed To"), private=number(activity, "Private Contributions"),
+        originals=number(repos, "My Repositories"), repos=number(repos, "My Repositories", 2),
+        stars=number(repos, "Starred By", 2), forks=number(repos, "Forked By", 2),
+        watchers=number(repos, "Watched By", 2),
+    )
+    return stats
 
-def write_card(path,title,eyebrow,body,width=520,height=260):
-    content=f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title)}">
-  <rect x="0.75" y="0.75" width="{width-1.5}" height="{height-1.5}" rx="14" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
-  <circle cx="25" cy="28" r="4" fill="#22d3ee"/>
-  <text x="38" y="32" fill="#a1a1aa" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="10" font-weight="650" letter-spacing="1.6">{escape(eyebrow.upper())}</text>
-  <text x="24" y="66" fill="#fafafa" font-family="Inter,ui-sans-serif,system-ui,sans-serif" font-size="19" font-weight="650">{escape(title)}</text>
-  {body}
-</svg>"""
-    (ASSETS/path).write_text(content,encoding="utf-8")
 
-def streak_card():
-    items=svg_text("raw-streak.svg")
-    total=number_after(items,"Total Contributions",-1); total_range=number_after(items,"Total Contributions",1)
-    current_range=number_after(items,"Current Streak",1); current=number_after(items,"Current Streak",2)
-    longest=number_after(items,"Longest Streak",-1); longest_range=number_after(items,"Longest Streak",1)
-    body=f"""
-  <g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
-    <text x="26" y="116" fill="#fafafa" font-size="30" font-weight="700">{escape(total)}</text>
-    <text x="26" y="138" fill="#a1a1aa" font-size="11">Total contributions</text>
-    <text x="26" y="157" fill="#71717a" font-size="9">{escape(total_range)}</text>
-    <text x="260" y="116" fill="#22d3ee" font-size="30" font-weight="700" text-anchor="middle">{escape(current)}</text>
-    <text x="260" y="138" fill="#a1a1aa" font-size="11" text-anchor="middle">Current streak · days</text>
-    <text x="260" y="157" fill="#71717a" font-size="9" text-anchor="middle">{escape(current_range)}</text>
-    <text x="494" y="116" fill="#fafafa" font-size="30" font-weight="700" text-anchor="end">{escape(longest)}</text>
-    <text x="494" y="138" fill="#a1a1aa" font-size="11" text-anchor="end">Longest streak · days</text>
-    <text x="494" y="157" fill="#71717a" font-size="9" text-anchor="end">{escape(longest_range)}</text>
-    <path d="M24 184 H496" stroke="#27272a"/>
-  </g>"""
-    write_card("github-streak.svg","Streak & consistency","CONTRIBUTION HISTORY",body)
+def duration(count):
+    return f"{count:,} day" if count == 1 else f"{count:,} days"
 
-def activity_card():
-    items=svg_text("raw-contributions.svg")
-    commits_year=number_after(items,"Commits",1); commits_total=number_after(items,"Commits",2)
-    prs_year=number_after(items,"Pull Requests",1); contributed=number_after(items,"Contributed To",1)
-    private=number_after(items,"Private Contributions",1)
-    body=f"""
-  <g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
-    <text x="26" y="112" fill="#fafafa" font-size="31" font-weight="700">{escape(commits_year)}</text>
-    <text x="26" y="132" fill="#a1a1aa" font-size="11">Commits · past year</text>
-    <text x="202" y="112" fill="#fafafa" font-size="31" font-weight="700">{escape(prs_year)}</text>
-    <text x="202" y="132" fill="#a1a1aa" font-size="11">Pull requests · past year</text>
-    <text x="378" y="112" fill="#fafafa" font-size="31" font-weight="700">{escape(contributed)}</text>
-    <text x="378" y="132" fill="#a1a1aa" font-size="11">Repos contributed to</text>
-    <path d="M24 153 H496" stroke="#27272a"/>
-    <text x="26" y="178" fill="#a1a1aa" font-size="11">All-time commits</text>
-    <text x="494" y="178" fill="#e4e4e7" font-size="12" font-weight="600" text-anchor="end">{escape(commits_total)}</text>
-    <text x="26" y="201" fill="#a1a1aa" font-size="11">Private contributions</text>
-    <text x="494" y="201" fill="#e4e4e7" font-size="12" font-weight="600" text-anchor="end">{escape(private)}</text>
-  </g>"""
-    write_card("github-contributions.svg","Contribution activity","PAST 12 MONTHS",body)
 
-def repository_card():
-    items=svg_text("raw-repositories.svg")
-    nonforks=number_after(items,"My Repositories",1); total=number_after(items,"My Repositories",2)
-    starred=number_after(items,"Starred By",1); forked=number_after(items,"Forked By",1); watched=number_after(items,"Watched By",1)
-    body=f"""
-  <g font-family="Inter,ui-sans-serif,system-ui,sans-serif">
-    <text x="26" y="116" fill="#fafafa" font-size="34" font-weight="700">{escape(nonforks)}</text>
-    <text x="26" y="136" fill="#a1a1aa" font-size="11">Non-fork repositories</text>
-    <text x="270" y="116" fill="#fafafa" font-size="34" font-weight="700">{escape(total)}</text>
-    <text x="270" y="136" fill="#a1a1aa" font-size="11">Total repositories</text>
-    <path d="M24 157 H496" stroke="#27272a"/>
-    <text x="26" y="184" fill="#a1a1aa" font-size="11">Repositories starred</text>
-    <text x="170" y="184" fill="#e4e4e7" font-size="12" font-weight="600">{escape(starred)}</text>
-    <text x="270" y="184" fill="#a1a1aa" font-size="11">Forked</text>
-    <text x="330" y="184" fill="#e4e4e7" font-size="12" font-weight="600">{escape(forked)}</text>
-    <text x="390" y="184" fill="#a1a1aa" font-size="11">Watched</text>
-    <text x="494" y="184" fill="#e4e4e7" font-size="12" font-weight="600" text-anchor="end">{escape(watched)}</text>
-  </g>"""
-    write_card("github-repositories.svg","Repository footprint","ACCOUNT OVERVIEW",body)
+def overview_rows(s):
+    return [
+        [("All-time contributions", f"{s['lifetime']:,}"), ("Current streak", duration(s["current"])),
+         ("Longest streak", duration(s["longest"]))],
+        [("Commits this past year", f"{s['commits']:,}"), ("Pull requests this past year", f"{s['prs']:,}"),
+         ("Repos contributed to", f"{s['contributed']:,}")],
+        [("Repositories owned", f"{s['repos']:,}"), ("Stars received", f"{s['stars']:,}"),
+         ("Forks by others", f"{s['forks']:,}")],
+    ]
 
-if __name__=="__main__":
-    ASSETS.mkdir(exist_ok=True)
-    for required in ("raw-contributions.svg","raw-repositories.svg","raw-streak.svg"):
-        if not (ASSETS/required).exists(): raise SystemExit(f"Missing generated source: {required}")
-    activity_card(); streak_card(); repository_card()
+
+def update_readme(days, s, lang):
+    path = ROOT / "README.md"
+    text = path.read_text(encoding="utf-8")
+    if text.count(START) != 1 or text.count(END) != 1 or text.index(END) < text.index(START):
+        raise ValueError("README needs one ordered pair of metrics markers")
+    shares = " · ".join(f"{name} {pct:.1f}%" for name, pct in lang["shares"].items())
+    block = f"""
+<details>
+<summary>View the numbers as text</summary>
+
+| Activity | {pretty(days[0][0])} – {pretty(days[-1][0])} |
+| :--- | ---: |
+| Contributions | {s['year']:,} |
+| Active days | {s['active']} of {len(days)} ({s['rate']}) |
+| Daily average | {s['avg']} |
+| Busiest day | {s['best']} |
+| Commits | {s['commits']:,} |
+| Pull requests | {s['prs']:,} |
+| Repositories contributed to | {s['contributed']:,} |
+| Private contributions | {s['private']:,} |
+
+| Profile | Total |
+| :--- | ---: |
+| Contributions since {s['since']} | {s['lifetime']:,} |
+| Current streak | {duration(s['current'])} ({s['dates']}) |
+| Longest streak | {duration(s['longest'])} ({s['record']}) |
+| Commits | {s['all_commits']:,} |
+| Pull requests | {s['all_prs']:,} |
+| Repositories | {s['repos']:,} ({s['originals']:,} non-forks) |
+| Stars received | {s['stars']:,} |
+| Forks by others | {s['forks']:,} |
+| Watchers | {s['watchers']:,} |
+
+{lang['languages']} languages across {lang['repositories']} public non-fork repositories ({lang['mib']:.1f} MiB)
+
+{shares}
+
+</details>
+"""
+    path.write_text(text.split(START)[0] + START + block + END + text.split(END)[1], encoding="utf-8")
+
+
+def main():
+    counts = json.loads((ASSETS / "calendar.json").read_text(encoding="utf-8"))
+    days = sorted((date.fromisoformat(day), count) for day, count in counts.items())
+    lang = json.loads((ASSETS / "languages.json").read_text(encoding="utf-8"))
+    stats = profile_stats(days)
+    variants("hero", hero)
+    variants("engineering-map", engineering_map)
+    variants("github-calendar", calendar, days, stats)
+    variants("github-contributions", overview, overview_rows(stats))
+    variants("github-languages", languages, lang)
+    update_readme(days, stats, lang)
+
+
+if __name__ == "__main__":
+    main()

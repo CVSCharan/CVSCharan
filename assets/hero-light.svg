@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="210" viewBox="0 0 800 210" role="img" aria-labelledby="title">
+<title id="title">CVS Charan, software engineer in India</title>
+<rect x=".5" y=".5" width="799" height="209" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+<defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="8" cy="8" r="1" fill="#59636e"/>
+  </pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+  <mask id="mesh"><rect x="400" width="400" height="210" fill="url(#fade)"/></mask>
+</defs>
+<rect x="400" y="6" width="394" height="198" fill="url(#dots)" mask="url(#mesh)" opacity=".48"/>
+<g transform="translate(633 105) scale(1)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#59636e" opacity=".55" stroke-width="1.3">
+    <path d="M-75 0h-32l-23 -23H-178 M75 0h28l22 -22h16 M-52 53l-35 18h-44 M50 52l34 18h39 M0 -45v-36"/>
+    <path d="M-54 -45l-39 -20h-28 M52 -44l37 -19h24" stroke-dasharray="3 5"/>
+  </g>
+  <g fill="#ffffff" stroke="#137333" stroke-width="1.8">
+    <circle cx="-178" cy="-23" r="4"/><circle cx="141" cy="-22" r="4"/>
+    <circle cx="-131" cy="71" r="4"/><circle cx="123" cy="70" r="4"/><circle cy="-81" r="4"/>
+  </g>
+  <g transform="translate(0 31)" stroke="#137333" stroke-width="1.6">
+    <path d="M-82 0v8L0 49l82 -41V0" fill="#dafbe1"/>
+    <path d="M0 -41L82 0 0 41 -82 0Z" fill="#ffffff"/>
+    <path d="M0 41v8"/>
+  </g>
+  <g transform="translate(0 0)" stroke="#137333" stroke-width="1.6">
+    <path d="M-82 0v8L0 49l82 -41V0" fill="#dafbe1"/>
+    <path d="M0 -41L82 0 0 41 -82 0Z" fill="#ffffff"/>
+    <path d="M0 41v8"/>
+  </g>
+  <g transform="translate(0 -31)" stroke="#137333" stroke-width="1.6">
+    <path d="M-82 0v8L0 49l82 -41V0" fill="#dafbe1"/>
+    <path d="M0 -41L82 0 0 41 -82 0Z" fill="#dafbe1"/>
+    <path d="M0 41v8"/>
+  </g>
+  <path d="M-17 -39l-15 8 15 8 M17 -39l15 8 -15 8 M8 -44l-16 26" stroke="#137333" stroke-width="4"/>
+</g>
+<text x="28" y="109" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="58" font-weight="500" font-variant-numeric="tabular-nums">CVS Charan</text>
+<text x="28" y="148" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="400" font-variant-numeric="tabular-nums">Software engineer · India</text>
+</svg>

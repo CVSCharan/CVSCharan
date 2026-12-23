@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="134" viewBox="0 0 800 134" role="img" aria-labelledby="title">
+<title id="title">Interfaces, backend systems and AI tooling</title>
+<rect x=".5" y=".5" width="799" height="133" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<circle cx="144" cy="39" r="20" fill="#dafbe1"/>
+<path transform="translate(132 27)" d="M3 4h18v16H3z M3 9h18 M8 9v11" fill="none" stroke="#137333" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="144" y="86" text-anchor="middle" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="500" font-variant-numeric="tabular-nums">Interfaces</text>
+<text x="144" y="109" text-anchor="middle" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">React · TypeScript</text>
+<path d="M172 39 L372 39" stroke="#d1d9e0"/>
+<circle cx="400" cy="39" r="20" fill="#dafbe1"/>
+<path transform="translate(388 27)" d="M3 4h18v6H3z M3 14h18v6H3z M6 7h1 M6 17h1" fill="none" stroke="#137333" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="400" y="86" text-anchor="middle" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="500" font-variant-numeric="tabular-nums">Backend systems</text>
+<text x="400" y="109" text-anchor="middle" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Python · PostgreSQL</text>
+<path d="M428 39 L628 39" stroke="#d1d9e0"/>
+<circle cx="656" cy="39" r="20" fill="#dafbe1"/>
+<path transform="translate(644 27)" d="M5 9a3 3 0 1 0 0 -6 3 3 0 1 0 0 6 M19 15a3 3 0 1 0 0 -6 3 3 0 1 0 0 6 M5 21a3 3 0 1 0 0 -6 3 3 0 1 0 0 6 M8 7l8 4 M8 17l8 -4" fill="none" stroke="#137333" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="656" y="86" text-anchor="middle" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="500" font-variant-numeric="tabular-nums">AI tooling</text>
+<text x="656" y="109" text-anchor="middle" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">MCP · OpenTelemetry</text>
+</svg>

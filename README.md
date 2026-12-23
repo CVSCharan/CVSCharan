@@ -1,172 +1,129 @@
-<!-- CVS CHARAN | ENGINEERING PORTFOLIO -->
+<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+    <img width="100%" src="./assets/hero-light.svg" alt="CVS Charan, software engineer in India">
+  </picture>
+</p>
 
-<div align="center">
-  <img src="./assets/hero.svg" width="100%" alt="CVS CHARAN — Engineering portfolio"/>
-  <br/>
-  <a href="https://charan-cvs.dev">Portfolio</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/charan-cvs/">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="mailto:charan.cvs@gmail.com">Email</a> &nbsp;·&nbsp;
-  <a href="https://github.com/CVSCharan?tab=repositories">Repositories</a>
-</div>
+[Portfolio](https://charan-cvs.dev) · [LinkedIn](https://www.linkedin.com/in/charan-cvs/) · [Email](mailto:charan.cvs@gmail.com) · [Repositories](https://github.com/CVSCharan?tab=repositories)
 
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=DM+Mono&weight=400&size=14&duration=3400&pause=1200&color=67E8F9&center=true&vCenter=true&width=780&lines=Building+useful+products+and+the+systems+behind+them.;TypeScript+%2F+React+%2F+Node.js+%2F+Python;Exploring+AI+infrastructure%2C+agents+and+developer+tools." alt="Engineering focus"/>
-</div>
+Hi, I’m Charan. I build web applications and developer tools in TypeScript and Python. I like working on both sides of an API, from the React interface to the data model behind it.
 
----
+Lately I’ve been working on how coding tools choose a model, track the cost of each request and ask for approval before an agent takes action.
 
-## 01 / A little about how I work
+## Selected projects
 
-I'm **CVS CHARAN** — a software engineer drawn to the space between product engineering and the systems that make products dependable.
+[ORP Gateway](https://github.com/CVSCharan/orp-gateway) · FastAPI · SQLite<br>
+This local gateway routes requests from coding tools to model providers. It logs costs on your machine and shows usage in a dashboard.
 
-My strongest day-to-day foundation is **TypeScript, JavaScript, React and backend development**. I've also worked with Python, data platforms, analytics, cloud workflows and databases. Lately, my project work has moved deeper into AI infrastructure, model gateways, agent tooling and observability.
+[OpsCopilot](https://github.com/CVSCharan/opscopilot) · Google ADK · MCP<br>
+This assistant checks local documentation before proposing an action. It waits for human approval and records each decision for review.
 
-<sub>PRODUCT THINKING</sub> &nbsp; Interfaces people can use · APIs teams can extend · systems that can be operated.
+[Activity Tracker](https://github.com/CVSCharan/activity-tracker-desktop-cpp) · C++17 · Qt 6 · QML<br>
+I built this desktop app to learn how Qt connects C++ data models to a QML interface. It saves activity locally in JSON.
 
-<sub>ENGINEERING HABITS</sub> &nbsp; Clear boundaries · secure defaults · useful tests · documentation · steady iteration.
+<details>
+<summary>More projects</summary>
 
-## 02 / What I build
+[OTP Service](https://github.com/CVSCharan/otp-service) · [AI Trading Monolith](https://github.com/CVSCharan/ai-trading-monolith) · [Lead Forge Web](https://github.com/CVSCharan/lead-forge-web) · [Lead Forge Engine](https://github.com/CVSCharan/lead-forge-engine) · [Signal Scout](https://github.com/CVSCharan/signal-scout) · [DevPulse](https://github.com/CVSCharan/devpulse) · [SpecForge](https://github.com/CVSCharan/specforge) · [OTT Monolith](https://github.com/CVSCharan/ott-monolith) · [Swamy Shot Foods](https://github.com/CVSCharan/swamyshotfoods-pwa) · [Portfolio V5](https://github.com/CVSCharan/portfolio-v5)
 
-<div align="center">
-  <img src="./assets/engineering-map.svg" width="100%" alt="Engineering map connecting product interfaces, backend systems, data and AI infrastructure"/>
-</div>
+</details>
 
-## 03 / Selected work
+## Tools I use
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CVSCharan/orp-gateway"><strong>ORP Gateway ↗</strong></a><br/>
-      <sub>AI DEVELOPER INFRASTRUCTURE · OPEN SOURCE</sub>
-      <p>A local-first gateway for working with multiple AI providers while keeping routing, usage and visibility under control.</p>
-      <sub>Model routing · Usage ledger · MCP integrations · OpenTelemetry</sub><br/>
-      <sub>Python · FastAPI · SQLite</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CVSCharan/orp-cloud"><strong>ORP Cloud ↗</strong></a><br/>
-      <sub>AI CONTROL PLANE · IN DEVELOPMENT</sub>
-      <p>A cloud companion exploring identity, provider credentials, usage metering and developer-facing controls.</p>
-      <sub>BYOK · Tenant boundaries · PostgreSQL · MCP concepts</sub><br/>
-      <sub>TypeScript · Bun · PostgreSQL</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CVSCharan/opscopilot"><strong>OpsCopilot ↗</strong></a><br/>
-      <sub>AI OPERATIONS · EXPERIMENT</sub>
-      <p>An operations assistant exploring runbook retrieval, proposed actions and human approval workflows.</p>
-      <sub>Runbook search · Human-in-the-loop · Audit trail</sub><br/>
-      <sub>Python · Google ADK · SQLite · MCP</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp"><strong>Activity Tracker ↗</strong></a><br/>
-      <sub>NATIVE DESKTOP · LEARNING PROJECT</sub>
-      <p>A practical exploration of Qt's object model and typed C++ data models connected to a QML interface.</p>
-      <sub>Signals and slots · QAbstractListModel · Local persistence</sub><br/>
-      <sub>C++17 · Qt 6 · QML · CMake</sub>
-    </td>
-  </tr>
-</table>
-
-### More builds & experiments
-
-[OTP Service](https://github.com/CVSCharan/otp-service) ·
-[AI Trading Monolith](https://github.com/CVSCharan/ai-trading-monolith) ·
-[Lead Forge Web](https://github.com/CVSCharan/lead-forge-web) ·
-[Lead Forge Engine](https://github.com/CVSCharan/lead-forge-engine) ·
-[Signal Scout](https://github.com/CVSCharan/signal-scout) ·
-[DevPulse](https://github.com/CVSCharan/devpulse) ·
-[SpecForge](https://github.com/CVSCharan/specforge) ·
-[OTT Monolith](https://github.com/CVSCharan/ott-monolith) ·
-[Swamy Shot Foods PWA](https://github.com/CVSCharan/swamyshotfoods-pwa) ·
-[Swamy Shot Foods API](https://github.com/CVSCharan/swamyshotfoods-api) ·
-[Portfolio V5](https://github.com/CVSCharan/portfolio-v5)
-
-## 04 / Technologies I've worked with
-
-The groups below include technologies I've used, built with, or explored. They aren't meant to imply equal depth across the entire list.
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,python,java,c,cpp,go,html,css,react,nextjs,redux,bootstrap,tailwind,nodejs,express,fastapi,django,flask,postgres,mongodb,mysql,sqlite,redis,snowflake,azure,aws,gcp,docker,kubernetes,git,github,figma,postman&perline=10&theme=dark" alt="Technology icons"/>
-</div>
+<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/engineering-map-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/engineering-map-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/engineering-map.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/engineering-map-light.svg">
+    <img width="100%" src="./assets/engineering-map-light.svg" alt="I build interfaces in React and TypeScript, backends in Python and PostgreSQL, and AI tools with MCP and OpenTelemetry.">
+  </picture>
+</p>
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <sub>LANGUAGES</sub><br/>
-      TypeScript · JavaScript · Python · Go · C · C++ · Java · MATLAB
-      <br/><br/>
-      <sub>FRONTEND & MOBILE</sub><br/>
-      React · Next.js · React Native CLI · Redux · HTML · CSS · Bootstrap · Tailwind CSS
-      <br/><br/>
-      <sub>BACKEND & API</sub><br/>
-      Node.js · Express · FastAPI · Django · Flask · REST APIs
-      <br/><br/>
-      <sub>DATABASES & DATA</sub><br/>
-      PostgreSQL · MongoDB · MySQL · SQLite · Oracle · Redis · Snowflake · PySpark · Databricks
-    </td>
-    <td width="50%" valign="top">
-      <sub>ANALYTICS & ML</sub><br/>
-      Power BI · Tableau · Pandas · NumPy · Matplotlib · scikit-learn · TensorFlow
-      <br/><br/>
-      <sub>CLOUD & DELIVERY</sub><br/>
-      Azure · AWS · Google Cloud · Docker · Kubernetes · Nginx · PM2 · CI/CD · Vercel · Heroku
-      <br/><br/>
-      <sub>AI & DEVELOPER INFRASTRUCTURE</sub><br/>
-      LLM integrations · Model routing · RAG · Vector search · MCP · Google ADK · OpenTelemetry
-      <br/><br/>
-      <sub>TOOLS & NATIVE</sub><br/>
-      Git · GitHub · VS Code · Postman · Figma · Slack · Unity · Qt · QML · CMake
-    </td>
-  </tr>
+  <tr><th align="left" width="140">Area</th><th align="left" width="720">Languages and tools</th></tr>
+  <tr><td>Languages</td><td>TypeScript, JavaScript, Python, Go, C, C++, Java, SQL</td></tr>
+  <tr><td>Interfaces</td><td>React, Next.js, Redux, Tailwind CSS, HTML, CSS, Qt, QML</td></tr>
+  <tr><td>Mobile</td><td>React Native, Expo, Flutter</td></tr>
+  <tr><td>APIs</td><td>Node.js, Express, FastAPI, Flask, Django, REST</td></tr>
+  <tr><td>Storage</td><td>PostgreSQL, SQLite, MongoDB, MySQL, Redis, Snowflake</td></tr>
+  <tr><td>Analytics</td><td>pandas, NumPy, Matplotlib, scikit-learn, Power BI, Tableau</td></tr>
+  <tr><td>Delivery</td><td>AWS, Azure, Google Cloud, Docker, Kubernetes, Nginx, Vercel</td></tr>
+  <tr><td>AI tooling</td><td>Model routing, MCP, RAG, Google ADK, OpenTelemetry</td></tr>
 </table>
 
-## 05 / On the workbench
+I’m interested in how teams test AI agents and trace failures across services. If you’re working on an open-source tool in that space, [I’d love to hear about it](mailto:charan.cvs@gmail.com).
 
-<sub>AREAS I'M ACTIVELY EXPLORING</sub>
+## GitHub activity
 
-| Area | Current interests |
-|:--|:--|
-| Agent workflows | OpenBot · Google ADK · MCP · AG-UI · tool use · approvals |
-| Automation | n8n · webhooks · event-driven workflows |
-| AI reliability | Model routing · tracing · usage controls · evaluation |
-| Systems | Docker · Caddy · Linux · VPS operations · C++ / Qt |
+<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/github-calendar-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/github-calendar-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-calendar.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/github-calendar-light.svg">
+    <img width="100%" src="./assets/github-calendar-light.svg" alt="Daily contributions over the past 365 days, active days, consistency and daily average. The figures are also available below as text.">
+  </picture>
+</p>
 
-## 06 / GitHub activity
+<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/github-contributions-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/github-contributions-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contributions.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/github-contributions-light.svg">
+    <img width="100%" src="./assets/github-contributions-light.svg" alt="Contribution history, streaks, commits, pull requests and repository statistics.">
+  </picture>
+</p>
 
-<div align="center">
-  <img src="./assets/github-calendar.svg" width="100%" alt="GitHub contribution calendar"/>
-</div>
+### Languages by code volume
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="./assets/github-streak.svg" width="100%" alt="Current contribution streak and longest streak"/>
-    </td>
-    <td width="50%" valign="top">
-      <img src="./assets/github-contributions.svg" width="100%" alt="Commit, pull request and contribution statistics"/>
-    </td>
-  </tr>
-</table>
+The chart shows each language’s share of source bytes across my public repositories, excluding forks.
 
-<div align="center">
-  <img src="./assets/github-repositories.svg" width="100%" alt="Repository overview"/>
-</div>
+<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/github-languages-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/github-languages-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-languages.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/github-languages-light.svg">
+    <img width="100%" src="./assets/github-languages-light.svg" alt="Share of source bytes by language. The percentages are also available below as text.">
+  </picture>
+</p>
 
-## 07 / Language footprint
+<!-- metrics:start -->
+<details>
+<summary>View the numbers as text</summary>
 
-<div align="center">
-  <img src="./assets/github-languages.svg" width="100%" alt="Language composition across public non-fork repositories"/>
-</div>
+| Activity | 24 Dec 2025 – 23 Dec 2026 |
+| :--- | ---: |
+| Contributions | 2,038 |
+| Active days | 153 of 365 (42%) |
+| Daily average | 5.6 |
+| Busiest day | 91 on 1 Sep 2026 |
+| Commits | 1,745 |
+| Pull requests | 74 |
+| Repositories contributed to | 12 |
+| Private contributions | 160 |
 
-<sub>Based on GitHub language-byte data from public, non-fork repositories. Percentages describe the code-size mix, not time spent or proficiency.</sub>
+| Profile | Total |
+| :--- | ---: |
+| Contributions since 13 Jul 2017 | 3,276 |
+| Current streak | 16 days (8 Dec – 23 Dec 2026) |
+| Longest streak | 31 days (5 Aug – 4 Sep 2026) |
+| Commits | 2,316 |
+| Pull requests | 102 |
+| Repositories | 233 (193 non-forks) |
+| Stars received | 9 |
+| Forks by others | 8 |
+| Watchers | 148 |
 
----
+24 languages across 188 public non-fork repositories (13.8 MiB)
 
-<div align="center">
-  <a href="https://charan-cvs.dev">Portfolio</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/charan-cvs/">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="mailto:charan.cvs@gmail.com">Email</a>
-  <br/><br/>
-  <sub>Curious by default. Intentional in the details. · CVS CHARAN</sub>
-</div>
+TypeScript 70.0% · JavaScript 9.5% · CSS 7.4% · Python 4.6% · HTML 3.4% · QML 2.2% · Go 1.1% · C++ 0.5% · Other 1.2%
+
+</details>
+<!-- metrics:end -->
