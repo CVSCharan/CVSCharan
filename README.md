@@ -8,7 +8,12 @@
   </picture>
 </p>
 
-[Portfolio](https://charan-cvs.dev) · [LinkedIn](https://www.linkedin.com/in/charan-cvs/) · [Email](mailto:charan.cvs@gmail.com) · [Repositories](https://github.com/CVSCharan?tab=repositories)
+<p align="center">
+  <a href="https://charan-cvs.dev"><picture><source media="(max-width: 540px)" srcset="./assets/link-portfolio-mobile.svg"><img src="./assets/link-portfolio.svg" alt="Portfolio"></picture></a>
+  <a href="https://www.linkedin.com/in/charan-cvs/"><picture><source media="(max-width: 540px)" srcset="./assets/link-linkedin-mobile.svg"><img src="./assets/link-linkedin.svg" alt="LinkedIn"></picture></a>
+  <a href="mailto:charan.cvs@gmail.com"><picture><source media="(max-width: 540px)" srcset="./assets/link-email-mobile.svg"><img src="./assets/link-email.svg" alt="Email"></picture></a>
+  <a href="https://github.com/CVSCharan?tab=repositories"><picture><source media="(max-width: 540px)" srcset="./assets/link-repositories-mobile.svg"><img src="./assets/link-repositories.svg" alt="Repositories"></picture></a>
+</p>
 
 Hi, I’m Charan. I build web applications and developer tools in TypeScript and Python. I like working on both sides of an API, from the React interface to the data model behind it.
 
@@ -44,17 +49,15 @@ I built this desktop app to learn how Qt connects C++ data models to a QML inter
   </picture>
 </p>
 
-<table>
-  <tr><th align="left" width="140">Area</th><th align="left" width="720">Languages and tools</th></tr>
-  <tr><td>Languages</td><td>TypeScript, JavaScript, Python, Go, C, C++, Java, SQL</td></tr>
-  <tr><td>Interfaces</td><td>React, Next.js, Redux, Tailwind CSS, HTML, CSS, Qt, QML</td></tr>
-  <tr><td>Mobile</td><td>React Native, Expo, Flutter</td></tr>
-  <tr><td>APIs</td><td>Node.js, Express, FastAPI, Flask, Django, REST</td></tr>
-  <tr><td>Storage</td><td>PostgreSQL, SQLite, MongoDB, MySQL, Redis, Snowflake</td></tr>
-  <tr><td>Analytics</td><td>pandas, NumPy, Matplotlib, scikit-learn, Power BI, Tableau</td></tr>
-  <tr><td>Delivery</td><td>AWS, Azure, Google Cloud, Docker, Kubernetes, Nginx, Vercel</td></tr>
-  <tr><td>AI tooling</td><td>Model routing, MCP, RAG, Google ADK, OpenTelemetry</td></tr>
-</table>
+<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tech-stack-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech-stack-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-stack.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech-stack-light.svg">
+    <img width="100%" src="./assets/tech-stack-light.svg" alt="Languages — TypeScript, JavaScript, Python, Go, Java, C. Frontend — React, Next.js, Redux, Tailwind CSS, HTML, CSS. Backend — Node.js, Express, FastAPI, Django, Flask, REST. Mobile &amp; native — React Native, Expo, Flutter, Qt / QML, C++, CMake. SQL &amp; NoSQL — PostgreSQL, SQLite, MongoDB, MySQL, Redis, Snowflake. Analytics — pandas, NumPy, Matplotlib, scikit-learn, Power BI, Tableau. AI &amp; tooling — TensorFlow, Google ADK, MCP, Model routing, RAG, OpenTelemetry. Cloud &amp; ops — AWS, Azure, Google Cloud, Docker, Kubernetes, Nginx. Dev tools — Git, GitHub, VS Code, Postman, Figma, Vercel.">
+  </picture>
+</p>
 
 I’m interested in how teams test AI agents and trace failures across services. If you’re working on an open-source tool in that space, [I’d love to hear about it](mailto:charan.cvs@gmail.com).
 
