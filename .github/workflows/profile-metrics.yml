@@ -71,4 +71,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh GitHub profile analytics"
-          file_pattern: "README.md assets/*.svg assets/calendar.json assets/languages.json"
+          file_pattern: "README.md assets/*.svg assets/calendar.json assets/languages.json assets/metrics.md"

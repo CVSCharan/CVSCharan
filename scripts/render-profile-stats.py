@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild all README graphics and text from saved data, without network access."""
 from datetime import date, datetime, timedelta
+from html import escape
 import json
 import xml.etree.ElementTree as ET
 
@@ -135,79 +136,108 @@ def duration(count):
     return f"{count:,} day" if count == 1 else f"{count:,} days"
 
 
-def overview_rows(s):
-    return [
-        [("All-time contributions", f"{s['lifetime']:,}"), ("Current streak", duration(s["current"])),
-         ("Longest streak", duration(s["longest"]))],
-        [("Commits this past year", f"{s['commits']:,}"), ("Pull requests this past year", f"{s['prs']:,}"),
-         ("Issues opened this past year", f"{s['issues']:,}")],
-        [("PR reviews this past year", f"{s['reviews']:,}"), ("Repos contributed to", f"{s['contributed']:,}"),
-         ("Followers", f"{s['followers']:,}")],
-        [("Repositories owned", f"{s['repos']:,}"), ("Stars received", f"{s['stars']:,}"),
-         ("Forks by others", f"{s['forks']:,}")],
-    ]
+def picture(name, alt):
+    return f"""<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/{name}-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/{name}-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/{name}.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/{name}-light.svg">
+    <img width="100%" src="./assets/{name}-light.svg" alt="{escape(alt)}">
+  </picture>
+</p>"""
 
 
-def update_readme(days, s, lang, trend):
+def text_table(headers, rows):
+    """Selectable text for readers who prefer the data without graphics."""
+    def row(values):
+        return "| " + " | ".join(value.replace("|", r"\|") for value in values) + " |"
+
+    align = [":---"] + ["---:"]*(len(headers)-1)
+    return "\n".join([row(headers), row(align), *(row(values) for values in rows)])
+
+
+def render_metrics(days, s, lang, trend):
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
     if text.count(START) != 1 or text.count(END) != 1 or text.index(END) < text.index(START):
         raise ValueError("README needs one ordered pair of metrics markers")
-    shares = " · ".join(f"{name} {pct:.1f}%" for name, pct in lang["shares"].items())
+
+    activity = [
+        ("Commits", f"{s['commits']:,}"),
+        ("Pull requests", f"{s['prs']:,}"),
+        ("Issues opened", f"{s['issues']:,}"),
+        ("Pull request reviews", f"{s['reviews']:,}"),
+        ("Repositories contributed to", f"{s['contributed']:,}"),
+        ("Private contributions", f"{s['private']:,}"),
+        *((name, f"{count:,} ({share})") for name, count, share in trend["split"]),
+    ]
+    summary = [
+        ("Contributions", f"{s['year']:,}"),
+        ("Active days", f"{s['active']} of {len(days)} ({s['rate']})"),
+        ("Daily average", s["avg"]),
+        ("Busiest day", s["best"]),
+    ]
     monthly = []
     previous = None
     for month, count in trend["months"]:
         change = growth(previous, count) if previous is not None else "—"
         if month == trend["months"][-1][0]:
             change = "To date"
-        monthly.append(f"| {month:%b %Y} | {count:,} | {change} |")
+        monthly.append((f"{month:%b %Y}", f"{count:,}", change))
         previous = count
-    monthly_rows = "\n".join(monthly)
-    split_rows = "\n".join(f"| {name} | {count:,} ({share}) |" for name, count, share in trend["split"])
-    block = f"""
-<details>
-<summary>View the numbers as text</summary>
 
-| Activity | {pretty(days[0][0])} – {pretty(days[-1][0])} |
-| :--- | ---: |
-| Contributions | {s['year']:,} |
-| Active days | {s['active']} of {len(days)} ({s['rate']}) |
-| Daily average | {s['avg']} |
-{split_rows}
-| Busiest day | {s['best']} |
-| Commits | {s['commits']:,} |
-| Pull requests | {s['prs']:,} |
-| Issues opened | {s['issues']:,} |
-| Pull request reviews | {s['reviews']:,} |
-| Repositories contributed to | {s['contributed']:,} |
-| Private contributions | {s['private']:,} |
+    metrics = [
+        (f"{s['lifetime']:,}", "Contributions", f"Since {s['since']}"),
+        (duration(s["current"]), "Current streak", s["dates"]),
+        (duration(s["longest"]), "Longest streak", s["record"]),
+    ]
+    profile = [
+        ("Commits", f"{s['all_commits']:,}"),
+        ("Pull requests", f"{s['all_prs']:,}"),
+        ("Repositories", f"{s['repos']:,}"),
+        ("Non-fork repositories", f"{s['originals']:,}"),
+        ("Followers", f"{s['followers']:,}"),
+        ("Stars received", f"{s['stars']:,}"),
+        ("Forks by others", f"{s['forks']:,}"),
+        ("Watchers", f"{s['watchers']:,}"),
+    ]
+    variants("github-calendar", calendar, days, s, activity)
+    variants("github-trends", trends, trend, monthly)
+    variants("github-contributions", overview, metrics, profile)
+    variants("github-languages", languages, lang)
 
-Monthly contributions
+    period = date_range(days[0][0], days[-1][0])
+    scope = (f"GitHub detected {lang['languages']} languages across {lang['repositories']} public repositories "
+             f"({lang['mib']:.1f} MiB of source code). Forks are excluded.")
+    shares = [(name, f"{pct:.1f}%") for name, pct in lang["shares"].items()]
+    streaks = [(label, f"{value} ({note.replace('Since ', 'since ')})") for value, label, note in metrics]
+    report = [
+        "# GitHub activity",
+        text_table(("Activity", period), summary + activity),
+        "## Monthly trends",
+        text_table(("Month", "Total", "Change"), monthly),
+        "## Profile totals",
+        text_table(("Profile", "Total"), streaks + profile),
+        "## Languages by code volume",
+        scope,
+        text_table(("Language", "Share"), shares),
+    ]
+    (ASSETS / "metrics.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
 
-| Month | Total | Change |
-| :--- | ---: | ---: |
-{monthly_rows}
-
-| Profile | Total |
-| :--- | ---: |
-| Contributions since {s['since']} | {s['lifetime']:,} |
-| Current streak | {duration(s['current'])} ({s['dates']}) |
-| Longest streak | {duration(s['longest'])} ({s['record']}) |
-| Commits | {s['all_commits']:,} |
-| Pull requests | {s['all_prs']:,} |
-| Repositories | {s['repos']:,} ({s['originals']:,} non-forks) |
-| Followers | {s['followers']:,} |
-| Stars received | {s['stars']:,} |
-| Forks by others | {s['forks']:,} |
-| Watchers | {s['watchers']:,} |
-
-{lang['languages']} languages across {lang['repositories']} public non-fork repositories ({lang['mib']:.1f} MiB)
-
-{shares}
-
-</details>
-"""
-    path.write_text(text.split(START)[0] + START + block + END + text.split(END)[1], encoding="utf-8")
+    sections = [
+        picture("github-calendar", f"{s['year']:,} contributions over {s['active']} active days, {period}"),
+        picture("github-trends", f"Monthly totals and change, {trend['comparison']} {trend['change']}"),
+        "### Profile totals",
+        picture("github-contributions", f"{s['lifetime']:,} contributions since {s['since']}, "
+                f"current streak of {duration(s['current'])}"),
+        "### Languages by code volume",
+        "Share of source bytes across my public repositories, excluding forks.",
+        picture("github-languages", f"{lang['languages']} languages across {lang['repositories']} repositories"),
+        "[View all metrics in plain text](./assets/metrics.md)",
+    ]
+    block = "\n\n".join([START, *sections, END])
+    path.write_text(text.split(START)[0] + block + text.split(END)[1], encoding="utf-8")
 
 
 def main():
@@ -219,11 +249,7 @@ def main():
     trend = activity_trends(days)
     variants("hero", hero)
     variants("engineering-map", engineering_map)
-    variants("github-calendar", calendar, days, stats)
-    variants("github-trends", trends, trend)
-    variants("github-contributions", overview, overview_rows(stats))
-    variants("github-languages", languages, lang)
-    update_readme(days, stats, lang, trend)
+    render_metrics(days, stats, lang, trend)
 
 
 if __name__ == "__main__":

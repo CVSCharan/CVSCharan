@@ -1,49 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="539" viewBox="0 0 360 539" role="img" aria-labelledby="title">
-<title id="title">Monthly contributions, month-over-month change and weekday versus weekend totals</title>
-<rect x=".5" y=".5" width="359" height="538" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="614" viewBox="0 0 360 614" role="img" aria-labelledby="title">
+<title id="title">Monthly totals and change from the previous month</title>
+<rect x=".5" y=".5" width="359" height="613" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="20" y="38" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="500" font-variant-numeric="tabular-nums">Monthly contributions</text>
-<text x="20" y="66" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">Oct → Nov   +121.5%</text>
-<text x="20" y="90" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Jan 2026 – 23 Dec 2026  ·  Dec to date</text>
-<text x="20" y="124" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Jan</text>
-<text x="340" y="124" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">35</text>
-<rect x="64.00" y="113.00" width="15.62" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="149" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Feb</text>
-<text x="340" y="149" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">32</text>
-<rect x="64.00" y="138.00" width="14.28" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="174" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Mar</text>
-<text x="340" y="174" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">90</text>
-<rect x="64.00" y="163.00" width="40.17" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="199" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Apr</text>
-<text x="340" y="199" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">16</text>
-<rect x="64.00" y="188.00" width="7.14" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="224" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">May</text>
-<text x="340" y="224" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">10</text>
-<rect x="64.00" y="213.00" width="4.46" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="249" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Jun</text>
-<text x="340" y="249" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">153</text>
-<rect x="64.00" y="238.00" width="68.29" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="274" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Jul</text>
-<text x="340" y="274" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">306</text>
-<rect x="64.00" y="263.00" width="136.57" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="299" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Aug</text>
-<text x="340" y="299" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">475</text>
-<rect x="64.00" y="288.00" width="212.00" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="324" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Sep</text>
-<text x="340" y="324" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">222</text>
-<rect x="64.00" y="313.00" width="99.08" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="349" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Oct</text>
-<text x="340" y="349" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">79</text>
-<rect x="64.00" y="338.00" width="35.26" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="374" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Nov</text>
-<text x="340" y="374" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">175</text>
-<rect x="64.00" y="363.00" width="78.11" height="12.00" rx="3" fill="#137333"/>
-<text x="20" y="399" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Dec</text>
-<text x="340" y="399" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">451</text>
-<rect x="64.00" y="388.00" width="201.29" height="12.00" rx="3" fill="#137333" fill-opacity=".2" stroke="#137333" stroke-dasharray="3 2"/>
-<path d="M20 424 L340 424" stroke="#d1d9e0"/>
-<text x="20" y="454" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">When I contribute · past 365 days</text>
-<text x="20" y="486" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" font-variant-numeric="tabular-nums">Weekdays</text>
-<text x="340" y="486" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">1,437  ·  70.2%</text>
-<text x="20" y="514" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="400" font-variant-numeric="tabular-nums">Weekends</text>
-<text x="340" y="514" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">609  ·  29.8%</text>
+<text x="20" y="62" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Jan 2026 – Dec 2026</text>
+<text x="340" y="62" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">Oct → Nov  +121.5%</text>
+<rect x="1" y="82" width="358" height="40" fill="#f6f8fa"/>
+<text x="20" y="108" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">Month</text>
+<text x="234" y="108" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">Total</text>
+<text x="340" y="108" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">Change</text>
+<text x="20" y="147" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Jan 2026</text>
+<text x="234" y="147" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">35</text>
+<text x="340" y="147" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">—</text>
+<rect x="108" y="138" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="138" width="5.01" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 162.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="187" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Feb 2026</text>
+<text x="234" y="187" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">32</text>
+<text x="340" y="187" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">-8.6%</text>
+<rect x="108" y="178" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="178" width="4.58" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 202.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="227" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Mar 2026</text>
+<text x="234" y="227" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">90</text>
+<text x="340" y="227" text-anchor="end" fill="#137333" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">+181.2%</text>
+<rect x="108" y="218" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="218" width="12.88" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 242.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="267" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Apr 2026</text>
+<text x="234" y="267" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">16</text>
+<text x="340" y="267" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">-82.2%</text>
+<rect x="108" y="258" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="258" width="2.29" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 282.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="307" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">May 2026</text>
+<text x="234" y="307" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">10</text>
+<text x="340" y="307" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">-37.5%</text>
+<rect x="108" y="298" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="298" width="1.43" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 322.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="347" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Jun 2026</text>
+<text x="234" y="347" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">153</text>
+<text x="340" y="347" text-anchor="end" fill="#137333" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">+1430.0%</text>
+<rect x="108" y="338" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="338" width="21.90" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 362.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="387" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Jul 2026</text>
+<text x="234" y="387" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">306</text>
+<text x="340" y="387" text-anchor="end" fill="#137333" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">+100.0%</text>
+<rect x="108" y="378" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="378" width="43.81" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 402.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="427" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Aug 2026</text>
+<text x="234" y="427" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">475</text>
+<text x="340" y="427" text-anchor="end" fill="#137333" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">+55.2%</text>
+<rect x="108" y="418" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="418" width="68.00" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 442.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="467" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Sep 2026</text>
+<text x="234" y="467" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">222</text>
+<text x="340" y="467" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">-53.3%</text>
+<rect x="108" y="458" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="458" width="31.78" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 482.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="507" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Oct 2026</text>
+<text x="234" y="507" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">79</text>
+<text x="340" y="507" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">-64.4%</text>
+<rect x="108" y="498" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="498" width="11.31" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 522.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="547" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Nov 2026</text>
+<text x="234" y="547" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">175</text>
+<text x="340" y="547" text-anchor="end" fill="#137333" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">+121.5%</text>
+<rect x="108" y="538" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="538" width="25.05" height="8" rx="4" fill="#137333" fill-opacity=".9"/>
+<path d="M20 562.5H340" stroke="#d1d9e0" stroke-opacity=".58"/>
+<text x="20" y="587" text-anchor="start" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Dec 2026</text>
+<text x="234" y="587" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">451</text>
+<text x="340" y="587" text-anchor="end" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">To date</text>
+<rect x="108" y="578" width="68" height="8" rx="4" fill="#d1d9e0" fill-opacity=".54"/>
+<rect x="108" y="578" width="64.56" height="8" rx="4" fill="#137333" fill-opacity=".5"/>
 </svg>

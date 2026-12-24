@@ -22,10 +22,56 @@ def heatmap(card, days, top, columns):
         card.text(card.pad, top + row*step + side/2 + 4, label, 12 if small else 13, "muted")
 
 
-def calendar(card, days, stats):
+def band(card, y, height):
+    """Tint one continuous header or summary strip inside the outer border."""
+    card.add(f'<rect x="1" y="{y}" width="{card.width-2}" height="{height}" fill="{card.c["panel"]}"/>')
+
+
+def rule(card, y, left=None, right=None):
+    x1 = card.pad if left is None else left
+    x2 = card.right if right is None else right
+    card.add(f'<path d="M{x1:g} {y+.5:g}H{x2:g}" stroke="{card.c["border"]}" stroke-opacity=".58"/>')
+
+
+def detail_rows(card, top, rows):
+    """Two balanced lists on desktop, a single reading order on phones."""
+    per_column = len(rows) if card.compact else (len(rows)+1)//2
+    gap = 52
+    width = card.inner if card.compact else (card.inner-gap)/2
+    pitch = 40 if card.compact else 42
+    for index, (label, value) in enumerate(rows):
+        column, row = divmod(index, per_column)
+        left = card.pad + column*(width+gap)
+        y = top + 10 + row*pitch
+        if row:
+            rule(card, y, left, left+width)
+        card.text(left, y+pitch//2+5, label, 15 if card.compact else 16, "muted")
+        card.text(left+width, y+pitch//2+5, value, 16, anchor="end", weight=500)
+    return top + 22 + per_column*pitch
+
+
+def highlights(card, top, metrics):
+    """Three key figures with optional time ranges."""
+    dated = bool(metrics[0][2])
+    height = 110 if dated else 86
+    if not dated:
+        band(card, top, height)
+    step = card.width / len(metrics)
+    for i, (value, label, note) in enumerate(metrics):
+        x = (i+.5)*step
+        if i:
+            card.line(i*step, top+20, i*step, top+height-20)
+        card.text(x, top+36, value, 23 if card.compact else 25, "green", "middle", weight=500)
+        card.text(x, top+61, label, 14 if card.compact else 16, anchor="middle")
+        if note:
+            card.text(x, top+85, note, 14, "muted", "middle")
+    return top+height
+
+
+def calendar(card, days, stats, rows):
     small = card.compact
     start, end = days[0][0], days[-1][0]
-    period = f"{start:%d %b %Y} – {end:%d %b %Y}"
+    period = f"{len(days)} days · {start:%d %b %Y} – {end:%d %b %Y}"
     heading = f"{stats['year']:,} contributions"
     card.text(card.pad, 38 if small else 43, heading, 21 if small else 24, weight=500)
     if small:
@@ -39,37 +85,36 @@ def calendar(card, days, stats):
         heatmap(card, days, 90, 53)
 
     y = 316 if small else 210
-    card.text(card.pad, y, "Daily activity", 13, "muted")
+    card.text(card.pad, y, f"Peak · {stats['best']}", 13 if small else 14, "muted")
     card.text(card.right-118, y, "Less", 13, "muted", "end")
     for index, fill in enumerate(card.c["levels"]):
         card.add(f'<rect x="{card.right-110 + index*14}" y="{y-10}" width="11" height="11" rx="2" fill="{fill}"/>')
     card.text(card.right, y, "More", 13, "muted", "end")
-    card.line(card.pad, y+19, card.right, y+19)
-    metrics = [(stats["active"], "Active days"), (stats["rate"], "Consistency"), (stats["avg"], "Daily average")]
-    for i, (value, label) in enumerate(metrics):
-        x = card.width * (i+.5)/3
-        card.text(x, y+57, value, 24, "green", "middle", weight=500)
-        card.text(x, y+80, label, 14 if small else 16, "muted", "middle")
-    return card.svg(f"{heading}, {period}", y+104)
+    top = highlights(card, y+20, [
+        (stats["active"], "Active days", ""),
+        (stats["rate"], "Consistency", ""),
+        (stats["avg"], "Daily average", ""),
+    ])
+    return card.svg(f"{heading}, {period}", detail_rows(card, top, rows))
 
 
-def overview(card, rows):
-    """Three columns on desktop, label/value pairs on narrow screens."""
-    small = card.compact
-    for i, group in enumerate(rows):
-        top = i * (128 if small else 100)
-        if i:
-            card.line(card.pad, top, card.right, top)
-        for j, (label, value) in enumerate(group):
-            if small:
-                y = top + 36 + j*34
-                card.text(card.pad, y, label, 16, "muted")
-                card.text(card.right, y, value, 17, anchor="end", weight=500)
-            else:
-                x = card.width * (j+.5)/3
-                card.text(x, top+44, value, 24, anchor="middle", weight=500)
-                card.text(x, top+71, label, 16, "muted", "middle")
-    return card.svg("Contribution history, yearly activity and repositories", len(rows)*(128 if small else 100))
+def overview(card, metrics, rows):
+    if card.compact:
+        # Give each date range its own line on narrow screens.
+        for i, (value, label, note) in enumerate(metrics):
+            y = 12 + i*68
+            if i:
+                rule(card, y)
+            card.text(card.pad, y+28, label, 16)
+            card.text(card.pad, y+50, note, 14, "muted")
+            card.text(card.right, y+30, value, 20, "green", "end", weight=500)
+        top = y+80
+    else:
+        top = highlights(card, 8, metrics) + 8
+    band(card, top, 40)
+    card.text(card.pad, top+26, "Account", 14, "muted", weight=500)
+    card.text(card.right, top+26, "Total", 14, "muted", "end", weight=500)
+    return card.svg("All-time contributions, streaks and repositories", detail_rows(card, top+40, rows))
 
 
 # GitHub language colors. Every segment also has a text label and a percentage.
@@ -96,7 +141,7 @@ def languages(card, data):
     x = card.pad
     card.add(f'<clipPath id="bar"><rect x="{x}" y="{y}" width="{card.inner}" height="16" rx="6"/></clipPath>')
     cols = 1 if small else 3
-    gap = 42
+    gap = 46
     cell = (card.inner + gap)/cols
     for i, (name, percent) in enumerate(shares.items()):
         color = LANG_COLORS.get(name, ("#db61a2", "#d18616", "#8957e5", "#2da4aa")[i % 4])
@@ -105,58 +150,52 @@ def languages(card, data):
         card.add(f'<rect x="{x:.3f}" y="{y}" width="{width:.3f}" height="16" '
                  f'fill="{color}" clip-path="url(#bar)"/>')
         x += width
-        left = card.pad + (i % cols)*cell
-        baseline = y + 54 + (i // cols)*34
+        left = card.pad + 6 + (i % cols)*cell
+        baseline = y + 57 + (i // cols)*42
+        if i >= cols:
+            rule(card, baseline-26, left-6, left+cell-gap-6)
         card.add(f'<circle cx="{left:g}" cy="{baseline-5}" r="5.5" fill="{color}" '
                  f'stroke="{card.c["ink"]}" stroke-opacity=".18"/>')
         card.text(left+17, baseline, name, 16)
-        card.text(left+cell-gap, baseline, f"{percent:.1f}%", 15, "muted", "end", mono=True)
+        card.text(left+cell-gap-6, baseline, f"{percent:.1f}%", 16, anchor="end", weight=500)
     return card.svg(f"{summary} across {scope}", baseline+28)
 
 
-def trends(card, data):
-    """Vertical bars on wide screens, horizontal bars with a value column on phones."""
-    months = data["months"]
+def trends(card, data, monthly):
+    """Show magnitude, exact totals and monthly changes on the same baseline."""
     small = card.compact
-    green = card.c["green"]
-    peak = max(1, max(count for _, count in months))
     end = data["through"]
-    change = f'{data["comparison"]}   {data["change"]}'
+    months = data["months"]
+    peak = max(1, max(count for _, count in months))
+    total_x = 234 if small else 595
+    bar_start = 108 if small else 166
+    bar_end = total_x - (58 if small else 90)
     card.text(card.pad, 38 if small else 43, "Monthly contributions", 21 if small else 24, weight=500)
-    card.text(card.right if not small else card.pad, 66 if small else 42,
-              change, 16, "ink", "start" if small else "end", weight=500)
-    period = f"{months[0][0]:%b %Y} – {end.day} {end:%b %Y}  ·  {end:%b} to date"
-    card.text(card.pad, 90 if small else 69, period, 14, "muted")
+    period = f"{months[0][0]:%b %Y} – {end:%b %Y}" if small else f"{months[0][0]:%b %Y} – {end.day} {end:%b %Y}"
+    card.text(card.pad, 62 if small else 70, period, 14, "muted")
+    card.text(card.right, 62 if small else 43, f'{data["comparison"]}  {data["change"]}',
+              14 if small else 16, anchor="end", weight=500)
+    top = 82 if small else 92
+    band(card, top, 40)
+    for label, x, align in (("Month", card.pad, "start"), ("Total", total_x, "end"),
+                            ("Change", card.right, "end")):
+        card.text(x, top+26, label, 14, "muted", align, weight=500)
 
-    if not small:
-        for y in (118, 182, 246):
-            card.line(card.pad, y, card.right, y)
-    for i, (month, count) in enumerate(months):
-        # Distinguish the unfinished month with a lighter fill and outline.
-        style = f'fill="{green}"'
-        if i == len(months) - 1:
-            style += f' fill-opacity=".2" stroke="{green}" stroke-dasharray="3 2"'
-        if small:
-            baseline = 124 + 25*i
-            card.text(card.pad, baseline, month.strftime("%b"), 14, "muted")
-            card.text(card.right, baseline, f"{count:,}", 14, anchor="end")
-            x, y, w, h = card.pad+44, baseline-11, (card.inner-108)*count/peak, 12
-        else:
-            step = card.inner/len(months)
-            center = card.pad + (i+.5)*step
-            h = 128 * count/peak
-            x, y, w = center-17, 246-h, 34
-            card.text(center, y-9, f"{count:,}", 14, anchor="middle")
-            card.text(center, 269, month.strftime("%b"), 14, "muted", "middle")
+    pitch = 40 if small else 42
+    for i, ((_, count), (name, total, change)) in enumerate(zip(months, monthly)):
+        y = top + 40 + i*pitch
+        if i:
+            rule(card, y)
+        baseline = y + pitch//2 + 5
+        card.text(card.pad, baseline, name, 15 if small else 16)
+        card.text(total_x, baseline, total, 16, anchor="end", weight=500)
+        color = "green" if change.startswith("+") else "muted"
+        card.text(card.right, baseline, change, 14 if small else 15, color, "end")
+        width = bar_end-bar_start
+        card.add(f'<rect x="{bar_start}" y="{baseline-9}" width="{width}" height="8" '
+                 f'rx="4" fill="{card.c["border"]}" fill-opacity=".54"/>')
         if count:
-            card.add(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="3" {style}/>')
-    divider = 124 + len(months)*25 if small else 294
-    card.line(card.pad, divider, card.right, divider)
-    card.text(card.pad, divider+30, "When I contribute · past 365 days", 14, "muted")
-    for i, (name, count, share) in enumerate(data["split"]):
-        x = card.pad if small else card.pad + i*(card.inner/2+20)
-        right = card.right if small else x + card.inner/2-20
-        y = divider + 62 + (i*28 if small else 0)
-        card.text(x, y, name, 16)
-        card.text(right, y, f"{count:,}  ·  {share}", 16, anchor="end", weight=500)
-    return card.svg("Monthly contributions, month-over-month change and weekday versus weekend totals", y+25)
+            opacity = ".5" if i == len(months)-1 else ".9"
+            card.add(f'<rect x="{bar_start}" y="{baseline-9}" width="{width*count/peak:.2f}" height="8" '
+                     f'rx="4" fill="{card.c["green"]}" fill-opacity="{opacity}"/>')
+    return card.svg("Monthly totals and change from the previous month", top+52+len(months)*pitch)
