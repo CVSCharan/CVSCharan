@@ -21,18 +21,22 @@ Lately I’ve been working on how coding tools choose a model, track the cost of
 
 ## Selected projects
 
-[ORP Gateway](https://github.com/CVSCharan/orp-gateway) · FastAPI · SQLite<br>
-This local gateway routes requests from coding tools to model providers. It logs costs on your machine and shows usage in a dashboard.
+<!-- projects:start -->
 
-[OpsCopilot](https://github.com/CVSCharan/opscopilot) · Google ADK · MCP<br>
-This assistant checks local documentation before proposing an action. It waits for human approval and records each decision for review.
+<p>
+  <a href="https://github.com/CVSCharan/orp-gateway"><picture><source media="(max-width: 600px)" srcset="./assets/projects/orp-gateway-mobile.svg"><img width="100%" src="./assets/projects/orp-gateway.svg" alt="ORP Gateway · FastAPI · SQLite. This local gateway routes requests from coding tools to model providers. It logs costs on your machine and shows usage in a dashboard."></picture></a>
+</p>
 
-[Activity Tracker](https://github.com/CVSCharan/activity-tracker-desktop-cpp) · C++17 · Qt 6 · QML<br>
-I built this desktop app to learn how Qt connects C++ data models to a QML interface. It saves activity locally in JSON.
+<p>
+  <a href="https://github.com/CVSCharan/opscopilot"><picture><source media="(max-width: 600px)" srcset="./assets/projects/opscopilot-mobile.svg"><img width="100%" src="./assets/projects/opscopilot.svg" alt="OpsCopilot · Google ADK · MCP. This assistant checks local documentation before proposing an action. It waits for human approval and records each decision for review."></picture></a>
+</p>
+
+<p>
+  <a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp"><picture><source media="(max-width: 600px)" srcset="./assets/projects/activity-tracker-desktop-cpp-mobile.svg"><img width="100%" src="./assets/projects/activity-tracker-desktop-cpp.svg" alt="Activity Tracker · C++17 · Qt 6 · QML. I built this desktop app to learn how Qt connects C++ data models to a QML interface. It saves activity locally in JSON."></picture></a>
+</p>
 
 ### More projects
 
-<!-- projects:start -->
 <p align="center">
   <a href="https://github.com/CVSCharan/otp-service"><picture><source media="(max-width: 600px)" srcset="./assets/projects/otp-service-mobile.svg"><img width="49%" src="./assets/projects/otp-service.svg" alt="OTP Service"></picture></a>
   <a href="https://github.com/CVSCharan/ai-trading-monolith"><picture><source media="(max-width: 600px)" srcset="./assets/projects/ai-trading-monolith-mobile.svg"><img width="49%" src="./assets/projects/ai-trading-monolith.svg" alt="AI Trading Monolith"></picture></a>
@@ -45,6 +49,7 @@ I built this desktop app to learn how Qt connects C++ data models to a QML inter
   <a href="https://github.com/CVSCharan/swamyshotfoods-pwa"><picture><source media="(max-width: 600px)" srcset="./assets/projects/swamyshotfoods-pwa-mobile.svg"><img width="49%" src="./assets/projects/swamyshotfoods-pwa.svg" alt="Swamy Shot Foods"></picture></a>
   <a href="https://github.com/CVSCharan/portfolio-v5"><picture><source media="(max-width: 600px)" srcset="./assets/projects/portfolio-v5-mobile.svg"><img width="49%" src="./assets/projects/portfolio-v5.svg" alt="Portfolio V5"></picture></a>
 </p>
+
 <!-- projects:end -->
 
 ## Tools I use

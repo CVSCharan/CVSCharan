@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="194" viewBox="0 0 360 194">
+  <title>Activity Tracker</title>
+  <desc>I built this desktop app to learn
+how Qt connects C++ data models
+to a QML interface. It saves
+activity locally in JSON. C++17 · Qt 6 · QML</desc>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
+    }
+  </style>
+  <rect x=".5" y=".5" width="359" height="193" rx="10"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <path class="mark" transform="translate(20 21)" d="M2 4h20v14H2z M8 21h8 M12 18v3 M5 12h3l2-5 4 8 2-4h3"/>
+    <path class="arrow" transform="translate(334 33)" d="M-6 6L6-6 M-5-6h11V5"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="56" y="40" font-size="20" font-weight="500">Activity Tracker</text>
+    <text x="20" y="70" font-size="16">I built this desktop app to learn</text>
+    <text x="20" y="92" font-size="16">how Qt connects C++ data models</text>
+    <text x="20" y="114" font-size="16">to a QML interface. It saves</text>
+    <text x="20" y="136" font-size="16">activity locally in JSON.</text>
+    <text class="tech" x="20" y="170" font-size="14">C++17 · Qt 6 · QML</text>
+  </g>
+</svg>

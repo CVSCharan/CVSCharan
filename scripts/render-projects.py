@@ -19,23 +19,79 @@ PROJECTS = [
 ]
 
 
-def project_image(label, mark, small):
+# Keep deliberate phone line breaks, with one sentence per line on desktop.
+SELECTED = [
+    ("ORP Gateway", "orp-gateway", "FastAPI · SQLite",
+     "This local gateway routes requests\n"
+     "from coding tools to model providers.\n"
+     "It logs costs on your machine and\n"
+     "shows usage in a dashboard.",
+     "M3 4h6v6H3z M15 14h6v6h-6z M9 7h7a2 2 0 0 1 2 2v5 M14 10l4 4 4-4 M6 10v7h5"),
+    ("OpsCopilot", "opscopilot", "Google ADK · MCP",
+     "This assistant checks local\n"
+     "documentation before proposing an\n"
+     "action. It waits for human approval\n"
+     "and records each decision for review.",
+     "M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z M8 12l3 3 5-6"),
+    ("Activity Tracker", "activity-tracker-desktop-cpp", "C++17 · Qt 6 · QML",
+     "I built this desktop app to learn\n"
+     "how Qt connects C++ data models\n"
+     "to a QML interface. It saves\n"
+     "activity locally in JSON.",
+     "M2 4h20v14H2z M8 21h8 M12 18v3 M5 12h3l2-5 4 8 2-4h3"),
+]
+
+
+def project_style(featured=False):
     light, dark = THEMES["light"], THEMES["dark"]
+
+    def tech(theme):
+        return f" .tech {{fill:{theme['muted']}}}" if featured else ""
+
+    return f"""  <style>
+    rect {{fill:{light['panel']};stroke:{light['border']}}} text {{fill:{light['ink']}}}
+    .mark {{stroke:{light['green']}}} .arrow {{stroke:{light['muted']}}}{tech(light)}
+    @media (prefers-color-scheme:dark) {{
+      rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
+      .mark {{stroke:{dark['green']}}} .arrow {{stroke:{dark['muted']}}}{tech(dark)}
+    }}
+  </style>
+"""
+
+
+def selected_image(label, tech, description, mark, small):
+    w, pad, y, step = (360, 20, 70, 22) if small else (800, 28, 76, 24)
+    lines = description.splitlines() if small else description.replace("\n", " ").replace(". ", ".\n").splitlines()
+    footer = y + len(lines)*step + 12
+    body = "\n".join(
+        f'    <text x="{pad}" y="{y+i*step}" font-size="16">{escape(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{footer+24}" viewBox="0 0 {w} {footer+24}">
+  <title>{escape(label)}</title>
+  <desc>{escape(description)} {escape(tech)}</desc>
+{project_style(True)}  <rect x=".5" y=".5" width="{w-1}" height="{footer+23}" rx="10"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <path class="mark" transform="translate({pad} 21)" d="{mark}"/>
+    <path class="arrow" transform="translate({w-pad-6} 33)" d="M-6 6L6-6 M-5-6h11V5"/>
+  </g>
+  <g font-family="{FONT}">
+    <text x="{pad+36}" y="40" font-size="20" font-weight="500">{escape(label)}</text>
+{body}
+    <text class="tech" x="{pad}" y="{footer}" font-size="14">{escape(tech)}</text>
+  </g>
+</svg>
+"""
+
+
+def project_image(label, mark, small):
     w, h = (176, 83) if small else (390, 73)
     x, y = (18, 23) if small else (32, 32)
     tx, ty = (14, 59) if small else (60, 38)
     arrow = w - (22 if small else 30)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <title>{escape(label)}</title>
-  <style>
-    rect {{fill:{light['panel']};stroke:{light['border']}}} text {{fill:{light['ink']}}}
-    .mark {{stroke:{light['green']}}} .arrow {{stroke:{light['muted']}}}
-    @media (prefers-color-scheme:dark) {{
-      rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
-      .mark {{stroke:{dark['green']}}} .arrow {{stroke:{dark['muted']}}}
-    }}
-  </style>
-  <rect x="3.5" y=".5" width="{w-7}" height="{h-9 if small else h-11}" rx="9"/>
+{project_style()}  <rect x="3.5" y=".5" width="{w-7}" height="{h-9 if small else h-11}" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     <path class="mark" transform="translate({x-7} {y-10}) scale(.88)" d="{mark}"/>
     <path class="arrow" transform="translate({arrow} {y})" d="M-5 5L5-5 M-4-5h9v9"/>
@@ -45,23 +101,36 @@ def project_image(label, mark, small):
 """
 
 
+def project_link(slug, alt, width):
+    return (f'  <a href="https://github.com/CVSCharan/{slug}"><picture>'
+            f'<source media="(max-width: 600px)" srcset="./assets/projects/{slug}-mobile.svg">'
+            f'<img width="{width}%" src="./assets/projects/{slug}.svg" alt="{escape(alt)}"></picture></a>')
+
+
 def main():
     folder = ASSETS / "projects"
     folder.mkdir(exist_ok=True)
+    featured = []
+    for name, slug, tech, description, mark in SELECTED:
+        for small, suffix in ((False, ""), (True, "-mobile")):
+            image = selected_image(name, tech, description, mark, small)
+            (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
+        alt = f"{name} · {tech}. {description}".replace("\n", " ")
+        featured.append(f"<p>\n{project_link(slug, alt, 100)}\n</p>")
+
     links = []
     for name, slug, mark in PROJECTS:
         for small, suffix in ((False, ""), (True, "-mobile")):
             (folder / f"{slug}{suffix}.svg").write_text(project_image(name, mark, small), encoding="utf-8")
-        links.append(f'  <a href="https://github.com/CVSCharan/{slug}"><picture>'
-                     f'<source media="(max-width: 600px)" srcset="./assets/projects/{slug}-mobile.svg">'
-                     f'<img width="49%" src="./assets/projects/{slug}.svg" alt="{escape(name)}"></picture></a>')
+        links.append(project_link(slug, name, 49))
 
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
     start, end = "<!-- projects:start -->", "<!-- projects:end -->"
     before, region = text.split(start)
     _, after = region.split(end)
-    block = "\n".join([start, '<p align="center">', *links, "</p>", end])
+    grid = "\n".join(['<p align="center">', *links, "</p>"])
+    block = "\n\n".join([start, *featured, "### More projects", grid, end])
     path.write_text(before + block + after, encoding="utf-8")
 
 

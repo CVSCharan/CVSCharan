@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160">
+  <title>ORP Gateway</title>
+  <desc>This local gateway routes requests
+from coding tools to model providers.
+It logs costs on your machine and
+shows usage in a dashboard. FastAPI · SQLite</desc>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
+    }
+  </style>
+  <rect x=".5" y=".5" width="799" height="159" rx="10"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <path class="mark" transform="translate(28 21)" d="M3 4h6v6H3z M15 14h6v6h-6z M9 7h7a2 2 0 0 1 2 2v5 M14 10l4 4 4-4 M6 10v7h5"/>
+    <path class="arrow" transform="translate(766 33)" d="M-6 6L6-6 M-5-6h11V5"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="64" y="40" font-size="20" font-weight="500">ORP Gateway</text>
+    <text x="28" y="76" font-size="16">This local gateway routes requests from coding tools to model providers.</text>
+    <text x="28" y="100" font-size="16">It logs costs on your machine and shows usage in a dashboard.</text>
+    <text class="tech" x="28" y="136" font-size="14">FastAPI · SQLite</text>
+  </g>
+</svg>
