@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="44" viewBox="0 0 224 44" role="img" aria-labelledby="title">
+  <title id="title">View metrics report</title>
+  <rect x=".5" y=".5" width="223" height="43" rx="9" fill="#f6f8fa" stroke="#d1d9e0"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+    <path d="M20 13h9l5 5v13H20z M29 13v5h5 M24 22h6 M24 26h6" stroke="#137333"/>
+    <path d="M191 22h13m-5-5 5 5-5 5" stroke="#59636e"/>
+  </g>
+  <text x="112" y="27" font-size="15" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" text-anchor="middle" fill="#1f2328">View metrics report</text>
+</svg>

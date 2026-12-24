@@ -234,7 +234,6 @@ def render_metrics(days, s, lang, trend):
         "### Languages by code volume",
         "Share of source bytes across my public repositories, excluding forks.",
         picture("github-languages", f"{lang['languages']} languages across {lang['repositories']} repositories"),
-        "[View all metrics in plain text](./assets/metrics.md)",
     ]
     block = "\n\n".join([START, *sections, END])
     path.write_text(text.split(START)[0] + block + text.split(END)[1], encoding="utf-8")

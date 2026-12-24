@@ -111,9 +111,17 @@ Share of source bytes across my public repositories, excluding forks.
   </picture>
 </p>
 
-[View all metrics in plain text](./assets/metrics.md)
-
 <!-- metrics:end -->
+
+<p align="center">
+  <a href="./assets/metrics.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-button.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-button-light.svg">
+      <img src="./assets/metrics-button-light.svg" width="224" alt="View metrics report">
+    </picture>
+  </a>
+</p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=cvscharan&amp;label=Profile%20views&amp;color=137333&amp;style=flat" alt="Profile views counted by Komarev">
