@@ -75,8 +75,8 @@
 <rect x="108" y="538" width="25.05" height="8" rx="4" fill="#56d364" fill-opacity=".9"/>
 <path d="M20 562.5H340" stroke="#30363d" stroke-opacity=".58"/>
 <text x="20" y="587" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Dec 2026</text>
-<text x="234" y="587" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">463</text>
+<text x="234" y="587" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">465</text>
 <text x="340" y="587" text-anchor="end" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">To date</text>
 <rect x="108" y="578" width="68" height="8" rx="4" fill="#30363d" fill-opacity=".54"/>
-<rect x="108" y="578" width="66.28" height="8" rx="4" fill="#56d364" fill-opacity=".5"/>
+<rect x="108" y="578" width="66.57" height="8" rx="4" fill="#56d364" fill-opacity=".5"/>
 </svg>
