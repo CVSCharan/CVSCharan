@@ -1,19 +1,19 @@
 # GitHub activity
 
-| Activity | 24 Dec 2025 – 23 Dec 2026 |
+| Activity | 25 Dec 2025 – 24 Dec 2026 |
 | :--- | ---: |
-| Contributions | 2,046 |
-| Active days | 153 of 365 (42%) |
+| Contributions | 2,054 |
+| Active days | 154 of 365 (42%) |
 | Daily average | 5.6 |
 | Busiest day | 91 on 1 Sep 2026 |
-| Commits | 1,752 |
-| Pull requests | 75 |
+| Commits | 1,759 |
+| Pull requests | 76 |
 | Issues opened | 0 |
 | Pull request reviews | 0 |
 | Repositories contributed to | 12 |
 | Private contributions | 160 |
-| Weekdays | 1,437 (70.2%) |
-| Weekends | 609 (29.8%) |
+| Weekdays | 1,445 (70.4%) |
+| Weekends | 609 (29.6%) |
 
 ## Monthly trends
 
@@ -30,17 +30,17 @@
 | Sep 2026 | 222 | -53.3% |
 | Oct 2026 | 79 | -64.4% |
 | Nov 2026 | 175 | +121.5% |
-| Dec 2026 | 451 | To date |
+| Dec 2026 | 459 | To date |
 
 ## Profile totals
 
 | Profile | Total |
 | :--- | ---: |
-| Contributions | 3,288 (since 13 Jul 2017) |
-| Current streak | 16 days (8 Dec – 23 Dec 2026) |
+| Contributions | 3,292 (since 13 Jul 2017) |
+| Current streak | 17 days (8 Dec – 24 Dec 2026) |
 | Longest streak | 31 days (5 Aug – 4 Sep 2026) |
-| Commits | 2,326 |
-| Pull requests | 103 |
+| Commits | 2,329 |
+| Pull requests | 104 |
 | Repositories | 233 |
 | Non-fork repositories | 193 |
 | Followers | 3 |
@@ -57,8 +57,8 @@ GitHub detected 24 languages across 188 public repositories (13.8 MiB of source 
 | TypeScript | 70.0% |
 | JavaScript | 9.5% |
 | CSS | 7.4% |
-| Python | 4.6% |
-| HTML | 3.4% |
+| Python | 4.7% |
+| HTML | 3.3% |
 | QML | 2.2% |
 | Go | 1.1% |
 | C++ | 0.5% |
