@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="83" viewBox="0 0 176 83">
+  <title>OTP Service</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+    }
+  </style>
+  <rect x="3.5" y=".5" width="169" height="74" rx="9"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <path class="mark" transform="translate(11 13) scale(.88)" d="M4 14a6 6 0 1 1 8.5 0 6 6 0 0 1-8.5 0 M12.5 14l7 7 2-2 M17 18.5l2-2 M7 8h.1"/>
+    <path class="arrow" transform="translate(154 23)" d="M-5 5L5-5 M-4-5h9v9"/>
+  </g>
+  <text x="14" y="59" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400">OTP Service</text>
+</svg>
