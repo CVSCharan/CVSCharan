@@ -81,7 +81,7 @@ I’m interested in how teams test AI agents and trace failures across services.
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/github-calendar-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-calendar.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-calendar-light.svg">
-    <img width="100%" src="./assets/github-calendar-light.svg" alt="2,056 contributions over 154 active days, 25 Dec 2025 – 24 Dec 2026">
+    <img width="100%" src="./assets/github-calendar-light.svg" alt="2,058 contributions over 154 active days, 25 Dec 2025 – 24 Dec 2026">
   </picture>
 </p>
 
@@ -103,7 +103,7 @@ I’m interested in how teams test AI agents and trace failures across services.
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/github-contributions-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contributions.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-contributions-light.svg">
-    <img width="100%" src="./assets/github-contributions-light.svg" alt="3,294 contributions since 13 Jul 2017, current streak of 17 days">
+    <img width="100%" src="./assets/github-contributions-light.svg" alt="3,296 contributions since 13 Jul 2017, current streak of 17 days">
   </picture>
 </p>
 
