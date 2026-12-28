@@ -38,7 +38,7 @@ Lately I’ve been working on how coding tools choose a model, track the cost of
 ### More projects
 
 <p align="center">
-  <a href="https://github.com/CVSCharan/otp-service"><picture><source media="(max-width: 600px)" srcset="./assets/projects/otp-service-mobile.svg"><img width="49%" src="./assets/projects/otp-service.svg" alt="OTP Service (fork)"></picture></a>
+  <a href="https://github.com/CVSCharan/py-url-shortener-monolith"><picture><source media="(max-width: 600px)" srcset="./assets/projects/py-url-shortener-monolith-mobile.svg"><img width="49%" src="./assets/projects/py-url-shortener-monolith.svg" alt="URL Shortener"></picture></a>
   <a href="https://github.com/CVSCharan/ai-trading-monolith"><picture><source media="(max-width: 600px)" srcset="./assets/projects/ai-trading-monolith-mobile.svg"><img width="49%" src="./assets/projects/ai-trading-monolith.svg" alt="AI Trader"></picture></a>
   <a href="https://github.com/CVSCharan/lead-forge-web"><picture><source media="(max-width: 600px)" srcset="./assets/projects/lead-forge-web-mobile.svg"><img width="49%" src="./assets/projects/lead-forge-web.svg" alt="Lead Forge Web"></picture></a>
   <a href="https://github.com/CVSCharan/lead-forge-engine"><picture><source media="(max-width: 600px)" srcset="./assets/projects/lead-forge-engine-mobile.svg"><img width="49%" src="./assets/projects/lead-forge-engine.svg" alt="Lead Forge Engine"></picture></a>

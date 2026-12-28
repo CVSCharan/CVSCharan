@@ -24,7 +24,7 @@ The cards embed local copies of the artwork in [project-logos](project-logos/).
 
 | Project | Logo source |
 | --- | --- |
-| OTP Service (fork) | [Admin interface icon](https://github.com/CVSCharan/otp-service/blob/c34777219ef9ddce9ef84cb6239c7b5aa25dc12b/web/public/favicon.svg). The [project README](https://github.com/CVSCharan/otp-service/blob/c34777219ef9ddce9ef84cb6239c7b5aa25dc12b/README.md#overview) credits [knadh/otpgateway](https://github.com/knadh/otpgateway). |
+| URL Shortener | [Navigation icon](https://github.com/CVSCharan/py-url-shortener-monolith/blob/38417b0f17b6553a3b09553895249e5de19c8332/templates/base.html#L80-L103) with the original link path and app colors |
 | AI Trader | [Web app logo](https://github.com/CVSCharan/ai-trading-monolith/blob/11f2afa8dc6283648329cf74dcc8b62de54b8302/apps/web/public/logo.svg) |
 | Lead Forge Web | [App icon](https://github.com/CVSCharan/lead-forge-web/blob/2c6d8aad3e4302f0e5dabb50adebae9ed6b702577dc27c9c241a04bb66bc68eb/src/app/icon.svg) |
 | Lead Forge Engine | [Original profile icon](project-logos/lead-forge-engine.svg) using the Lead Forge palette and a stack of layers |

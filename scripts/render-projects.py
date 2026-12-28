@@ -5,7 +5,7 @@ from html import escape
 from profile_theme import ASSETS, FONT, ROOT, THEMES
 
 PROJECTS = [
-    ("OTP Service (fork)", "otp-service"),
+    ("URL Shortener", "py-url-shortener-monolith"),
     ("AI Trader", "ai-trading-monolith"),
     ("Lead Forge Web", "lead-forge-web"),
     ("Lead Forge Engine", "lead-forge-engine"),

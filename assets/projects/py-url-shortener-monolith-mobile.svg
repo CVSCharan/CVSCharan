@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="83" viewBox="0 0 176 83">
+  <title>URL Shortener</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+    }
+  </style>
+  <rect x="3.5" y=".5" width="169" height="74" rx="9"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <image x="14" y="12" width="24" height="24" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8dGl0bGU+VVJMIFNob3J0ZW5lcjwvdGl0bGU+CiAgPHJlY3QgeD0iLjUiIHk9Ii41IiB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHJ4PSI0IiBmaWxsPSIjMDkwOTBiIiBzdHJva2U9IiMyNzI3MmEiLz4KICA8c3ZnIHg9IjYiIHk9IjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYWZhZmEiPgogICAgPHBhdGggc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiCiAgICAgICAgICBkPSJNMTMuODI4IDEwLjE3MmE0IDQgMCAwMC01LjY1NiAwbC00IDRhNCA0IDAgMTA1LjY1NiA1LjY1NmwxLjEwMi0xLjEwMW0tLjc1OC00Ljg5OWE0IDQgMCAwMDUuNjU2IDBsNC00YTQgNCAwIDAwLTUuNjU2LTUuNjU2bC0xLjEgMS4xIi8+CiAgPC9zdmc+Cjwvc3ZnPgo="/>
+    <path class="arrow" transform="translate(154 24)" d="M-5 5L5-5 M-4-5h9v9"/>
+  </g>
+  <text x="14" y="59" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400">URL Shortener</text>
+</svg>
