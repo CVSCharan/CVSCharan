@@ -38,15 +38,15 @@ Lately I’ve been working on how coding tools choose a model, track the cost of
 ### More projects
 
 <p align="center">
-  <a href="https://github.com/CVSCharan/otp-service"><picture><source media="(max-width: 600px)" srcset="./assets/projects/otp-service-mobile.svg"><img width="49%" src="./assets/projects/otp-service.svg" alt="OTP Service"></picture></a>
-  <a href="https://github.com/CVSCharan/ai-trading-monolith"><picture><source media="(max-width: 600px)" srcset="./assets/projects/ai-trading-monolith-mobile.svg"><img width="49%" src="./assets/projects/ai-trading-monolith.svg" alt="AI Trading Monolith"></picture></a>
+  <a href="https://github.com/CVSCharan/otp-service"><picture><source media="(max-width: 600px)" srcset="./assets/projects/otp-service-mobile.svg"><img width="49%" src="./assets/projects/otp-service.svg" alt="OTP Service (fork)"></picture></a>
+  <a href="https://github.com/CVSCharan/ai-trading-monolith"><picture><source media="(max-width: 600px)" srcset="./assets/projects/ai-trading-monolith-mobile.svg"><img width="49%" src="./assets/projects/ai-trading-monolith.svg" alt="AI Trader"></picture></a>
   <a href="https://github.com/CVSCharan/lead-forge-web"><picture><source media="(max-width: 600px)" srcset="./assets/projects/lead-forge-web-mobile.svg"><img width="49%" src="./assets/projects/lead-forge-web.svg" alt="Lead Forge Web"></picture></a>
   <a href="https://github.com/CVSCharan/lead-forge-engine"><picture><source media="(max-width: 600px)" srcset="./assets/projects/lead-forge-engine-mobile.svg"><img width="49%" src="./assets/projects/lead-forge-engine.svg" alt="Lead Forge Engine"></picture></a>
-  <a href="https://github.com/CVSCharan/signal-scout"><picture><source media="(max-width: 600px)" srcset="./assets/projects/signal-scout-mobile.svg"><img width="49%" src="./assets/projects/signal-scout.svg" alt="Signal Scout"></picture></a>
+  <a href="https://github.com/CVSCharan/signal-scout"><picture><source media="(max-width: 600px)" srcset="./assets/projects/signal-scout-mobile.svg"><img width="49%" src="./assets/projects/signal-scout.svg" alt="SignalScout"></picture></a>
   <a href="https://github.com/CVSCharan/devpulse"><picture><source media="(max-width: 600px)" srcset="./assets/projects/devpulse-mobile.svg"><img width="49%" src="./assets/projects/devpulse.svg" alt="DevPulse"></picture></a>
   <a href="https://github.com/CVSCharan/specforge"><picture><source media="(max-width: 600px)" srcset="./assets/projects/specforge-mobile.svg"><img width="49%" src="./assets/projects/specforge.svg" alt="SpecForge"></picture></a>
-  <a href="https://github.com/CVSCharan/ott-monolith"><picture><source media="(max-width: 600px)" srcset="./assets/projects/ott-monolith-mobile.svg"><img width="49%" src="./assets/projects/ott-monolith.svg" alt="OTT Monolith"></picture></a>
-  <a href="https://github.com/CVSCharan/swamyshotfoods-pwa"><picture><source media="(max-width: 600px)" srcset="./assets/projects/swamyshotfoods-pwa-mobile.svg"><img width="49%" src="./assets/projects/swamyshotfoods-pwa.svg" alt="Swamy Shot Foods"></picture></a>
+  <a href="https://github.com/CVSCharan/ott-monolith"><picture><source media="(max-width: 600px)" srcset="./assets/projects/ott-monolith-mobile.svg"><img width="49%" src="./assets/projects/ott-monolith.svg" alt="StreamForge"></picture></a>
+  <a href="https://github.com/CVSCharan/swamyshotfoods-pwa"><picture><source media="(max-width: 600px)" srcset="./assets/projects/swamyshotfoods-pwa-mobile.svg"><img width="49%" src="./assets/projects/swamyshotfoods-pwa.svg" alt="Swamy’s Hot Foods"></picture></a>
   <a href="https://github.com/CVSCharan/portfolio-v5"><picture><source media="(max-width: 600px)" srcset="./assets/projects/portfolio-v5-mobile.svg"><img width="49%" src="./assets/projects/portfolio-v5.svg" alt="Portfolio V5"></picture></a>
 </p>
 

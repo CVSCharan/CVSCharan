@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>SignalScout</title>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#052f33" stroke="#17605e" stroke-width="2"/>
+  <path d="M32 32V10A22 22 0 0 1 48 17Z" fill="#2dd4bf" opacity=".35"/>
+  <path d="M34 11a21 21 0 1 0 18 15 M30 21a11 11 0 1 0 13 11" stroke="#39dbc4" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M32 32 49 15" stroke="#e1fff7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="5" fill="#e1fff7"/>
+  <circle cx="49" cy="15" r="5" fill="#fcd34d"/>
+</svg>

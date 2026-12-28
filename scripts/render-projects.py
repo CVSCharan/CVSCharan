@@ -4,19 +4,17 @@ from base64 import b64encode
 from html import escape
 from profile_theme import ASSETS, FONT, ROOT, THEMES
 
-# Each mark uses a 24 by 24 canvas.
 PROJECTS = [
-    ("OTP Service", "otp-service",
-     "M4 14a6 6 0 1 1 8.5 0 6 6 0 0 1-8.5 0 M12.5 14l7 7 2-2 M17 18.5l2-2 M7 8h.1"),
-    ("AI Trading Monolith", "ai-trading-monolith", "M2 18l7-8 4 4 9-10 M15 4h7v7 M3 21h18"),
-    ("Lead Forge Web", "lead-forge-web", "M3 4h18v16H3z M3 9h18 M8 9v11 M6 6.5h.2"),
-    ("Lead Forge Engine", "lead-forge-engine", "M3 4h18v6H3z M3 14h18v6H3z M6 7h2 M6 17h2"),
-    ("Signal Scout", "signal-scout", "M12 12l7-7 M21 11a9 9 0 1 1-8-8 M17 12a5 5 0 1 1-5-5"),
-    ("DevPulse", "devpulse", "M2 12h5l3-9 4 18 3-9h5"),
-    ("SpecForge", "specforge", "M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h4"),
-    ("OTT Monolith", "ott-monolith", "M2 4h20v14H2z M10 8l5 3-5 3z M8 21h8"),
-    ("Swamy Shot Foods", "swamyshotfoods-pwa", "M3 8h18l-1 13H4z M8 10V7a4 4 0 1 1 8 0v3"),
-    ("Portfolio V5", "portfolio-v5", "M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2"),
+    ("OTP Service (fork)", "otp-service"),
+    ("AI Trader", "ai-trading-monolith"),
+    ("Lead Forge Web", "lead-forge-web"),
+    ("Lead Forge Engine", "lead-forge-engine"),
+    ("SignalScout", "signal-scout"),
+    ("DevPulse", "devpulse"),
+    ("SpecForge", "specforge"),
+    ("StreamForge", "ott-monolith"),
+    ("Swamy’s Hot Foods", "swamyshotfoods-pwa"),
+    ("Portfolio V5", "portfolio-v5"),
 ]
 
 
@@ -34,14 +32,19 @@ def cvsthra_logo(pad):
     </g>"""
 
 
-def project_logo(filename):
+def logo_uri(filename):
     # Embedding keeps each logo's gradients, text and theme styles isolated.
     source = ASSETS / "project-logos" / filename
-    data = b64encode(source.read_bytes()).decode("ascii")
+    mime = {".svg": "image/svg+xml", ".png": "image/png"}[source.suffix]
+    return f"data:{mime};base64," + b64encode(source.read_bytes()).decode("ascii")
+
+
+def project_logo(filename):
+    uri = logo_uri(filename)
 
     def render(pad):
         return (f'<image x="{pad-2}" y="19" width="28" height="28" '
-                f'href="data:image/svg+xml;base64,{data}"/>')
+                f'href="{uri}"/>')
 
     return render
 
@@ -111,17 +114,28 @@ def featured_image(label, tech, description, mark, small):
 """
 
 
-def project_image(label, mark, small):
+def project_image(label, slug, small):
     w, h = (176, 83) if small else (390, 73)
-    x, y = (18, 23) if small else (32, 32)
+    cx, cy, size = (26, 24, 24) if small else (35, 32, 26)
+    extension = ".png" if slug in {"portfolio-v5", "swamyshotfoods-pwa"} else ".svg"
+    uri = logo_uri(slug + extension)
+    tile = ""
+    if slug == "portfolio-v5":
+        # Keep the thin blue monogram legible on both backgrounds.
+        tile = (f'<rect style="fill:#fff;stroke:#d1d9e0" stroke-width="1" '
+                f'x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" rx="6"/>')
+        size -= 2
+    elif slug == "swamyshotfoods-pwa":
+        # Compensate for the app PNG's transparent margins.
+        size += 4
     tx, ty = (14, 59) if small else (60, 38)
     arrow = w - (22 if small else 30)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <title>{escape(label)}</title>
 {project_style()}  <rect x="3.5" y=".5" width="{w-7}" height="{h-9 if small else h-11}" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    <path class="mark" transform="translate({x-7} {y-10}) scale(.88)" d="{mark}"/>
-    <path class="arrow" transform="translate({arrow} {y})" d="M-5 5L5-5 M-4-5h9v9"/>
+    {tile}<image x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" href="{uri}"/>
+    <path class="arrow" transform="translate({arrow} {cy})" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
   <text x="{tx}" y="{ty}" font-family="{FONT}" font-size="{15 if small else 17}" font-weight="400">{escape(label)}</text>
 </svg>
@@ -146,9 +160,9 @@ def main():
         featured.append(f"<p>\n{project_link(slug, alt, 100)}\n</p>")
 
     links = []
-    for name, slug, mark in PROJECTS:
+    for name, slug in PROJECTS:
         for small, suffix in ((False, ""), (True, "-mobile")):
-            (folder / f"{slug}{suffix}.svg").write_text(project_image(name, mark, small), encoding="utf-8")
+            (folder / f"{slug}{suffix}.svg").write_text(project_image(name, slug, small), encoding="utf-8")
         links.append(project_link(slug, name, 49))
 
     path = ROOT / "README.md"
