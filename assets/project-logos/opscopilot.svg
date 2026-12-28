@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>OpsCopilot</title>
+  <defs>
+    <linearGradient id="loop" x1="6" y1="4" x2="23" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14b89a"/>
+      <stop offset="1" stop-color="#00836e"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .approval {stroke:#172f42}
+    @media (prefers-color-scheme:dark) {
+      .approval {stroke:#f0f6fc}
+    }
+  </style>
+  <g fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="url(#loop)" d="M21.1 5.5A11.8 11.8 0 0 0 5.35 22L3.7 28.1 10 26.3A11.8 11.8 0 0 0 27.2 15.3"/>
+    <path class="approval" d="m11 14.7 4.3 4.3L28 6.3"/>
+  </g>
+</svg>

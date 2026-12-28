@@ -13,7 +13,7 @@ python3 -B scripts/render-stack.py "$icons"
 ## Featured projects
 
 - CVSTHRA Gateway uses the [logo from its web interface](https://github.com/CVSCharan/cvsthra-gateway/blob/main/web/src/components/OrpLogo.tsx).
-- OpsCopilot uses a shield and checkmark drawn for this profile.
+- OpsCopilot uses an original [speech bubble and approval check](project-logos/opscopilot.svg) designed for this profile.
 - Activity Tracker uses the [desktop app icon](https://github.com/CVSCharan/activity-tracker-desktop-cpp/blob/85db294759f4ac976578edf0bc07577391729461/resources/icons/app_icon.svg), stored locally in `project-logos/activity-tracker.svg`.
 
 Run `python3 -B scripts/render-projects.py` to rebuild the desktop and mobile cards and their README links.

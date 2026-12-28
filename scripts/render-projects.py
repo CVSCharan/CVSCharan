@@ -34,12 +34,16 @@ def cvsthra_logo(pad):
     </g>"""
 
 
-def activity_tracker_logo(pad):
-    # Embed the original SVG so its gradients, text and panel keep their own styles.
-    source = ASSETS / "project-logos" / "activity-tracker.svg"
+def project_logo(filename):
+    # Embedding keeps each logo's gradients, text and theme styles isolated.
+    source = ASSETS / "project-logos" / filename
     data = b64encode(source.read_bytes()).decode("ascii")
-    return (f'<image x="{pad-2}" y="19" width="28" height="28" '
-            f'href="data:image/svg+xml;base64,{data}"/>')
+
+    def render(pad):
+        return (f'<image x="{pad-2}" y="19" width="28" height="28" '
+                f'href="data:image/svg+xml;base64,{data}"/>')
+
+    return render
 
 
 # Keep deliberate phone line breaks, with one sentence per line on desktop.
@@ -55,13 +59,13 @@ FEATURED = [
      "using your team’s runbooks.\n"
      "It drafts tickets for human review and\n"
      "records approvals in an audit log.",
-     "M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z M8 12l3 3 5-6"),
+     project_logo("opscopilot.svg")),
     ("Activity Tracker", "activity-tracker-desktop-cpp", "C++17 · Qt 6 · QML · Qt Quick · CMake",
      "Activity Tracker lets you prioritize tasks\n"
      "and move them across a Kanban board.\n"
      "It totals the time you plan for each day\n"
      "and saves your tasks locally in JSON.",
-     activity_tracker_logo),
+     project_logo("activity-tracker.svg")),
 ]
 
 
@@ -86,8 +90,6 @@ def featured_image(label, tech, description, mark, small):
     w, pad, y, step = (360, 20, 70, 22) if small else (800, 28, 76, 24)
     lines = description.splitlines() if small else description.replace("\n", " ").replace(". ", ".\n").splitlines()
     footer = y + len(lines)*step + 12
-    icon = (mark(pad) if callable(mark)
-            else f'<path class="mark" transform="translate({pad} 21)" d="{mark}"/>')
     body = "\n".join(
         f'    <text x="{pad}" y="{y+i*step}" font-size="16">{escape(line)}</text>'
         for i, line in enumerate(lines)
@@ -97,7 +99,7 @@ def featured_image(label, tech, description, mark, small):
   <desc>{escape(description)} {escape(tech)}</desc>
 {project_style(True)}  <rect x=".5" y=".5" width="{w-1}" height="{footer+23}" rx="10"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    {icon}
+    {mark(pad)}
     <path class="arrow" transform="translate({w-pad-6} 33)" d="M-6 6L6-6 M-5-6h11V5"/>
   </g>
   <g font-family="{FONT}">
