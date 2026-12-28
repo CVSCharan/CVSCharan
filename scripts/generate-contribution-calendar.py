@@ -20,6 +20,10 @@ def fetch_calendar(start: date, end: date):
       user(login: $login) {
         followers { totalCount }
         contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          totalRepositoriesWithContributedCommits
+          totalPullRequestContributions
+          restrictedContributionsCount
           totalIssueContributions
           totalPullRequestReviewContributions
           contributionCalendar {
@@ -63,7 +67,8 @@ def fetch_calendar(start: date, end: date):
 
 
 def main():
-    today = datetime.now(timezone.utc).date()
+    fetched = datetime.now(timezone.utc)
+    today = fetched.date()
     start = today - timedelta(days=364)
     user = fetch_calendar(start, today)
     collection = user["contributionsCollection"]
@@ -76,7 +81,19 @@ def main():
     }
     if len(days) != 365 or sum(days.values()) != calendar["totalContributions"]:
         raise SystemExit("Incomplete calendar or mismatched contribution total.")
+    # A rolling year omits January 1 on the last day of a leap year.
+    january = today.replace(month=1, day=1)
+    ytd = sum(count for day, count in days.items() if day >= january.isoformat())
+    if start > january:
+        extra = fetch_calendar(january, january)
+        ytd += extra["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     snapshot = {
+        "fetched_at": fetched.isoformat(timespec="seconds"),
+        "ytd": ytd,
+        "private": collection["restrictedContributionsCount"],
+        "commits": collection["totalCommitContributions"],
+        "commit_repos": collection["totalRepositoriesWithContributedCommits"],
+        "prs": collection["totalPullRequestContributions"],
         "followers": user["followers"]["totalCount"],
         "issues": collection["totalIssueContributions"],
         "reviews": collection["totalPullRequestReviewContributions"],

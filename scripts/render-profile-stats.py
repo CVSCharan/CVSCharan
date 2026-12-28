@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild all README graphics and text from saved data, without network access."""
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 import json
 import xml.etree.ElementTree as ET
@@ -122,9 +122,8 @@ def profile_stats(days):
     stats.update(
         lifetime=number(streak, "Total Contributions", -1),
         since=since,
-        commits=number(activity, "Commits"), all_commits=number(activity, "Commits", 2),
-        prs=number(activity, "Pull Requests"), all_prs=number(activity, "Pull Requests", 2),
-        contributed=number(activity, "Contributed To"), private=number(activity, "Private Contributions"),
+        all_commits=number(activity, "Commits", 2), all_prs=number(activity, "Pull Requests", 2),
+        contributed=number(activity, "Contributed To"),
         originals=number(repos, "My Repositories"), repos=number(repos, "My Repositories", 2),
         stars=number(repos, "Starred By", 2), forks=number(repos, "Forked By", 2),
         watchers=number(repos, "Watched By", 2),
@@ -139,8 +138,10 @@ def duration(count):
 def picture(name, alt):
     return f"""<p>
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/{name}-mobile.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/{name}-mobile-light.svg">
+    <source media="(max-width: 460px) and (prefers-color-scheme: dark)" srcset="./assets/{name}-mobile.svg">
+    <source media="(max-width: 460px) and (prefers-color-scheme: light)" srcset="./assets/{name}-mobile-light.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/{name}-tablet.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/{name}-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/{name}.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/{name}-light.svg">
     <img width="100%" src="./assets/{name}-light.svg" alt="{escape(alt)}">
@@ -163,12 +164,24 @@ def render_metrics(days, s, lang, trend):
     if text.count(START) != 1 or text.count(END) != 1 or text.index(END) < text.index(START):
         raise ValueError("README needs one ordered pair of metrics markers")
 
+    last_day = days[-1][0]
+    updated = datetime.fromisoformat(s["fetched_at"]).astimezone(timezone(timedelta(hours=5, minutes=30)))
+    stamp = f"Updated {updated:%d %b %Y at %H:%M} IST · Activity dates use UTC"
+    recent = [
+        (f"Today ({last_day.day} {last_day:%b})", f"{days[-1][1]:,}"),
+        ("Last 7 days", f"{sum(n for _, n in days[-7:]):,}"),
+        (f"{last_day.year} to date", f"{s['ytd']:,}"),
+    ]
+    if not 0 <= s["private"] <= s["year"]:
+        raise ValueError("Restricted contributions outside calendar total")
     activity = [
         ("Commits", f"{s['commits']:,}"),
         ("Pull requests", f"{s['prs']:,}"),
         ("Issues opened", f"{s['issues']:,}"),
         ("Pull request reviews", f"{s['reviews']:,}"),
-        ("Repositories contributed to", f"{s['contributed']:,}"),
+        ("Repositories with commits", f"{s['commit_repos']:,}"),
+        ("External repositories contributed to", f"{s['contributed']:,}"),
+        ("Public contributions", f"{s['year'] - s['private']:,}"),
         ("Private contributions", f"{s['private']:,}"),
         *((name, f"{count:,} ({share})") for name, count, share in trend["split"]),
     ]
@@ -202,10 +215,10 @@ def render_metrics(days, s, lang, trend):
         ("Forks by others", f"{s['forks']:,}"),
         ("Watchers", f"{s['watchers']:,}"),
     ]
-    variants("github-calendar", calendar, days, s, activity)
-    variants("github-trends", trends, trend, monthly)
-    variants("github-contributions", overview, metrics, profile)
-    variants("github-languages", languages, lang)
+    variants("github-calendar", calendar, days, s, recent, activity, tablet=True)
+    variants("github-trends", trends, trend, monthly, tablet=True)
+    variants("github-contributions", overview, metrics, profile, tablet=True)
+    variants("github-languages", languages, lang, tablet=True)
 
     period = date_range(days[0][0], days[-1][0])
     scope = (f"GitHub detected {lang['languages']} languages across {lang['repositories']} public repositories "
@@ -214,7 +227,9 @@ def render_metrics(days, s, lang, trend):
     streaks = [(label, f"{value} ({note.replace('Since ', 'since ')})") for value, label, note in metrics]
     report = [
         "# GitHub activity",
-        text_table(("Activity", period), summary + activity),
+        stamp,
+        text_table(("Period", "Contributions"), recent),
+        text_table(("Last 365 days", period), summary + activity),
         "## Monthly trends",
         text_table(("Month", "Total", "Change"), monthly),
         "## Profile totals",
@@ -226,7 +241,9 @@ def render_metrics(days, s, lang, trend):
     (ASSETS / "metrics.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
 
     sections = [
-        picture("github-calendar", f"{s['year']:,} contributions over {s['active']} active days, {period}"),
+        f"<sub>{stamp}</sub>",
+        picture("github-calendar", f"{s['year']:,} contributions over {s['active']} active days, {period}. "
+                + " · ".join(f"{label} {value}" for label, value in recent)),
         picture("github-trends", f"Monthly totals and change, {trend['comparison']} {trend['change']}"),
         "### Profile totals",
         picture("github-contributions", f"{s['lifetime']:,} contributions since {s['since']}, "
@@ -244,9 +261,10 @@ def main():
     days = sorted((date.fromisoformat(day), count) for day, count in snapshot["days"].items())
     lang = json.loads((ASSETS / "languages.json").read_text(encoding="utf-8"))
     stats = profile_stats(days)
-    stats.update({name: snapshot[name] for name in ("followers", "issues", "reviews")})
+    stats.update({name: snapshot[name] for name in
+                  ("followers", "issues", "reviews", "commits", "commit_repos", "prs", "private", "fetched_at", "ytd")})
     trend = activity_trends(days)
-    variants("hero", hero)
+    variants("hero", hero, tablet=True)
     variants("engineering-map", engineering_map)
     render_metrics(days, stats, lang, trend)
 

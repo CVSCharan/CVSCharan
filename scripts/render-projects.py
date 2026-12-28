@@ -3,6 +3,7 @@
 from base64 import b64encode
 from functools import lru_cache
 from html import escape
+from textwrap import wrap
 from profile_theme import ASSETS, FONT, ROOT, THEMES
 
 # Each pair of phone lines forms one desktop line.
@@ -151,7 +152,11 @@ def tech_grid(stack, width, pad, top, *, columns, size, font, pitch):
     parts = [f'    <path class="divider" d="M{pad} {top+.5}H{width-pad}"/>']
     step = (width - 2*pad) / columns
     # Leave more room for Google ADK in the middle of the phone layout.
-    offsets = (0, 92, 216) if columns == 3 else [round(i*step) for i in range(columns)]
+    offsets = [round(i*step) for i in range(columns)]
+    if columns == 3:
+        offsets = (0, 92, 216)
+    elif columns == 5 and width == 550:
+        offsets = (0, 94, 216, 315, 422)
     for index, name in enumerate(stack.split(" · ")):
         row, col = divmod(index, columns)
         x = pad + offsets[col]
@@ -165,13 +170,48 @@ def tech_grid(stack, width, pad, top, *, columns, size, font, pitch):
     return "\n".join(parts)
 
 
-def featured_image(label, tech, description, mark, small):
+# GitHub adds the profile sidebar at desktop widths. Use the same compact
+# layout for small laptops and tablets, with the phone variant first.
+SIZES = (("-mobile", "(max-width: 460px)"), ("-tablet", "(max-width: 960px)"), ("", None))
+STATUS = {
+    "CVSTHRA Gateway": "Local",
+    "OpsCopilot": "v0.1.0",
+    "Activity Tracker": "Prototype",
+    "URL Shortener": "Live",
+    "Portfolio V5": "Live",
+    "Lead Forge Web": "Demo",
+    "SignalScout": "v0.1.0",
+    "DevPulse": "v0.1.0",
+    "SpecForge": "v0.1.0",
+}
+
+
+def status_text(label, x, y, font=13):
+    if label not in STATUS:
+        return ""
+    return (f'    <text class="tech" x="{x}" y="{y}" font-size="{font}" '
+            f'text-anchor="end">{STATUS[label]}</text>')
+
+
+def balanced_lines(text):
+    """Fit short card summaries in three lines without breaking words."""
+    for width in range(len(text)//3, len(text)+1):
+        lines = wrap(text, width, break_long_words=False, break_on_hyphens=False)
+        if len(lines) <= 3:
+            return lines
+
+
+def featured_image(label, tech, description, mark, variant):
+    small = variant == "-mobile"
     w, pad, y, step = (360, 20, 70, 22) if small else (800, 28, 76, 24)
     lines = description.splitlines() if small else description.replace("\n", " ").replace(". ", ".\n").splitlines()
+    if variant == "-tablet":
+        w, pad, y, step = 550, 22, 72, 22
+        lines = balanced_lines(description.replace("\n", " "))
     footer = y + len(lines)*step
     height = footer + (76 if small else 52)
     tools = tech_grid(tech, w, pad, footer, columns=3 if small else 5,
-                      size=16 if small else 18, font=14, pitch=26)
+                      size=16 if variant else 18, font=14, pitch=26)
     body = "\n".join(
         f'    <text x="{pad}" y="{y+i*step}" font-size="16">{escape(line)}</text>'
         for i, line in enumerate(lines)
@@ -185,7 +225,8 @@ def featured_image(label, tech, description, mark, small):
     <path class="arrow" transform="translate({w-pad-6} 33)" d="M-6 6L6-6 M-5-6h11V5"/>
   </g>
   <g font-family="{FONT}">
-    <text x="{pad+36}" y="40" font-size="20" font-weight="500">{escape(label)}</text>
+    <text x="{pad+36}" y="40" font-size="{18 if small else 20}" font-weight="500">{escape(label)}</text>
+{status_text(label, w-pad-30, 38)}
 {body}
 {tools}
   </g>
@@ -193,9 +234,13 @@ def featured_image(label, tech, description, mark, small):
 """
 
 
-def project_image(label, slug, description, stack, small):
+def project_image(label, slug, description, stack, variant):
+    small, tablet = variant == "-mobile", variant == "-tablet"
     w, h = (176, 276) if small else (390, 192)
     cx, cy, size = (26, 24, 24) if small else (35, 30, 26)
+    if tablet:
+        w, h = 258, 221
+        cx, cy, size = 30, 28, 24
     extension = ".png" if slug in {"portfolio-v5", "swamyshotfoods-pwa"} else ".svg"
     uri = logo_uri(slug + extension)
     tile = ""
@@ -211,12 +256,16 @@ def project_image(label, slug, description, stack, small):
     arrow = w - (22 if small else 30)
     pad, top, step, footer = (14, 86, 18, 156) if small else (22, 69, 21, 109)
     lines = description if small else (" ".join(description[:2]), " ".join(description[2:]))
+    if tablet:
+        tx, ty, arrow = 50, 34, w-22
+        pad, top, step, footer = 17, 65, 20, 127
+        lines = balanced_lines(" ".join(description))
     body = "\n".join(
-        f'    <text x="{pad}" y="{top+i*step}" font-size="{14 if small else 16}">{escape(line)}</text>'
+        f'    <text x="{pad}" y="{top+i*step}" font-size="{14 if small else 15 if tablet else 16}">{escape(line)}</text>'
         for i, line in enumerate(lines)
     )
     tools = tech_grid(" · ".join(stack), w, pad, footer, columns=1 if small else 2,
-                      size=16, font=13 if small else 14, pitch=23 if small else 26)
+                      size=16, font=13 if variant else 14, pitch=23 if small else 26)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <title>{escape(label)}</title>
   <desc>{escape(" ".join(description))} {escape(" · ".join(stack))}</desc>
@@ -226,7 +275,8 @@ def project_image(label, slug, description, stack, small):
     <path class="arrow" transform="translate({arrow} {cy})" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
   <g font-family="{FONT}">
-    <text x="{tx}" y="{ty}" font-size="{15 if small else 17}" font-weight="500">{escape(label)}</text>
+    <text x="{tx}" y="{ty}" font-size="{15 if variant else 17}" font-weight="500">{escape(label)}</text>
+{status_text(label, arrow-19, cy+5, 12 if tablet else 13)}
 {body}
 {tools}
   </g>
@@ -235,8 +285,12 @@ def project_image(label, slug, description, stack, small):
 
 
 def project_link(slug, alt, width):
-    return (f'  <a href="https://github.com/CVSCharan/{slug}"><picture>'
-            f'<source media="(max-width: 600px)" srcset="./assets/projects/{slug}-mobile.svg">'
+    sources = "".join(f'<source media="{media}" srcset="./assets/projects/{slug}{suffix}.svg">'
+                      for suffix, media in SIZES if media)
+    status = STATUS.get(alt.split(" · ")[0])
+    if status:
+        alt += f" ({status})"
+    return (f'  <a href="https://github.com/CVSCharan/{slug}"><picture>{sources}'
             f'<img width="{width}%" src="./assets/projects/{slug}.svg" alt="{escape(alt)}"></picture></a>')
 
 
@@ -245,16 +299,16 @@ def main():
     folder.mkdir(exist_ok=True)
     featured = []
     for name, slug, tech, description, mark in FEATURED:
-        for small, suffix in ((False, ""), (True, "-mobile")):
-            image = featured_image(name, tech, description, mark, small)
+        for suffix, _ in SIZES:
+            image = featured_image(name, tech, description, mark, suffix)
             (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
         alt = f"{name} · {tech}. {description}".replace("\n", " ")
         featured.append(f"<p>\n{project_link(slug, alt, 100)}\n</p>")
 
     links = []
     for name, slug, description, stack in PROJECTS:
-        for small, suffix in ((False, ""), (True, "-mobile")):
-            image = project_image(name, slug, description, stack, small)
+        for suffix, _ in SIZES:
+            image = project_image(name, slug, description, stack, suffix)
             (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
         alt = f"{name} · {' · '.join(stack)}. {' '.join(description)}"
         links.append(project_link(slug, alt, 49))
@@ -265,7 +319,10 @@ def main():
     before, region = text.split(start)
     _, after = region.split(end)
     grid = "\n".join(['<p align="center">', *links, "</p>"])
-    block = "\n\n".join([start, *featured, "### More projects", grid, end])
+    demos = ("[Try URL Shortener](https://py-url-shortener-monolith.vercel.app/) · "
+             "[Lead Forge demo](https://lead-forge-web-theta.vercel.app/login) · "
+             "[Visit my portfolio](https://charan-cvs.dev/)")
+    block = "\n\n".join([start, *featured, "### More projects", demos, grid, end])
     path.write_text(before + block + after, encoding="utf-8")
 
 

@@ -68,23 +68,25 @@ def highlights(card, top, metrics):
     return top+height
 
 
-def calendar(card, days, stats, rows):
+def calendar(card, days, stats, recent, rows):
     small = card.compact
     start, end = days[0][0], days[-1][0]
     period = f"{len(days)} days · {start:%d %b %Y} – {end:%d %b %Y}"
     heading = f"{stats['year']:,} contributions"
+    highlights(card, 0, [(value, label, "") for label, value in recent])
+    card.add('<g transform="translate(0 86)">')
     card.text(card.pad, 38 if small else 43, heading, 21 if small else 24, weight=500)
     if small:
         card.text(card.pad, 62, period, 14, "muted")
         # A 365-day window always spans 53 Sunday-aligned columns.
         split = 26*7 - (start.weekday()+1) % 7
         heatmap(card, days[:split], 104, 27)
-        heatmap(card, days[split:], 216, 27)
+        heatmap(card, days[split:], 262 if card.tablet else 216, 27)
     else:
         card.text(card.right, 42, period, 15, "muted", "end")
         heatmap(card, days, 90, 53)
 
-    y = 316 if small else 210
+    y = 404 if card.tablet else 316 if small else 210
     card.text(card.pad, y, f"Peak · {stats['best']}", 13 if small else 14, "muted")
     card.text(card.right-118, y, "Less", 13, "muted", "end")
     for index, fill in enumerate(card.c["levels"]):
@@ -95,7 +97,9 @@ def calendar(card, days, stats, rows):
         (stats["rate"], "Consistency", ""),
         (stats["avg"], "Daily average", ""),
     ])
-    return card.svg(f"{heading}, {period}", detail_rows(card, top, rows))
+    height = detail_rows(card, top, rows)
+    card.add('</g>')
+    return card.svg(f"{heading}, {period}", height+86)
 
 
 def overview(card, metrics, rows):
@@ -167,7 +171,7 @@ def trends(card, data, monthly):
     end = data["through"]
     months = data["months"]
     peak = max(1, max(count for _, count in months))
-    total_x = 234 if small else 595
+    total_x = card.right-106 if small else 595
     bar_start = 108 if small else 166
     bar_end = total_x - (58 if small else 90)
     card.text(card.pad, 38 if small else 43, "Monthly contributions", 21 if small else 24, weight=500)

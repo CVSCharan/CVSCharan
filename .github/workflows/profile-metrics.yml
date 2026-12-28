@@ -2,7 +2,7 @@ name: Refresh GitHub profile analytics
 
 on:
   schedule:
-    - cron: "17 1 * * *"
+    - cron: "17 1,14 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout profile repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Generate raw contribution data
         uses: cicirello/user-statistician@v1
@@ -68,7 +68,7 @@ jobs:
         run: python scripts/render-profile-stats.py
 
       - name: Commit refreshed analytics
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: "chore: refresh GitHub profile analytics"
           file_pattern: "README.md assets/*.svg assets/calendar.json assets/languages.json assets/metrics.md"

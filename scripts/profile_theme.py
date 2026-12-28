@@ -18,10 +18,11 @@ THEMES = {
 
 
 class Card:
-    def __init__(self, theme, compact):
+    def __init__(self, theme, compact, tablet=False):
         self.c = THEMES[theme]
         self.compact = compact
-        self.width, self.pad = (360, 20) if compact else (800, 28)
+        self.tablet = tablet
+        self.width, self.pad = (540, 22) if tablet else (360, 20) if compact else (800, 28)
         self.right = self.width - self.pad
         self.inner = self.right - self.pad
         self.parts = []
@@ -51,9 +52,12 @@ class Card:
         ])
 
 
-def variants(name, draw, *data):
+def variants(name, draw, *data, tablet=False):
     """Use the original filenames for full-size dark graphics."""
     for theme, suffix in (("dark", ""), ("light", "-light")):
+        if tablet:
+            svg = draw(Card(theme, True, tablet=True), *data)
+            (ASSETS / f"{name}-tablet{suffix}.svg").write_text(svg, encoding="utf-8")
         for compact, size in ((False, ""), (True, "-mobile")):
             svg = draw(Card(theme, compact), *data)
             (ASSETS / f"{name}{size}{suffix}.svg").write_text(svg, encoding="utf-8")

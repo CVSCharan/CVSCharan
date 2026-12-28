@@ -6,6 +6,8 @@ def hero(card):
     small = card.compact
     w, h = card.width, 152 if small else 210
     cx, scale = (278, .47) if small else (633, 1)
+    if card.tablet:
+        cx, scale = 420, .68
     connector = -134 if small else -178
     card.add(f"""<defs>
   <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">

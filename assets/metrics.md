@@ -1,19 +1,29 @@
 # GitHub activity
 
-| Activity | 29 Dec 2025 – 28 Dec 2026 |
+Updated 28 Dec 2026 at 21:34 IST · Activity dates use UTC
+
+| Period | Contributions |
 | :--- | ---: |
-| Contributions | 2,133 |
+| Today (28 Dec) | 43 |
+| Last 7 days | 119 |
+| 2026 to date | 2,142 |
+
+| Last 365 days | 29 Dec 2025 – 28 Dec 2026 |
+| :--- | ---: |
+| Contributions | 2,144 |
 | Active days | 158 of 365 (43%) |
-| Daily average | 5.8 |
+| Daily average | 5.9 |
 | Busiest day | 91 on 1 Sep 2026 |
-| Commits | 1,813 |
-| Pull requests | 98 |
-| Issues opened | 0 |
+| Commits | 1,818 |
+| Pull requests | 103 |
+| Issues opened | 1 |
 | Pull request reviews | 0 |
-| Repositories contributed to | 12 |
+| Repositories with commits | 38 |
+| External repositories contributed to | 12 |
+| Public contributions | 1,984 |
 | Private contributions | 160 |
-| Weekdays | 1,514 (71.0%) |
-| Weekends | 619 (29.0%) |
+| Weekdays | 1,525 (71.1%) |
+| Weekends | 619 (28.9%) |
 
 ## Monthly trends
 
@@ -30,7 +40,7 @@
 | Sep 2026 | 223 | -53.1% |
 | Oct 2026 | 79 | -64.6% |
 | Nov 2026 | 175 | +121.5% |
-| Dec 2026 | 537 | To date |
+| Dec 2026 | 548 | To date |
 
 ## Profile totals
 

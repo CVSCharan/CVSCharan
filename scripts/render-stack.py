@@ -86,14 +86,22 @@ def project_icons(packs):
         (folder / (name.split(":")[-1] + ".svg")).write_text(svg, encoding="utf-8")
 
 
-def stack(card, packs):
+HIGHLIGHTS = {
+    "Languages": ("TypeScript", "Python", "C++", "JavaScript", "Go", "Java"),
+    "Interfaces": ("React", "Next.js", "Tailwind CSS", "React Native", "Flutter", "Qt / QML"),
+    "Backend": ("FastAPI", "Node.js", "PostgreSQL", "SQLite", "Redis", "MongoDB"),
+    "AI & delivery": ("Google ADK", "MCP", "OpenTelemetry", "Docker", "AWS", "GitHub"),
+}
+
+
+def stack(card, packs, groups):
     small = card.compact
-    pitch = 178 if small else 86
-    columns = 3 if small else 6
+    pitch = 112 if card.tablet else 178 if small else 86
+    columns = 3 if small and not card.tablet else 6
     left = 12 if small else 142
     step = (card.width - left - 12) / columns
     ink = card.c["ink"]
-    for row, (heading, entries) in enumerate(GROUPS.items()):
+    for row, (heading, entries) in enumerate(groups.items()):
         top = row * pitch
         if row:
             card.line(card.pad, top, card.right, top)
@@ -101,7 +109,11 @@ def stack(card, packs):
         for i, (label, name) in enumerate(entries):
             x = left + (i % columns + .5)*step
             y = top + (62 + 66*(i // columns) if small else 31)
-            box, body = mark(packs, name, ink)
+            if label == "Google ADK":
+                body = (ASSETS / "tech-icons/adk.svg").read_text().split("<title>ADK</title>")[1].split("</svg>")[0]
+                box = 'viewBox="28 28 456 456"'
+            else:
+                box, body = mark(packs, name, ink)
             fill = ink if name in ("express", "expo", "vercel") else "#000"
             # Adapt dark monochrome paths and preserve the multicolor details.
             if card.c["bg"] != "#ffffff":
@@ -118,7 +130,7 @@ def stack(card, packs):
             card.add(f'<svg x="{x-width/2:g}" y="{y-14}" width="{width}" height="28" '
                      f'{box} fill="{fill}">{body}</svg>')
             card.text(x, y+33, label, 14, anchor="middle")
-    return card.svg("Languages, frameworks and developer tools", len(GROUPS)*pitch)
+    return card.svg("Languages, frameworks and developer tools", len(groups)*pitch)
 
 
 def link(packs, key, name, small):
@@ -142,7 +154,10 @@ def link(packs, key, name, small):
 def main():
     packs = load_icons(Path(sys.argv[1]))
     project_icons(packs)
-    variants("tech-stack", stack, packs)
+    variants("tech-stack", stack, packs, GROUPS)
+    lookup = dict(entry for entries in GROUPS.values() for entry in entries)
+    short = {title: [(label, lookup[label]) for label in labels] for title, labels in HIGHLIGHTS.items()}
+    variants("toolkit", stack, packs, short, tablet=True)
     for key, name in LINKS.items():
         for suffix, small in (("", False), ("-mobile", True)):
             path = ASSETS / f"link-{key}{suffix}.svg"

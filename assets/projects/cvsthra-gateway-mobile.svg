@@ -26,7 +26,8 @@ budgets and detects repeated tool calls. Python · FastAPI · React · SQLite ·
     <path class="arrow" transform="translate(334 33)" d="M-6 6L6-6 M-5-6h11V5"/>
   </g>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-    <text x="56" y="40" font-size="20" font-weight="500">CVSTHRA Gateway</text>
+    <text x="56" y="40" font-size="18" font-weight="500">CVSTHRA Gateway</text>
+    <text class="tech" x="310" y="38" font-size="13" text-anchor="end">Local</text>
     <text x="20" y="70" font-size="16">CVSTHRA routes requests from coding</text>
     <text x="20" y="92" font-size="16">tools to AI models across providers.</text>
     <text x="20" y="114" font-size="16">It tracks costs locally, enforces monthly</text>

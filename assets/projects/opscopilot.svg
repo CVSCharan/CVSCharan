@@ -19,6 +19,7 @@ records approvals in an audit log. Python · Google ADK · Gemini · SQLite · M
   </g>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
     <text x="64" y="40" font-size="20" font-weight="500">OpsCopilot</text>
+    <text class="tech" x="742" y="38" font-size="13" text-anchor="end">v0.1.0</text>
     <text x="28" y="76" font-size="16">OpsCopilot answers incident questions using your team’s runbooks.</text>
     <text x="28" y="100" font-size="16">It drafts tickets for human review and records approvals in an audit log.</text>
     <path class="divider" d="M28 124.5H772"/>
