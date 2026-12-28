@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="194" viewBox="0 0 360 194">
+  <title>CVSTHRA Gateway</title>
+  <desc>CVSTHRA routes requests from coding
+tools to AI models across providers.
+It tracks costs locally, enforces monthly
+budgets and detects repeated tool calls. Python · FastAPI · React · SQLite · MCP</desc>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
+    }
+  </style>
+  <rect x=".5" y=".5" width="359" height="193" rx="10"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <g class="cvsthra" transform="translate(16 17)">
+      <style>
+        .cvsthra {color:#1f2328}
+        @media (prefers-color-scheme:dark) {.cvsthra {color:#f0f6fc}}
+      </style>
+      <path d="M23.5 9.25H13.75C9.74594 9.25 6.5 12.2721 6.5 16C6.5 19.7279 9.74594 22.75 13.75 22.75H23.5" stroke="currentColor" stroke-width="3.2"/>
+      <path d="M14.5 16H17.25" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.45"/>
+      <circle cx="22.75" cy="16" r="3.1" fill="#6366F1"/>
+    </g>
+    <path class="arrow" transform="translate(334 33)" d="M-6 6L6-6 M-5-6h11V5"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="56" y="40" font-size="20" font-weight="500">CVSTHRA Gateway</text>
+    <text x="20" y="70" font-size="16">CVSTHRA routes requests from coding</text>
+    <text x="20" y="92" font-size="16">tools to AI models across providers.</text>
+    <text x="20" y="114" font-size="16">It tracks costs locally, enforces monthly</text>
+    <text x="20" y="136" font-size="16">budgets and detects repeated tool calls.</text>
+    <text class="tech" x="20" y="170" font-size="14">Python · FastAPI · React · SQLite · MCP</text>
+  </g>
+</svg>

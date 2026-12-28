@@ -19,14 +19,28 @@ PROJECTS = [
 ]
 
 
+# CvsthraLogo from CVSCharan/cvsthra-gateway, web/src/components/OrpLogo.tsx.
+# Center the original 32px artwork in the same 24px slot as the other marks.
+def cvsthra_logo(pad):
+    return f"""<g class="cvsthra" transform="translate({pad-4} 17)">
+      <style>
+        .cvsthra {{color:{THEMES['light']['ink']}}}
+        @media (prefers-color-scheme:dark) {{.cvsthra {{color:{THEMES['dark']['ink']}}}}}
+      </style>
+      <path d="M23.5 9.25H13.75C9.74594 9.25 6.5 12.2721 6.5 16C6.5 19.7279 9.74594 22.75 13.75 22.75H23.5" stroke="currentColor" stroke-width="3.2"/>
+      <path d="M14.5 16H17.25" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.45"/>
+      <circle cx="22.75" cy="16" r="3.1" fill="#6366F1"/>
+    </g>"""
+
+
 # Keep deliberate phone line breaks, with one sentence per line on desktop.
-SELECTED = [
-    ("ORP Gateway", "orp-gateway", "FastAPI · SQLite",
-     "This local gateway routes requests\n"
-     "from coding tools to model providers.\n"
-     "It logs costs on your machine and\n"
-     "shows usage in a dashboard.",
-     "M3 4h6v6H3z M15 14h6v6h-6z M9 7h7a2 2 0 0 1 2 2v5 M14 10l4 4 4-4 M6 10v7h5"),
+FEATURED = [
+    ("CVSTHRA Gateway", "cvsthra-gateway", "Python · FastAPI · React · SQLite · MCP",
+     "CVSTHRA routes requests from coding\n"
+     "tools to AI models across providers.\n"
+     "It tracks costs locally, enforces monthly\n"
+     "budgets and detects repeated tool calls.",
+     cvsthra_logo),
     ("OpsCopilot", "opscopilot", "Google ADK · MCP",
      "This assistant checks local\n"
      "documentation before proposing an\n"
@@ -59,10 +73,12 @@ def project_style(featured=False):
 """
 
 
-def selected_image(label, tech, description, mark, small):
+def featured_image(label, tech, description, mark, small):
     w, pad, y, step = (360, 20, 70, 22) if small else (800, 28, 76, 24)
     lines = description.splitlines() if small else description.replace("\n", " ").replace(". ", ".\n").splitlines()
     footer = y + len(lines)*step + 12
+    icon = (mark(pad) if callable(mark)
+            else f'<path class="mark" transform="translate({pad} 21)" d="{mark}"/>')
     body = "\n".join(
         f'    <text x="{pad}" y="{y+i*step}" font-size="16">{escape(line)}</text>'
         for i, line in enumerate(lines)
@@ -72,7 +88,7 @@ def selected_image(label, tech, description, mark, small):
   <desc>{escape(description)} {escape(tech)}</desc>
 {project_style(True)}  <rect x=".5" y=".5" width="{w-1}" height="{footer+23}" rx="10"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    <path class="mark" transform="translate({pad} 21)" d="{mark}"/>
+    {icon}
     <path class="arrow" transform="translate({w-pad-6} 33)" d="M-6 6L6-6 M-5-6h11V5"/>
   </g>
   <g font-family="{FONT}">
@@ -111,9 +127,9 @@ def main():
     folder = ASSETS / "projects"
     folder.mkdir(exist_ok=True)
     featured = []
-    for name, slug, tech, description, mark in SELECTED:
+    for name, slug, tech, description, mark in FEATURED:
         for small, suffix in ((False, ""), (True, "-mobile")):
-            image = selected_image(name, tech, description, mark, small)
+            image = featured_image(name, tech, description, mark, small)
             (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
         alt = f"{name} · {tech}. {description}".replace("\n", " ")
         featured.append(f"<p>\n{project_link(slug, alt, 100)}\n</p>")

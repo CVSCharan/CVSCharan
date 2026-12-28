@@ -19,12 +19,12 @@ Hi, I’m Charan. I build web applications and developer tools in TypeScript and
 
 Lately I’ve been working on how coding tools choose a model, track the cost of each request and ask for approval before an agent takes action.
 
-## Selected projects
+## Featured projects
 
 <!-- projects:start -->
 
 <p>
-  <a href="https://github.com/CVSCharan/orp-gateway"><picture><source media="(max-width: 600px)" srcset="./assets/projects/orp-gateway-mobile.svg"><img width="100%" src="./assets/projects/orp-gateway.svg" alt="ORP Gateway · FastAPI · SQLite. This local gateway routes requests from coding tools to model providers. It logs costs on your machine and shows usage in a dashboard."></picture></a>
+  <a href="https://github.com/CVSCharan/cvsthra-gateway"><picture><source media="(max-width: 600px)" srcset="./assets/projects/cvsthra-gateway-mobile.svg"><img width="100%" src="./assets/projects/cvsthra-gateway.svg" alt="CVSTHRA Gateway · Python · FastAPI · React · SQLite · MCP. CVSTHRA routes requests from coding tools to AI models across providers. It tracks costs locally, enforces monthly budgets and detects repeated tool calls."></picture></a>
 </p>
 
 <p>
