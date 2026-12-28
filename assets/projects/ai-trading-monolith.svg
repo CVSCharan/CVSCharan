@@ -1,17 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="73" viewBox="0 0 390 73">
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="154" viewBox="0 0 390 154">
   <title>AI Trader</title>
+  <desc>Tests options strategies with simulated trades on Indian markets. TypeScript · React · Elysia · PostgreSQL</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
     }
   </style>
-  <rect x="3.5" y=".5" width="383" height="62" rx="9"/>
+  <rect x="3.5" y=".5" width="383" height="143" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    <image x="22" y="19" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwOTBEMTYiIC8+CiAgPHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI2MSIgaGVpZ2h0PSI2MSIgcng9IjE0LjUiIHN0cm9rZT0iIzFFMjkzQiIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDwhLS0gQ2FuZGxlc3RpY2sgYmFycyAtLT4KICA8bGluZSB4MT0iMTgiIHkxPSIxNiIgeDI9IjE4IiB5Mj0iNDgiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cmVjdCB4PSIxNCIgeT0iMjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iIzM4QkRGOCIgLz4KICA8bGluZSB4MT0iMzIiIHkxPSIxNCIgeDI9IjMyIiB5Mj0iNDYiIHN0cm9rZT0iIzEwQjk4MSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cmVjdCB4PSIyOCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0iIzEwQjk4MSIgLz4KICA8bGluZSB4MT0iNDYiIHkxPSIxMiIgeDI9IjQ2IiB5Mj0iNDQiIHN0cm9rZT0iIzEwQjk4MSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cmVjdCB4PSI0MiIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0iIzEwQjk4MSIgLz4KICA8IS0tIDkvMjEgRU1BIENyb3Nzb3ZlciBQdWxzZSAtLT4KICA8cGF0aCBkPSJNMTIgNDQgQzIyIDQwLCAzMCAyOCwgNTIgMTYiIHN0cm9rZT0iIzM0RDM5OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSIxNiIgcj0iMy41IiBmaWxsPSIjMzREMzk5IiAvPgo8L3N2Zz4K"/>
-    <path class="arrow" transform="translate(360 32)" d="M-5 5L5-5 M-4-5h9v9"/>
+    <image x="22" y="17" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwOTBEMTYiIC8+CiAgPHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI2MSIgaGVpZ2h0PSI2MSIgcng9IjE0LjUiIHN0cm9rZT0iIzFFMjkzQiIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDwhLS0gQ2FuZGxlc3RpY2sgYmFycyAtLT4KICA8bGluZSB4MT0iMTgiIHkxPSIxNiIgeDI9IjE4IiB5Mj0iNDgiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cmVjdCB4PSIxNCIgeT0iMjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iIzM4QkRGOCIgLz4KICA8bGluZSB4MT0iMzIiIHkxPSIxNCIgeDI9IjMyIiB5Mj0iNDYiIHN0cm9rZT0iIzEwQjk4MSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cmVjdCB4PSIyOCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0iIzEwQjk4MSIgLz4KICA8bGluZSB4MT0iNDYiIHkxPSIxMiIgeDI9IjQ2IiB5Mj0iNDQiIHN0cm9rZT0iIzEwQjk4MSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cmVjdCB4PSI0MiIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0iIzEwQjk4MSIgLz4KICA8IS0tIDkvMjEgRU1BIENyb3Nzb3ZlciBQdWxzZSAtLT4KICA8cGF0aCBkPSJNMTIgNDQgQzIyIDQwLCAzMCAyOCwgNTIgMTYiIHN0cm9rZT0iIzM0RDM5OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSIxNiIgcj0iMy41IiBmaWxsPSIjMzREMzk5IiAvPgo8L3N2Zz4K"/>
+    <path class="arrow" transform="translate(360 30)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
-  <text x="60" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400">AI Trader</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="60" y="36" font-size="17" font-weight="500">AI Trader</text>
+    <text x="22" y="69" font-size="16">Tests options strategies with</text>
+    <text x="22" y="90" font-size="16">simulated trades on Indian markets.</text>
+    <text class="tech" x="22" y="124" font-size="14">TypeScript · React · Elysia · PostgreSQL</text>
+  </g>
 </svg>

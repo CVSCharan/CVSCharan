@@ -4,17 +4,48 @@ from base64 import b64encode
 from html import escape
 from profile_theme import ASSETS, FONT, ROOT, THEMES
 
+# Each pair of phone lines forms one desktop line.
 PROJECTS = [
-    ("URL Shortener", "py-url-shortener-monolith"),
-    ("AI Trader", "ai-trading-monolith"),
-    ("Lead Forge Web", "lead-forge-web"),
-    ("Lead Forge Engine", "lead-forge-engine"),
-    ("SignalScout", "signal-scout"),
-    ("DevPulse", "devpulse"),
-    ("SpecForge", "specforge"),
-    ("StreamForge", "ott-monolith"),
-    ("Swamy’s Hot Foods", "swamyshotfoods-pwa"),
-    ("Portfolio V5", "portfolio-v5"),
+    ("URL Shortener", "py-url-shortener-monolith",
+     ("Creates QR codes", "and short links with",
+      "optional passwords", "and expiry dates."),
+     ("Python · FastAPI", "HTMX · PostgreSQL")),
+    ("AI Trader", "ai-trading-monolith",
+     ("Tests options", "strategies with",
+      "simulated trades", "on Indian markets."),
+     ("TypeScript · React", "Elysia · PostgreSQL")),
+    ("Lead Forge Web", "lead-forge-web",
+     ("Helps teams review", "leads, share notes",
+      "and track which", "prospects convert."),
+     ("Next.js · TypeScript", "Prisma · Supabase")),
+    ("Lead Forge Engine", "lead-forge-engine",
+     ("Finds creators on", "YouTube, audits",
+      "their websites and", "scores sales leads."),
+     ("Python · YouTube API", "HTTPX · Supabase")),
+    ("SignalScout", "signal-scout",
+     ("Turns web articles,", "search results and",
+      "YouTube transcripts", "into research briefs."),
+     ("Python · Google ADK", "Gemini · Trafilatura")),
+    ("DevPulse", "devpulse",
+     ("Turns Git commits", "and GitHub releases",
+      "into short updates", "for developers."),
+     ("Python · Google ADK", "Gemini · GitHub API")),
+    ("SpecForge", "specforge",
+     ("Reviews specs and", "code changes for",
+      "security, speed and", "usability issues."),
+     ("TypeScript · Vitest", "Google ADK · Gemini")),
+    ("StreamForge", "ott-monolith",
+     ("Adjusts video quality", "to network speed",
+      "and saves a watchlist", "for each profile."),
+     ("Next.js · hls.js", "PostgreSQL · Redis")),
+    ("Swamy’s Hot Foods", "swamyshotfoods-pwa",
+     ("Lets staff update", "the menu, opening",
+      "hours and shop", "notices in real time."),
+     ("React · TypeScript", "Vite · Tailwind CSS")),
+    ("Portfolio V5", "portfolio-v5",
+     ("Lets visitors explore", "my projects and ask",
+      "a chatbot about my", "work experience."),
+     ("Next.js · Prisma", "PostgreSQL · Gemini")),
 ]
 
 
@@ -72,18 +103,15 @@ FEATURED = [
 ]
 
 
-def project_style(featured=False):
+def project_style():
     light, dark = THEMES["light"], THEMES["dark"]
-
-    def tech(theme):
-        return f" .tech {{fill:{theme['muted']}}}" if featured else ""
 
     return f"""  <style>
     rect {{fill:{light['panel']};stroke:{light['border']}}} text {{fill:{light['ink']}}}
-    .mark {{stroke:{light['green']}}} .arrow {{stroke:{light['muted']}}}{tech(light)}
+    .mark {{stroke:{light['green']}}} .arrow {{stroke:{light['muted']}}} .tech {{fill:{light['muted']}}}
     @media (prefers-color-scheme:dark) {{
       rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
-      .mark {{stroke:{dark['green']}}} .arrow {{stroke:{dark['muted']}}}{tech(dark)}
+      .mark {{stroke:{dark['green']}}} .arrow {{stroke:{dark['muted']}}} .tech {{fill:{dark['muted']}}}
     }}
   </style>
 """
@@ -100,7 +128,7 @@ def featured_image(label, tech, description, mark, small):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{footer+24}" viewBox="0 0 {w} {footer+24}">
   <title>{escape(label)}</title>
   <desc>{escape(description)} {escape(tech)}</desc>
-{project_style(True)}  <rect x=".5" y=".5" width="{w-1}" height="{footer+23}" rx="10"/>
+{project_style()}  <rect x=".5" y=".5" width="{w-1}" height="{footer+23}" rx="10"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     {mark(pad)}
     <path class="arrow" transform="translate({w-pad-6} 33)" d="M-6 6L6-6 M-5-6h11V5"/>
@@ -114,9 +142,9 @@ def featured_image(label, tech, description, mark, small):
 """
 
 
-def project_image(label, slug, small):
-    w, h = (176, 83) if small else (390, 73)
-    cx, cy, size = (26, 24, 24) if small else (35, 32, 26)
+def project_image(label, slug, description, stack, small):
+    w, h = (176, 215) if small else (390, 154)
+    cx, cy, size = (26, 24, 24) if small else (35, 30, 26)
     extension = ".png" if slug in {"portfolio-v5", "swamyshotfoods-pwa"} else ".svg"
     uri = logo_uri(slug + extension)
     tile = ""
@@ -128,16 +156,32 @@ def project_image(label, slug, small):
     elif slug == "swamyshotfoods-pwa":
         # Compensate for the app PNG's transparent margins.
         size += 4
-    tx, ty = (14, 59) if small else (60, 38)
+    tx, ty = (14, 58) if small else (60, 36)
     arrow = w - (22 if small else 30)
+    pad, top, step, footer = (14, 86, 18, 167) if small else (22, 69, 21, 124)
+    lines = description if small else (" ".join(description[:2]), " ".join(description[2:]))
+    tech = stack if small else (" · ".join(stack),)
+    body = "\n".join(
+        f'    <text x="{pad}" y="{top+i*step}" font-size="{14 if small else 16}">{escape(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    tools = "\n".join(
+        f'    <text class="tech" x="{pad}" y="{footer+i*18}" font-size="{13 if small else 14}">{escape(line)}</text>'
+        for i, line in enumerate(tech)
+    )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <title>{escape(label)}</title>
+  <desc>{escape(" ".join(description))} {escape(" · ".join(stack))}</desc>
 {project_style()}  <rect x="3.5" y=".5" width="{w-7}" height="{h-9 if small else h-11}" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     {tile}<image x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" href="{uri}"/>
     <path class="arrow" transform="translate({arrow} {cy})" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
-  <text x="{tx}" y="{ty}" font-family="{FONT}" font-size="{15 if small else 17}" font-weight="400">{escape(label)}</text>
+  <g font-family="{FONT}">
+    <text x="{tx}" y="{ty}" font-size="{15 if small else 17}" font-weight="500">{escape(label)}</text>
+{body}
+{tools}
+  </g>
 </svg>
 """
 
@@ -160,10 +204,12 @@ def main():
         featured.append(f"<p>\n{project_link(slug, alt, 100)}\n</p>")
 
     links = []
-    for name, slug in PROJECTS:
+    for name, slug, description, stack in PROJECTS:
         for small, suffix in ((False, ""), (True, "-mobile")):
-            (folder / f"{slug}{suffix}.svg").write_text(project_image(name, slug, small), encoding="utf-8")
-        links.append(project_link(slug, name, 49))
+            image = project_image(name, slug, description, stack, small)
+            (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
+        alt = f"{name} · {' · '.join(stack)}. {' '.join(description)}"
+        links.append(project_link(slug, alt, 49))
 
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")

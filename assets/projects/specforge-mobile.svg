@@ -1,17 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="176" height="83" viewBox="0 0 176 83">
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="215" viewBox="0 0 176 215">
   <title>SpecForge</title>
+  <desc>Reviews specs and code changes for security, speed and usability issues. TypeScript · Vitest · Google ADK · Gemini</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
     }
   </style>
-  <rect x="3.5" y=".5" width="169" height="74" rx="9"/>
+  <rect x="3.5" y=".5" width="169" height="206" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     <image x="14" y="12" width="24" height="24" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPlNwZWNGb3JnZTwvdGl0bGU+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiByeD0iMTUiIGZpbGw9IiMzMDFkMjEiIHN0cm9rZT0iIzYzMzEzOSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0yMSAxNyA5IDMyIDIxIDQ3IE00MyAxNyA1NSAzMiA0MyA0NyIgc3Ryb2tlPSIjZmY5MjZhIiBzdHJva2Utd2lkdGg9IjUiLz4KICAgIDxwYXRoIGQ9Im0yMyAzMiA3IDcgMTItMTUiIHN0cm9rZT0iI2ZmZGQ5NSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPC9nPgo8L3N2Zz4K"/>
     <path class="arrow" transform="translate(154 24)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
-  <text x="14" y="59" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400">SpecForge</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="14" y="58" font-size="15" font-weight="500">SpecForge</text>
+    <text x="14" y="86" font-size="14">Reviews specs and</text>
+    <text x="14" y="104" font-size="14">code changes for</text>
+    <text x="14" y="122" font-size="14">security, speed and</text>
+    <text x="14" y="140" font-size="14">usability issues.</text>
+    <text class="tech" x="14" y="167" font-size="13">TypeScript · Vitest</text>
+    <text class="tech" x="14" y="185" font-size="13">Google ADK · Gemini</text>
+  </g>
 </svg>

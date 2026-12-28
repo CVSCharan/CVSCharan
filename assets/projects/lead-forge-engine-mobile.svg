@@ -1,17 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="176" height="83" viewBox="0 0 176 83">
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="215" viewBox="0 0 176 215">
   <title>Lead Forge Engine</title>
+  <desc>Finds creators on YouTube, audits their websites and scores sales leads. Python · YouTube API · HTTPX · Supabase</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
     }
   </style>
-  <rect x="3.5" y=".5" width="169" height="74" rx="9"/>
+  <rect x="3.5" y=".5" width="169" height="206" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     <image x="14" y="12" width="24" height="24" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPkxlYWQgRm9yZ2UgRW5naW5lPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFzZSIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzBmMTcyYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFlMWI0YiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icHJpc20iIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzOGJkZjgiLz48c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjODE4Y2Y4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNiYXNlKSIvPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE1IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Ik0xMSAyMyAzMiAxMiA1MyAyMyAzMiAzNFoiIGZpbGw9InVybCgjcHJpc20pIi8+CiAgPHBhdGggZD0iTTEzIDMzIDMyIDQzIDUxIDMzIE0xMyA0MiAzMiA1MiA1MSA0MiIgc3Ryb2tlPSJ1cmwoI3ByaXNtKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNDYgOSA0OC41IDE1IDU1IDE3LjUgNDguNSAyMCA0NiAyNiA0My41IDIwIDM3IDE3LjUgNDMuNSAxNVoiIGZpbGw9IiNmY2QzNGQiLz4KPC9zdmc+Cg=="/>
     <path class="arrow" transform="translate(154 24)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
-  <text x="14" y="59" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400">Lead Forge Engine</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="14" y="58" font-size="15" font-weight="500">Lead Forge Engine</text>
+    <text x="14" y="86" font-size="14">Finds creators on</text>
+    <text x="14" y="104" font-size="14">YouTube, audits</text>
+    <text x="14" y="122" font-size="14">their websites and</text>
+    <text x="14" y="140" font-size="14">scores sales leads.</text>
+    <text class="tech" x="14" y="167" font-size="13">Python · YouTube API</text>
+    <text class="tech" x="14" y="185" font-size="13">HTTPX · Supabase</text>
+  </g>
 </svg>

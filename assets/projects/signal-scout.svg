@@ -1,17 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="73" viewBox="0 0 390 73">
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="154" viewBox="0 0 390 154">
   <title>SignalScout</title>
+  <desc>Turns web articles, search results and YouTube transcripts into research briefs. Python · Google ADK · Gemini · Trafilatura</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
     }
   </style>
-  <rect x="3.5" y=".5" width="383" height="62" rx="9"/>
+  <rect x="3.5" y=".5" width="383" height="143" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    <image x="22" y="19" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPlNpZ25hbFNjb3V0PC90aXRsZT4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNSIgZmlsbD0iIzA1MmYzMyIgc3Ryb2tlPSIjMTc2MDVlIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMzIgMzJWMTBBMjIgMjIgMCAwIDEgNDggMTdaIiBmaWxsPSIjMmRkNGJmIiBvcGFjaXR5PSIuMzUiLz4KICA8cGF0aCBkPSJNMzQgMTFhMjEgMjEgMCAxIDAgMTggMTUgTTMwIDIxYTExIDExIDAgMSAwIDEzIDExIiBzdHJva2U9IiMzOWRiYzQiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzIgMzIgNDkgMTUiIHN0cm9rZT0iI2UxZmZmNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZTFmZmY3Ii8+CiAgPGNpcmNsZSBjeD0iNDkiIGN5PSIxNSIgcj0iNSIgZmlsbD0iI2ZjZDM0ZCIvPgo8L3N2Zz4K"/>
-    <path class="arrow" transform="translate(360 32)" d="M-5 5L5-5 M-4-5h9v9"/>
+    <image x="22" y="17" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPlNpZ25hbFNjb3V0PC90aXRsZT4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNSIgZmlsbD0iIzA1MmYzMyIgc3Ryb2tlPSIjMTc2MDVlIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMzIgMzJWMTBBMjIgMjIgMCAwIDEgNDggMTdaIiBmaWxsPSIjMmRkNGJmIiBvcGFjaXR5PSIuMzUiLz4KICA8cGF0aCBkPSJNMzQgMTFhMjEgMjEgMCAxIDAgMTggMTUgTTMwIDIxYTExIDExIDAgMSAwIDEzIDExIiBzdHJva2U9IiMzOWRiYzQiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzIgMzIgNDkgMTUiIHN0cm9rZT0iI2UxZmZmNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZTFmZmY3Ii8+CiAgPGNpcmNsZSBjeD0iNDkiIGN5PSIxNSIgcj0iNSIgZmlsbD0iI2ZjZDM0ZCIvPgo8L3N2Zz4K"/>
+    <path class="arrow" transform="translate(360 30)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
-  <text x="60" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400">SignalScout</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="60" y="36" font-size="17" font-weight="500">SignalScout</text>
+    <text x="22" y="69" font-size="16">Turns web articles, search results and</text>
+    <text x="22" y="90" font-size="16">YouTube transcripts into research briefs.</text>
+    <text class="tech" x="22" y="124" font-size="14">Python · Google ADK · Gemini · Trafilatura</text>
+  </g>
 </svg>

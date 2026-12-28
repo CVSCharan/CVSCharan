@@ -1,17 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="176" height="83" viewBox="0 0 176 83">
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="215" viewBox="0 0 176 215">
   <title>SignalScout</title>
+  <desc>Turns web articles, search results and YouTube transcripts into research briefs. Python · Google ADK · Gemini · Trafilatura</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
     }
   </style>
-  <rect x="3.5" y=".5" width="169" height="74" rx="9"/>
+  <rect x="3.5" y=".5" width="169" height="206" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     <image x="14" y="12" width="24" height="24" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPlNpZ25hbFNjb3V0PC90aXRsZT4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNSIgZmlsbD0iIzA1MmYzMyIgc3Ryb2tlPSIjMTc2MDVlIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMzIgMzJWMTBBMjIgMjIgMCAwIDEgNDggMTdaIiBmaWxsPSIjMmRkNGJmIiBvcGFjaXR5PSIuMzUiLz4KICA8cGF0aCBkPSJNMzQgMTFhMjEgMjEgMCAxIDAgMTggMTUgTTMwIDIxYTExIDExIDAgMSAwIDEzIDExIiBzdHJva2U9IiMzOWRiYzQiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzIgMzIgNDkgMTUiIHN0cm9rZT0iI2UxZmZmNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1IiBmaWxsPSIjZTFmZmY3Ii8+CiAgPGNpcmNsZSBjeD0iNDkiIGN5PSIxNSIgcj0iNSIgZmlsbD0iI2ZjZDM0ZCIvPgo8L3N2Zz4K"/>
     <path class="arrow" transform="translate(154 24)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
-  <text x="14" y="59" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400">SignalScout</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="14" y="58" font-size="15" font-weight="500">SignalScout</text>
+    <text x="14" y="86" font-size="14">Turns web articles,</text>
+    <text x="14" y="104" font-size="14">search results and</text>
+    <text x="14" y="122" font-size="14">YouTube transcripts</text>
+    <text x="14" y="140" font-size="14">into research briefs.</text>
+    <text class="tech" x="14" y="167" font-size="13">Python · Google ADK</text>
+    <text class="tech" x="14" y="185" font-size="13">Gemini · Trafilatura</text>
+  </g>
 </svg>

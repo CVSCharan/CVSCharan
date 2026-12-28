@@ -1,17 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="73" viewBox="0 0 390 73">
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="154" viewBox="0 0 390 154">
   <title>URL Shortener</title>
+  <desc>Creates QR codes and short links with optional passwords and expiry dates. Python · FastAPI · HTMX · PostgreSQL</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    .mark {stroke:#137333} .arrow {stroke:#59636e}
+    .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      .mark {stroke:#56d364} .arrow {stroke:#a4aeb9} .tech {fill:#a4aeb9}
     }
   </style>
-  <rect x="3.5" y=".5" width="383" height="62" rx="9"/>
+  <rect x="3.5" y=".5" width="383" height="143" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    <image x="22" y="19" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8dGl0bGU+VVJMIFNob3J0ZW5lcjwvdGl0bGU+CiAgPHJlY3QgeD0iLjUiIHk9Ii41IiB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHJ4PSI0IiBmaWxsPSIjMDkwOTBiIiBzdHJva2U9IiMyNzI3MmEiLz4KICA8c3ZnIHg9IjYiIHk9IjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYWZhZmEiPgogICAgPHBhdGggc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiCiAgICAgICAgICBkPSJNMTMuODI4IDEwLjE3MmE0IDQgMCAwMC01LjY1NiAwbC00IDRhNCA0IDAgMTA1LjY1NiA1LjY1NmwxLjEwMi0xLjEwMW0tLjc1OC00Ljg5OWE0IDQgMCAwMDUuNjU2IDBsNC00YTQgNCAwIDAwLTUuNjU2LTUuNjU2bC0xLjEgMS4xIi8+CiAgPC9zdmc+Cjwvc3ZnPgo="/>
-    <path class="arrow" transform="translate(360 32)" d="M-5 5L5-5 M-4-5h9v9"/>
+    <image x="22" y="17" width="26" height="26" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8dGl0bGU+VVJMIFNob3J0ZW5lcjwvdGl0bGU+CiAgPHJlY3QgeD0iLjUiIHk9Ii41IiB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHJ4PSI0IiBmaWxsPSIjMDkwOTBiIiBzdHJva2U9IiMyNzI3MmEiLz4KICA8c3ZnIHg9IjYiIHk9IjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYWZhZmEiPgogICAgPHBhdGggc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiCiAgICAgICAgICBkPSJNMTMuODI4IDEwLjE3MmE0IDQgMCAwMC01LjY1NiAwbC00IDRhNCA0IDAgMTA1LjY1NiA1LjY1NmwxLjEwMi0xLjEwMW0tLjc1OC00Ljg5OWE0IDQgMCAwMDUuNjU2IDBsNC00YTQgNCAwIDAwLTUuNjU2LTUuNjU2bC0xLjEgMS4xIi8+CiAgPC9zdmc+Cjwvc3ZnPgo="/>
+    <path class="arrow" transform="translate(360 30)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
-  <text x="60" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="400">URL Shortener</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="60" y="36" font-size="17" font-weight="500">URL Shortener</text>
+    <text x="22" y="69" font-size="16">Creates QR codes and short links with</text>
+    <text x="22" y="90" font-size="16">optional passwords and expiry dates.</text>
+    <text class="tech" x="22" y="124" font-size="14">Python · FastAPI · HTMX · PostgreSQL</text>
+  </g>
 </svg>
