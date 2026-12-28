@@ -10,6 +10,14 @@ npm pack --ignore-scripts --pack-destination "$icons" @iconify-json/devicon@1.2.
 python3 -B scripts/render-stack.py "$icons"
 ```
 
+## Featured projects
+
+- CVSTHRA Gateway uses the [logo from its web interface](https://github.com/CVSCharan/cvsthra-gateway/blob/main/web/src/components/OrpLogo.tsx).
+- OpsCopilot uses a shield and checkmark drawn for this profile.
+- Activity Tracker uses the [desktop app icon](https://github.com/CVSCharan/activity-tracker-desktop-cpp/blob/85db294759f4ac976578edf0bc07577391729461/resources/icons/app_icon.svg), stored locally in `project-logos/activity-tracker.svg`.
+
+Run `python3 -B scripts/render-projects.py` to rebuild the desktop and mobile cards and their README links.
+
 ## Devicon
 
 ```text

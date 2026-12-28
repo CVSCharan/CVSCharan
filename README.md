@@ -28,11 +28,11 @@ Lately I’ve been working on how coding tools choose a model, track the cost of
 </p>
 
 <p>
-  <a href="https://github.com/CVSCharan/opscopilot"><picture><source media="(max-width: 600px)" srcset="./assets/projects/opscopilot-mobile.svg"><img width="100%" src="./assets/projects/opscopilot.svg" alt="OpsCopilot · Google ADK · MCP. This assistant checks local documentation before proposing an action. It waits for human approval and records each decision for review."></picture></a>
+  <a href="https://github.com/CVSCharan/opscopilot"><picture><source media="(max-width: 600px)" srcset="./assets/projects/opscopilot-mobile.svg"><img width="100%" src="./assets/projects/opscopilot.svg" alt="OpsCopilot · Python · Google ADK · Gemini · SQLite · MCP. OpsCopilot answers incident questions using your team’s runbooks. It drafts tickets for human review and records approvals in an audit log."></picture></a>
 </p>
 
 <p>
-  <a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp"><picture><source media="(max-width: 600px)" srcset="./assets/projects/activity-tracker-desktop-cpp-mobile.svg"><img width="100%" src="./assets/projects/activity-tracker-desktop-cpp.svg" alt="Activity Tracker · C++17 · Qt 6 · QML. I built this desktop app to learn how Qt connects C++ data models to a QML interface. It saves activity locally in JSON."></picture></a>
+  <a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp"><picture><source media="(max-width: 600px)" srcset="./assets/projects/activity-tracker-desktop-cpp-mobile.svg"><img width="100%" src="./assets/projects/activity-tracker-desktop-cpp.svg" alt="Activity Tracker · C++17 · Qt 6 · QML · Qt Quick · CMake. Activity Tracker lets you prioritize tasks and move them across a Kanban board. It totals the time you plan for each day and saves your tasks locally in JSON."></picture></a>
 </p>
 
 ### More projects

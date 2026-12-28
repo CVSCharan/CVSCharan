@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild the static project links and their local desktop and phone graphics."""
+from base64 import b64encode
 from html import escape
 from profile_theme import ASSETS, FONT, ROOT, THEMES
 
@@ -33,6 +34,14 @@ def cvsthra_logo(pad):
     </g>"""
 
 
+def activity_tracker_logo(pad):
+    # Embed the original SVG so its gradients, text and panel keep their own styles.
+    source = ASSETS / "project-logos" / "activity-tracker.svg"
+    data = b64encode(source.read_bytes()).decode("ascii")
+    return (f'<image x="{pad-2}" y="19" width="28" height="28" '
+            f'href="data:image/svg+xml;base64,{data}"/>')
+
+
 # Keep deliberate phone line breaks, with one sentence per line on desktop.
 FEATURED = [
     ("CVSTHRA Gateway", "cvsthra-gateway", "Python · FastAPI · React · SQLite · MCP",
@@ -41,18 +50,18 @@ FEATURED = [
      "It tracks costs locally, enforces monthly\n"
      "budgets and detects repeated tool calls.",
      cvsthra_logo),
-    ("OpsCopilot", "opscopilot", "Google ADK · MCP",
-     "This assistant checks local\n"
-     "documentation before proposing an\n"
-     "action. It waits for human approval\n"
-     "and records each decision for review.",
+    ("OpsCopilot", "opscopilot", "Python · Google ADK · Gemini · SQLite · MCP",
+     "OpsCopilot answers incident questions\n"
+     "using your team’s runbooks.\n"
+     "It drafts tickets for human review and\n"
+     "records approvals in an audit log.",
      "M12 2l9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6z M8 12l3 3 5-6"),
-    ("Activity Tracker", "activity-tracker-desktop-cpp", "C++17 · Qt 6 · QML",
-     "I built this desktop app to learn\n"
-     "how Qt connects C++ data models\n"
-     "to a QML interface. It saves\n"
-     "activity locally in JSON.",
-     "M2 4h20v14H2z M8 21h8 M12 18v3 M5 12h3l2-5 4 8 2-4h3"),
+    ("Activity Tracker", "activity-tracker-desktop-cpp", "C++17 · Qt 6 · QML · Qt Quick · CMake",
+     "Activity Tracker lets you prioritize tasks\n"
+     "and move them across a Kanban board.\n"
+     "It totals the time you plan for each day\n"
+     "and saves your tasks locally in JSON.",
+     activity_tracker_logo),
 ]
 
 

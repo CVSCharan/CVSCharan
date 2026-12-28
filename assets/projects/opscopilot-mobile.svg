@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="194" viewBox="0 0 360 194">
   <title>OpsCopilot</title>
-  <desc>This assistant checks local
-documentation before proposing an
-action. It waits for human approval
-and records each decision for review. Google ADK · MCP</desc>
+  <desc>OpsCopilot answers incident questions
+using your team’s runbooks.
+It drafts tickets for human review and
+records approvals in an audit log. Python · Google ADK · Gemini · SQLite · MCP</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
     .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
@@ -19,10 +19,10 @@ and records each decision for review. Google ADK · MCP</desc>
   </g>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
     <text x="56" y="40" font-size="20" font-weight="500">OpsCopilot</text>
-    <text x="20" y="70" font-size="16">This assistant checks local</text>
-    <text x="20" y="92" font-size="16">documentation before proposing an</text>
-    <text x="20" y="114" font-size="16">action. It waits for human approval</text>
-    <text x="20" y="136" font-size="16">and records each decision for review.</text>
-    <text class="tech" x="20" y="170" font-size="14">Google ADK · MCP</text>
+    <text x="20" y="70" font-size="16">OpsCopilot answers incident questions</text>
+    <text x="20" y="92" font-size="16">using your team’s runbooks.</text>
+    <text x="20" y="114" font-size="16">It drafts tickets for human review and</text>
+    <text x="20" y="136" font-size="16">records approvals in an audit log.</text>
+    <text class="tech" x="20" y="170" font-size="14">Python · Google ADK · Gemini · SQLite · MCP</text>
   </g>
 </svg>

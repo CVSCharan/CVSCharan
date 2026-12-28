@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160">
   <title>Activity Tracker</title>
-  <desc>I built this desktop app to learn
-how Qt connects C++ data models
-to a QML interface. It saves
-activity locally in JSON. C++17 · Qt 6 · QML</desc>
+  <desc>Activity Tracker lets you prioritize tasks
+and move them across a Kanban board.
+It totals the time you plan for each day
+and saves your tasks locally in JSON. C++17 · Qt 6 · QML · Qt Quick · CMake</desc>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
     .mark {stroke:#137333} .arrow {stroke:#59636e} .tech {fill:#59636e}
@@ -14,13 +14,13 @@ activity locally in JSON. C++17 · Qt 6 · QML</desc>
   </style>
   <rect x=".5" y=".5" width="799" height="159" rx="10"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    <path class="mark" transform="translate(28 21)" d="M2 4h20v14H2z M8 21h8 M12 18v3 M5 12h3l2-5 4 8 2-4h3"/>
+    <image x="26" y="19" width="28" height="28" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxRjI0MkMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMEQxMTE3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJibHVlR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM1OEE2RkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMUY2RkVCIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmVlbkdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM0ZCOTUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIzODYzNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI4IiByZXN1bHQ9ImJsdXIiIC8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJibHVyIiBvcGVyYXRvcj0ib3ZlciIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8IS0tIEFwcCBSb3VuZGVkIFNxdWlyY2xlIENvbnRhaW5lciAtLT4KICA8cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSIyMjQiIGhlaWdodD0iMjI0IiByeD0iNTIiIGZpbGw9InVybCgjYmdHcmFkKSIgc3Ryb2tlPSIjMzAzNjNEIiBzdHJva2Utd2lkdGg9IjYiLz4KCiAgPCEtLSBDVlMgTW9ub2dyYW0gQmFkZ2UgLS0+CiAgPHJlY3QgeD0iNzgiIHk9IjMyIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI2IiByeD0iOCIgZmlsbD0idXJsKCNibHVlR3JhZCkiIC8+CiAgPHRleHQgeD0iMTI4IiB5PSI1MCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjE0IiBmaWxsPSIjRkZGRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMyI+Q1ZTIFRFQ0g8L3RleHQ+CgogIDwhLS0gQWN0aXZpdHkgMSAoQ29tcGxldGVkKSAtLT4KICA8Y2lyY2xlIGN4PSI2OCIgY3k9IjEwMCIgcj0iMTYiIGZpbGw9InVybCgjZ3JlZW5HcmFkKSIgLz4KICA8cGF0aCBkPSJNNjAgMTAwIEw2NiAxMDYgTDc3IDkyIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cmVjdCB4PSI5NiIgeT0iOTMiIHdpZHRoPSI5MiIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiM2RTc2ODEiLz4KCiAgPCEtLSBBY3Rpdml0eSAyIChJbiBQcm9ncmVzcyAtIFB1bHNpbmcgQmx1ZSBSaW5nKSAtLT4KICA8Y2lyY2xlIGN4PSI2OCIgY3k9IjE0OCIgcj0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNibHVlR3JhZCkiIHN0cm9rZS13aWR0aD0iNSIgZmlsdGVyPSJ1cmwoI2dsb3cpIi8+CiAgPGNpcmNsZSBjeD0iNjgiIGN5PSIxNDgiIHI9IjciIGZpbGw9IiM1OEE2RkYiLz4KICA8cmVjdCB4PSI5NiIgeT0iMTQxIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iI0YwRjZGQyIvPgoKICA8IS0tIEFjdGl2aXR5IDMgKFVwY29taW5nKSAtLT4KICA8Y2lyY2xlIGN4PSI2OCIgY3k9IjE5NiIgcj0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMwMzYzRCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHJlY3QgeD0iOTYiIHk9IjE4OSIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iIzMwMzYzRCIvPgo8L3N2Zz4K"/>
     <path class="arrow" transform="translate(766 33)" d="M-6 6L6-6 M-5-6h11V5"/>
   </g>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
     <text x="64" y="40" font-size="20" font-weight="500">Activity Tracker</text>
-    <text x="28" y="76" font-size="16">I built this desktop app to learn how Qt connects C++ data models to a QML interface.</text>
-    <text x="28" y="100" font-size="16">It saves activity locally in JSON.</text>
-    <text class="tech" x="28" y="136" font-size="14">C++17 · Qt 6 · QML</text>
+    <text x="28" y="76" font-size="16">Activity Tracker lets you prioritize tasks and move them across a Kanban board.</text>
+    <text x="28" y="100" font-size="16">It totals the time you plan for each day and saves your tasks locally in JSON.</text>
+    <text class="tech" x="28" y="136" font-size="14">C++17 · Qt 6 · QML · Qt Quick · CMake</text>
   </g>
 </svg>
