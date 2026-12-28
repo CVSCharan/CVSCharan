@@ -1,14 +1,14 @@
 {
   "repositories": 188,
   "languages": 24,
-  "mib": 14.0,
+  "mib": 14.1,
   "shares": {
     "TypeScript": 69.2,
     "JavaScript": 9.6,
     "CSS": 7.2,
     "Python": 5.7,
     "HTML": 3.3,
-    "QML": 2.2,
+    "QML": 2.1,
     "Go": 1.1,
     "C++": 0.5,
     "Other": 1.2
