@@ -53,6 +53,39 @@ def mark(packs, name, ink):
     return f'viewBox="0 0 {w} {h}"', body
 
 
+def project_icons(packs):
+    """Export local marks so project cards can be rebuilt offline."""
+    folder = ASSETS / "tech-icons"
+    folder.mkdir(exist_ok=True)
+    names = (
+        "logos:python", "react", "fastapi", "sqlite", "octicon:mcp-24",
+        "gemini", "cplusplus", "logos:qt", "cmake", "postgresql", "htmx",
+        "typescript", "nextjs", "logos:prisma", "logos:supabase-icon",
+        "logos:youtube-icon", "github", "vitest", "redis", "vitejs", "tailwindcss",
+    )
+    # These SVGs are embedded as images, so each handles its own theme.
+    adaptive = {
+        "react": ("#61dafb", "#087ea4", "#61dafb"),
+        "htmx": ("#333", "#333", "#e6edf3"),
+        "github": ("#181616", "#181616", "#f0f6fc"),
+        "logos:prisma": (None, "#2d3748", "#f0f6fc"),
+        "octicon:mcp-24": (None, "#1f2328", "#f0f6fc"),
+    }
+    for name in names:
+        box, body = mark(packs, name, "currentColor")
+        style = ""
+        if name in adaptive:
+            original, light, dark = adaptive[name]
+            if original:
+                body = body.replace(f'fill="{original}"', 'fill="currentColor"')
+            style = (f'<style>svg {{color:{light};fill:currentColor}}'
+                     f'@media (prefers-color-scheme:dark) {{svg {{color:{dark}}}}}</style>')
+        elif name == "nextjs":
+            style = '<style>@media (prefers-color-scheme:dark) {circle {stroke:white;stroke-width:10}}</style>'
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" {box}>{style}{body}</svg>\n'
+        (folder / (name.split(":")[-1] + ".svg")).write_text(svg, encoding="utf-8")
+
+
 def stack(card, packs):
     small = card.compact
     pitch = 178 if small else 86
@@ -108,6 +141,7 @@ def link(packs, key, name, small):
 
 def main():
     packs = load_icons(Path(sys.argv[1]))
+    project_icons(packs)
     variants("tech-stack", stack, packs)
     for key, name in LINKS.items():
         for suffix, small in (("", False), ("-mobile", True)):

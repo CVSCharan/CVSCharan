@@ -8,7 +8,25 @@ To rebuild the static graphics after changing the groups in `scripts/render-stac
 icons=$(mktemp -d)
 npm pack --ignore-scripts --pack-destination "$icons" @iconify-json/devicon@1.2.95 @iconify-json/logos@1.2.21 @iconify-json/octicon@1.2.42
 python3 -B scripts/render-stack.py "$icons"
+python3 -B scripts/render-projects.py
 ```
+
+## Technology icons on project cards
+
+The cards embed files from [tech-icons](tech-icons/). The first script exports marks from the pinned Iconify packages. The second script uses the local files to build both sizes of each card offline. The visible labels and README alternative text retain all technology names.
+
+The following icons come directly from the projects.
+
+| Technology | Artwork |
+| --- | --- |
+| Google ADK | [ADK documentation logo](https://github.com/google/adk-docs/blob/main/docs/assets/adk-logo.svg) |
+| Elysia | [Elysia documentation logo](https://github.com/elysiajs/documentation/blob/main/docs/public/assets/elysia.svg) |
+| HTTPX | [HTTPX butterfly](https://github.com/encode/httpx/blob/master/docs/img/logo.jpg) |
+| Trafilatura | Bird from the [Trafilatura logo](https://github.com/adbar/trafilatura/blob/master/docs/trafilatura-logo.png) |
+| hls.js | [hls.js wordmark](https://github.com/video-dev/hls.js/blob/master/docs/logo.svg) |
+| QML | [Qt Creator QML file icon](https://github.com/qt-creator/qt-creator/blob/master/src/app/winicons/qml32.png) |
+
+Qt 6 and Qt Quick share the Qt mark. YouTube API and GitHub API use the respective platform marks. Monochrome icons change color for contrast in dark mode.
 
 ## Featured projects
 
