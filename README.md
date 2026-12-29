@@ -81,13 +81,23 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/toolkit-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-light.svg">
-    <img width="100%" src="./assets/toolkit-light.svg" alt="TypeScript, Python, C++, JavaScript, Go, Java, React, Next.js, Tailwind CSS, React Native, Flutter, Qt, QML, FastAPI, Node.js, PostgreSQL, SQLite, Redis, MongoDB, Google ADK, MCP, OpenTelemetry, Docker, AWS and GitHub">
+    <img width="100%" src="./assets/toolkit-light.svg" alt="Languages — TypeScript, Python, C++, JavaScript, Go, Java. Interfaces — React, Next.js, Tailwind CSS, React Native, Flutter, Qt / QML. Backend &amp; data — FastAPI, Node.js, PostgreSQL, SQLite, Redis, MongoDB. AI &amp; DevOps — Google ADK, MCP, OpenTelemetry, Docker, AWS, GitHub.">
   </picture>
 </p>
 
-[Explore the full toolkit](./assets/tools.md)
+<p align="center">
+  <a href="./assets/tools.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-button.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-button-light.svg">
+      <img src="./assets/toolkit-button-light.svg" width="224" alt="View full toolkit">
+    </picture>
+  </a>
+</p>
 
-I’m interested in how teams test AI agents and trace failures across services. If you’re working on an open-source tool in that space, [I’d love to hear about it](mailto:charan.cvs@gmail.com).
+<p align="center">
+  Testing AI agents or tracing failures in an open-source project? <a href="mailto:charan.cvs@gmail.com">Let’s talk.</a>
+</p>
 
 ## GitHub activity
 

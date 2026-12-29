@@ -5,12 +5,12 @@ from pathlib import Path
 import sys
 import tarfile
 
-from profile_theme import ASSETS, THEMES, variants
+from profile_theme import ASSETS, FONT, THEMES, variants
 
 # Names without a prefix are Devicon marks. Octicons represent concepts.
 GROUPS = {
     "Languages": [("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Python", "logos:python"),
-                  ("Go", "logos:go"), ("Java", "java"), ("C", "c")],
+                  ("Go", "logos:go"), ("Java", "logos:java"), ("C", "c")],
     "Frontend": [("React", "react"), ("Next.js", "nextjs"), ("Redux", "redux"),
                  ("Tailwind CSS", "tailwindcss"), ("HTML", "html5"), ("CSS", "css3")],
     "Backend": [("Node.js", "logos:nodejs-icon"), ("Express", "express"), ("FastAPI", "fastapi"),
@@ -90,54 +90,105 @@ def project_icons(packs):
 HIGHLIGHTS = {
     "Languages": ("TypeScript", "Python", "C++", "JavaScript", "Go", "Java"),
     "Interfaces": ("React", "Next.js", "Tailwind CSS", "React Native", "Flutter", "Qt / QML"),
-    "Backend": ("FastAPI", "Node.js", "PostgreSQL", "SQLite", "Redis", "MongoDB"),
-    "AI & delivery": ("Google ADK", "MCP", "OpenTelemetry", "Docker", "AWS", "GitHub"),
+    "Backend & data": ("FastAPI", "Node.js", "PostgreSQL", "SQLite", "Redis", "MongoDB"),
+    "AI & DevOps": ("Google ADK", "MCP", "OpenTelemetry", "Docker", "AWS", "GitHub"),
 }
 
 
-def stack(card, packs, groups):
-    small = card.compact
-    pitch = 112 if card.tablet else 178 if small else 86
-    columns = 3 if small and not card.tablet else 6
-    left = 12 if small else 142
-    step = (card.width - left - 12) / columns
+# The green section marks use the same Octicons family as the profile links.
+CATEGORY_ICONS = {
+    "Languages": "code", "Interfaces": "devices", "Backend & data": "server",
+    "AI & DevOps": "workflow-ai", "Frontend": "browser", "Backend": "server",
+    "Mobile & native": "device-mobile", "SQL & NoSQL": "database",
+    "Analytics": "graph", "AI & tooling": "ai-model", "Cloud & ops": "cloud",
+    "Dev tools": "tools",
+}
+
+
+def tool_mark(card, packs, label, name, x, y, size):
+    """Fit a brand mark in a common slot, preserving its aspect ratio."""
     ink = card.c["ink"]
+    if label == "Google ADK":
+        body = (ASSETS / "tech-icons/adk.svg").read_text().split("<title>ADK</title>")[1].split("</svg>")[0]
+        box = 'viewBox="28 28 456 456"'
+    else:
+        box, body = mark(packs, name, ink)
+    fill = ink if name in ("express", "expo", "vercel") else "#000"
+    # Adapt dark monochrome paths and preserve the multicolor details.
+    if card.c == THEMES["dark"]:
+        for color in ("#010101", "#181616", "#130754", "#252f3e"):
+            body = body.replace(color, ink)
+        body = body.replace("#00618a", "#68b8da")
+        if name == "sqlite":
+            body = body.replace("#003956", "#73c7ec")
+        if name == "redux":
+            body = body.replace("#764abc", "#b392f0")
+        if name == "logos:django-icon":
+            card.add(f'<rect x="{x-1:g}" y="{y-1}" width="{size+2}" height="{size+2}" rx="4" fill="#5bb894"/>')
+        if name == "nextjs":
+            card.add(f'<circle cx="{x+size/2:g}" cy="{y+size/2:g}" r="{size/2+1:g}" fill="{ink}"/>')
+    elif name in ("react", "reactnative"):
+        body = body.replace("#61dafb", "#087ea4")
+    # Wide wordmarks need extra space on both sides of the icon column.
+    extra = {"logos:go": 8, "logos:docker-icon": 4, "amazonwebservices": 4}.get(name, 0)
+    card.add(f'<svg x="{x-extra/2:g}" y="{y}" width="{size+extra}" height="{size}" '
+             f'{box} fill="{fill}">{body}</svg>')
+
+
+def stack(card, packs, groups):
+    mobile = card.compact and not card.tablet
+    # On narrower screens move the heading above the tools to free up label space.
+    if mobile:
+        pitch, columns, size, left, first = 168, 2, 20, card.pad, 54
+    elif card.tablet:
+        pitch, columns, size, left, first = 134, 3, 22, card.pad, 55
+    else:
+        pitch, columns, size, left, first = 102, 3, 24, 230, 20
+    step = (card.right - left + 14) / columns
     for row, (heading, entries) in enumerate(groups.items()):
         top = row * pitch
         if row:
             card.line(card.pad, top, card.right, top)
-        card.text(card.pad, top + (30 if small else 49), heading, 16, weight=500)
+        center = top + (28 if card.compact else pitch//2)
+        box, icon = mark(packs, f"octicon:{CATEGORY_ICONS[heading]}-24", card.c["green"])
+        card.add(f'<svg x="{card.pad}" y="{center-11}" width="22" height="22" {box}>{icon}</svg>')
+        card.text(card.pad + 31, center + 6, heading, 16 if card.compact else 17, weight=500)
+        if not card.compact:
+            card.line(202, top + 20, 202, top + pitch - 20)
         for i, (label, name) in enumerate(entries):
-            x = left + (i % columns + .5)*step
-            y = top + (62 + 66*(i // columns) if small else 31)
-            if label == "Google ADK":
-                body = (ASSETS / "tech-icons/adk.svg").read_text().split("<title>ADK</title>")[1].split("</svg>")[0]
-                box = 'viewBox="28 28 456 456"'
-            else:
-                box, body = mark(packs, name, ink)
-            fill = ink if name in ("express", "expo", "vercel") else "#000"
-            # Adapt dark monochrome paths and preserve the multicolor details.
-            if card.c["bg"] != "#ffffff":
-                for color in ("#010101", "#181616", "#130754", "#252f3e"):
-                    body = body.replace(color, ink)
-                body = body.replace("#00618a", "#68b8da")
-                if name == "logos:django-icon":
-                    card.add(f'<rect x="{x-15:g}" y="{y-15}" width="30" height="30" rx="4" fill="#5bb894"/>')
-                if name == "nextjs":
-                    card.add(f'<circle cx="{x:g}" cy="{y}" r="15" fill="#f0f6fc"/>')
-            elif name in ("react", "reactnative"):
-                body = body.replace("#61dafb", "#087ea4")
-            width = {"logos:go": 40, "logos:docker-icon": 36}.get(name, 28)
-            card.add(f'<svg x="{x-width/2:g}" y="{y-14}" width="{width}" height="28" '
-                     f'{box} fill="{fill}">{body}</svg>')
-            card.text(x, y+33, label, 14, anchor="middle")
-    return card.svg("Languages, frameworks and developer tools", len(groups)*pitch)
+            x = left + (i % columns) * step
+            y = top + first + (i // columns) * (36 if mobile else 38)
+            tool_mark(card, packs, label, name, x, y, size)
+            card.text(x + size + 10, y + size//2 + 5, label, 14 if mobile else 15)
+    return card.svg("Languages, frameworks and developer tools", len(groups)*pitch, "panel")
+
+
+def toolkit_buttons(packs):
+    """Match the size and typography of the metrics report link."""
+    for theme, suffix in (("light", "-light"), ("dark", "")):
+        c = THEMES[theme]
+        for name, label, icon, back in (
+            ("toolkit-button", "View full toolkit", "apps", False),
+            ("profile-button", "Back to profile", "person", True),
+        ):
+            box, body = mark(packs, f"octicon:{icon}-24", c["green"])
+            arrow = "M33 22H20m5-5-5 5 5 5" if back else "M191 22h13m-5-5 5 5-5 5"
+            svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="224" height="44" viewBox="0 0 224 44" role="img" aria-labelledby="title">
+  <title id="title">{label}</title>
+  <rect x=".5" y=".5" width="223" height="43" rx="9" fill="{c['panel']}" stroke="{c['border']}"/>
+  <svg x="{187 if back else 17}" y="12" width="20" height="20" {box}>{body}</svg>
+  <path d="{arrow}" fill="none" stroke="{c['muted']}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="112" y="27" font-size="15" font-weight="500" font-family="{FONT}" text-anchor="middle" fill="{c['ink']}">{label}</text>
+</svg>
+"""
+            (ASSETS / f"{name}{suffix}.svg").write_text(svg, encoding="utf-8")
 
 
 def main():
     packs = load_icons(Path(sys.argv[1]))
     project_icons(packs)
-    variants("tech-stack", stack, packs, GROUPS)
+    toolkit_buttons(packs)
+    variants("tech-stack", stack, packs, GROUPS, tablet=True)
     lookup = dict(entry for entries in GROUPS.values() for entry in entries)
     short = {title: [(label, lookup[label]) for label in labels] for title, labels in HIGHLIGHTS.items()}
     variants("toolkit", stack, packs, short, tablet=True)
