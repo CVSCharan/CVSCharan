@@ -1,5 +1,15 @@
 # GitHub activity
 
+<p align="center">
+  <a href="https://github.com/CVSCharan#github-activity">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile-button.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./profile-button-light.svg">
+      <img src="./profile-button-light.svg" width="224" alt="Back to profile">
+    </picture>
+  </a>
+</p>
+
 Updated 29 Dec 2026 at 21:23 IST · Activity dates use UTC
 
 | Period | Contributions |

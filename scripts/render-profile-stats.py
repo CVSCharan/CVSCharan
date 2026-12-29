@@ -232,6 +232,15 @@ def render_metrics(days, s, lang, trend):
     streaks = [(label, f"{value} ({note.replace('Since ', 'since ')})") for value, label, note in metrics]
     report = [
         "# GitHub activity",
+        """<p align="center">
+  <a href="https://github.com/CVSCharan#github-activity">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile-button.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./profile-button-light.svg">
+      <img src="./profile-button-light.svg" width="224" alt="Back to profile">
+    </picture>
+  </a>
+</p>""",
         stamp,
         text_table(("Period", "Contributions"), recent),
         text_table(("Last 365 days", period), summary + activity),
@@ -246,16 +255,17 @@ def render_metrics(days, s, lang, trend):
     (ASSETS / "metrics.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
 
     sections = [
-        f"<sub>{stamp}</sub>",
         picture("github-calendar", f"{s['year']:,} contributions over {s['active']} active days, {period}. "
                 + " · ".join(f"{label} {value}" for label, value in recent)),
-        picture("github-trends", f"Monthly totals and change, {trend['comparison']} {trend['change']}"),
-        "### Profile totals",
-        picture("github-contributions", f"{s['lifetime']:,} contributions since {s['since']}, "
-                f"current streak of {duration(s['current'])}"),
-        "### Languages by code volume",
-        "Share of source bytes across my public repositories, excluding forks.",
-        picture("github-languages", f"{lang['languages']} languages across {lang['repositories']} repositories"),
+        picture("github-trends", "Monthly contributions and change from the previous month. "
+                + ". ".join(f"{month}, {total} ({change})" for month, total, change in monthly)),
+        '<a name="profile-totals"></a>',
+        picture("github-contributions", f"Profile totals. {s['lifetime']:,} contributions since {s['since']}. "
+                f"Current streak of {duration(s['current'])}. Longest streak of {duration(s['longest'])}."),
+        '<a name="languages-by-code-volume"></a>',
+        picture("github-languages", "Languages by code volume. " + scope + " "
+                + ", ".join(f"{name} {value}" for name, value in shares)),
+        f'<p align="center"><sub>{stamp}</sub></p>',
     ]
     block = "\n\n".join([START, *sections, END])
     path.write_text(text.split(START)[0] + block + text.split(END)[1], encoding="utf-8")
