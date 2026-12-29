@@ -10,12 +10,11 @@
   </picture>
 </p>
 
+<!-- profile-links:start -->
 <p align="center">
-  <a href="https://charan-cvs.dev"><picture><source media="(max-width: 540px)" srcset="./assets/link-portfolio-mobile.svg"><img src="./assets/link-portfolio.svg" alt="Portfolio"></picture></a>
-  <a href="https://www.linkedin.com/in/charan-cvs/"><picture><source media="(max-width: 540px)" srcset="./assets/link-linkedin-mobile.svg"><img src="./assets/link-linkedin.svg" alt="LinkedIn"></picture></a>
-  <a href="mailto:charan.cvs@gmail.com"><picture><source media="(max-width: 540px)" srcset="./assets/link-email-mobile.svg"><img src="./assets/link-email.svg" alt="Email"></picture></a>
-  <a href="https://github.com/CVSCharan?tab=repositories"><picture><source media="(max-width: 540px)" srcset="./assets/link-repositories-mobile.svg"><img src="./assets/link-repositories.svg" alt="Repositories"></picture></a>
+  <a href="https://charan-cvs.dev"><picture><source media="(max-width: 460px)" srcset="./assets/link-portfolio-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/link-portfolio-tablet.svg"><img width="25%" src="./assets/link-portfolio.svg" alt="Portfolio"></picture></a><a href="https://www.linkedin.com/in/charan-cvs/"><picture><source media="(max-width: 460px)" srcset="./assets/link-linkedin-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/link-linkedin-tablet.svg"><img width="25%" src="./assets/link-linkedin.svg" alt="LinkedIn"></picture></a><a href="mailto:charan.cvs@gmail.com"><picture><source media="(max-width: 460px)" srcset="./assets/link-email-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/link-email-tablet.svg"><img width="25%" src="./assets/link-email.svg" alt="Email"></picture></a><a href="https://github.com/CVSCharan?tab=repositories"><picture><source media="(max-width: 460px)" srcset="./assets/link-repositories-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/link-repositories-tablet.svg"><img width="25%" src="./assets/link-repositories.svg" alt="Repositories"></picture></a>
 </p>
+<!-- profile-links:end -->
 
 Hi, I’m Charan. I build developer tools and web applications in TypeScript and Python, and desktop apps in C++.
 

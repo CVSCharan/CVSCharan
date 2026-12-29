@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import tarfile
 
-from profile_theme import ASSETS, FONT, variants
+from profile_theme import ASSETS, THEMES, variants
 
 # Names without a prefix are Devicon marks. Octicons represent concepts.
 GROUPS = {
@@ -30,9 +30,6 @@ GROUPS = {
                   ("Postman", "postman"), ("Figma", "figma"), ("Vercel", "vercel")],
 }
 
-LINKS = {"portfolio": "octicon:globe-16", "linkedin": "linkedin",
-         "email": "octicon:mail-16", "repositories": "octicon:repo-16"}
-
 
 def load_icons(folder):
     packs = {}
@@ -54,17 +51,21 @@ def mark(packs, name, ink):
 
 
 def project_icons(packs):
-    """Export local marks so project cards can be rebuilt offline."""
+    """Export local marks so cards and profile buttons can be rebuilt offline."""
     folder = ASSETS / "tech-icons"
     folder.mkdir(exist_ok=True)
     names = (
         "logos:python", "react", "fastapi", "sqlite", "octicon:mcp-24",
+        "linkedin", "octicon:mail-16", "octicon:repo-16",
         "gemini", "cplusplus", "logos:qt", "cmake", "postgresql", "htmx",
         "typescript", "nextjs", "logos:prisma", "logos:supabase-icon",
         "logos:youtube-icon", "github", "vitest", "redis", "vitejs", "tailwindcss",
     )
     # These SVGs are embedded as images, so each handles its own theme.
+    accent = (None, THEMES["light"]["green"], THEMES["dark"]["green"])
     adaptive = {
+        "octicon:mail-16": accent,
+        "octicon:repo-16": accent,
         "react": ("#61dafb", "#087ea4", "#61dafb"),
         "htmx": ("#333", "#333", "#e6edf3"),
         "github": ("#181616", "#181616", "#f0f6fc"),
@@ -133,24 +134,6 @@ def stack(card, packs, groups):
     return card.svg("Languages, frameworks and developer tools", len(groups)*pitch)
 
 
-def link(packs, key, name, small):
-    """Keep the mark and label in one clickable image, even at narrow widths."""
-    label = {"linkedin": "LinkedIn", "repositories": "Repos" if small else "Repositories"}.get(key, key.title())
-    w = 64 if small else {"portfolio": 108, "linkedin": 110, "email": 88, "repositories": 136}[key]
-    h = 54 if small else 34
-    x, y = (22, 5) if small else (10, 8)
-    size = 20 if small else 18
-    tx, ty = (32, 44) if small else (35, 22)
-    anchor = "middle" if small else "start"
-    box, body = mark(packs, name, "currentColor")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-  <style>svg {{color:#0969da}} @media (prefers-color-scheme:dark) {{svg {{color:#58a6ff}}}}</style>
-  <svg x="{x}" y="{y}" width="{size}" height="{size}" {box}>{body}</svg>
-  <text x="{tx}" y="{ty}" fill="currentColor" font-family="{FONT}" font-size="{14 if small else 15}" text-anchor="{anchor}">{label}</text>
-</svg>
-"""
-
-
 def main():
     packs = load_icons(Path(sys.argv[1]))
     project_icons(packs)
@@ -158,10 +141,6 @@ def main():
     lookup = dict(entry for entries in GROUPS.values() for entry in entries)
     short = {title: [(label, lookup[label]) for label in labels] for title, labels in HIGHLIGHTS.items()}
     variants("toolkit", stack, packs, short, tablet=True)
-    for key, name in LINKS.items():
-        for suffix, small in (("", False), ("-mobile", True)):
-            path = ASSETS / f"link-{key}{suffix}.svg"
-            path.write_text(link(packs, key, name, small), encoding="utf-8")
 
 
 if __name__ == "__main__":

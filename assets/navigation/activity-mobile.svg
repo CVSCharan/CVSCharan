@@ -8,9 +8,10 @@
       path {stroke:#56d364} .arrow {stroke:#a4aeb9}
     }
   </style>
-  <rect x="5" y=".5" width="84.5" height="61" rx="9"/>
+  <rect x="-10" y=".5" width="99.5" height="61" rx="9"/>
+  <rect x=".5" y="15" width="0.1" height="31"/>
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path transform="translate(47.25 19) scale(.83) translate(-12 -12)" d="M2 12h5l3-9 4 18 3-9h5"/>
+    <path transform="translate(45 19) scale(.83) translate(-12 -12)" d="M2 12h5l3-9 4 18 3-9h5"/>
   </g>
-  <text x="47.25" y="48" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">Activity</text>
+  <text x="45" y="48" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">Activity</text>
 </svg>

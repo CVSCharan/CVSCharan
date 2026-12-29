@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the static project links and their local desktop and phone graphics."""
+"""Rebuild profile buttons and project cards for desktop, tablet and mobile."""
 from base64 import b64encode
 from functools import lru_cache
 from html import escape
@@ -285,6 +285,13 @@ def project_image(label, slug, description, stack, variant):
 
 
 # Keep each target a separate link. GitHub does not support interactive SVGs.
+GLOBE = "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M2.5 12h19 M12 2.5c-5 4-5 15 0 19 5-4 5-15 0-19Z"
+PROFILE_LINKS = [
+    ("portfolio", "https://charan-cvs.dev", "Portfolio", "Portfolio", GLOBE),
+    ("linkedin", "https://www.linkedin.com/in/charan-cvs/", "LinkedIn", "LinkedIn", "linkedin.svg"),
+    ("email", "mailto:charan.cvs@gmail.com", "Email", "Email", "mail-16.svg"),
+    ("repositories", "https://github.com/CVSCharan?tab=repositories", "Repositories", "Repos", "repo-16.svg"),
+]
 SECTIONS = [
     ("featured", "#featured-projects", "Featured projects", "Featured",
      "M12 2.5l3 6 6.6 1-4.8 4.7 1.2 6.6-6-3.1-6 3.1 1.2-6.6-4.8-4.7 6.6-1Z"),
@@ -300,8 +307,7 @@ DEMOS = [
      "M10 7l2.5-2.5a5 5 0 0 1 7 7L17 14 M14 17l-2.5 2.5a5 5 0 0 1-7-7L7 10 M8.5 15.5l7-7"),
     ("lead-forge", "https://lead-forge-web-theta.vercel.app/login", "Lead Forge demo", "Lead Forge",
      "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M10 8l6 4-6 4Z"),
-    ("portfolio", "https://charan-cvs.dev/", "Visit my portfolio", "Portfolio",
-     "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M2.5 12h19 M12 2.5c-5 4-5 15 0 19 5-4 5-15 0-19Z"),
+    ("portfolio", "https://charan-cvs.dev/", "Visit my portfolio", "Portfolio", GLOBE),
 ]
 
 
@@ -311,18 +317,37 @@ def shortcut_image(item, variant, index, count):
     mobile = variant == "-mobile"
     width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
     w = width // count
-    # Split the gutters across adjacent images to keep both outside edges flush.
-    x = index * gap / count
-    right = x + w - gap * (count-1) / count
-    center = (x + right) / 2
-    pad = 12 if variant else 19
-    ix, iy = (center, 19) if mobile else (x + pad + 9, h/2)
-    tx, ty = (center, 48) if mobile else (ix + 17, h/2 + 5)
     font = 14 if variant else 15
-    caption = short if variant or target == "#featured-projects" else label
+    caption = short if mobile or (variant and external) or target == "#featured-projects" else label
+    if external:
+        # Split the gutters between adjacent buttons to keep both outside edges flush.
+        x = index * gap / count
+        right = x + w - gap * (count-1) / count
+        center = (x + right) / 2
+        pad = 12 if variant else 19
+        background = f'<rect x="{x+.5:g}" y=".5" width="{right-x-1:g}" height="{h-1}" rx="9"/>'
+        ix = center if mobile else x + pad + 9
+    else:
+        # Clip the inner rounded ends to make a continuous bar of separate links.
+        center = w / 2
+        left = .5 if index == 0 else -10
+        end = w - .5 if index == count - 1 else w + 10
+        background = f'<rect x="{left:g}" y=".5" width="{end-left:g}" height="{h-1}" rx="9"/>'
+        if index:
+            background += f'\n  <rect x=".5" y="{h//4}" width="0.1" height="{h//2}"/>'
+        # Approximate label widths in em for centering each icon and label together.
+        em = {"Featured": 4.1, "More projects": 6.3, "Tools": 2.35, "Activity": 3.25}
+        ix = center if mobile else center - (em[caption]*font + 8) / 2
+    iy = 19 if mobile else h/2
+    tx, ty = (center, 48) if mobile else (ix + 17, h/2 + 5)
+    if icon.endswith(".svg"):
+        uri = logo_uri(icon, "tech-icons")
+        symbol = f'<image x="{ix-9:g}" y="{iy-9:g}" width="18" height="18" href="{uri}"/>'
+    else:
+        symbol = f'<path transform="translate({ix:g} {iy:g}) scale(.83) translate(-12 -12)" d="{icon}"/>'
     arrow = ""
-    if external or not mobile:
-        path = "M-5 5L5-5 M-4-5h9v9" if external else "M-5-2l5 5 5-5"
+    if external:
+        path = "M-5 5L5-5 M-4-5h9v9"
         ax, ay = (right - 13, 14) if mobile else (right - pad - 5, h/2)
         arrow = f'\n    <path class="arrow" transform="translate({ax} {ay}) scale({.8 if mobile else 1})" d="{path}"/>'
     light, dark = THEMES["light"], THEMES["dark"]
@@ -336,26 +361,26 @@ def shortcut_image(item, variant, index, count):
       path {{stroke:{dark['green']}}} .arrow {{stroke:{dark['muted']}}}
     }}
   </style>
-  <rect x="{x+.5:g}" y=".5" width="{right-x-1:g}" height="{h-1}" rx="9"/>
+  {background}
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path transform="translate({ix:g} {iy:g}) scale(.83) translate(-12 -12)" d="{icon}"/>{arrow}
+    {symbol}{arrow}
   </g>
   <text x="{tx:g}" y="{ty:g}" text-anchor="{'middle' if mobile else 'start'}" font-family="{FONT}" font-size="{font}">{escape(caption)}</text>
 </svg>
 """
 
 
-def shortcut_row(items):
-    folder = ASSETS / "navigation"
-    folder.mkdir(exist_ok=True)
+def shortcut_row(items, prefix="navigation/"):
     links = []
     for index, item in enumerate(items):
         slug, target, label, _, _ = item
-        base = f"./assets/navigation/{slug}"
+        path = ASSETS / f"{prefix}{slug}"
+        path.parent.mkdir(exist_ok=True)
+        base = f"./assets/{prefix}{slug}"
         sources = []
         for suffix, media in SIZES:
             svg = shortcut_image(item, suffix, index, len(items))
-            (folder / f"{slug}{suffix}.svg").write_text(svg, encoding="utf-8")
+            path.with_name(f"{path.name}{suffix}.svg").write_text(svg, encoding="utf-8")
             if media:
                 sources.append(f'<source media="{media}" srcset="{base}{suffix}.svg">')
         links.append(f'<a href="{target}"><picture>{"".join(sources)}'
@@ -395,6 +420,11 @@ def main():
 
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
+    start, end = "<!-- profile-links:start -->", "<!-- profile-links:end -->"
+    before, region = text.split(start)
+    _, after = region.split(end)
+    text = before + start + "\n" + shortcut_row(PROFILE_LINKS, "link-") + "\n" + end + after
+
     start, end = "<!-- projects:start -->", "<!-- projects:end -->"
     before, region = text.split(start)
     _, after = region.split(end)
