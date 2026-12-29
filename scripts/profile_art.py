@@ -41,6 +41,46 @@ def hero(card):
     return card.svg("CVS Charan, software engineer in India", h, "panel")
 
 
+# Short lines fit the phone layout. Join them for wider displays and alt text.
+INTRO = (
+    ("What I build",
+     ("I build developer tools and web apps", "with TypeScript and Python.",
+      "For desktop apps, I use C++ and Qt."),
+     "M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"),
+    ("Current focus",
+     ("I’m designing controls for AI coding tools", "so teams can choose models,",
+      "set budgets and approve actions."),
+     "M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l6-6 M18 6V3l3-2v3h3l-3 2Z"),
+)
+
+
+def intro(card):
+    mobile = card.compact and not card.tablet
+    if mobile:
+        row, baseline_offset, tx = 126, 32, card.pad
+    elif card.tablet:
+        row, baseline_offset, tx = 96, 31, 186
+    else:
+        row, baseline_offset, tx = 80, 34, 210
+    x = card.pad
+    for i, (label, lines, icon) in enumerate(INTRO):
+        top = i * row
+        if i:
+            card.line(x, top, card.right, top)
+        baseline = top + baseline_offset
+        card.add(f'<path transform="translate({x} {baseline-16}) scale(.88)" d="{icon}" '
+                 f'fill="none" stroke="{card.c["green"]}" stroke-width="1.8" '
+                 'stroke-linecap="round" stroke-linejoin="round"/>')
+        card.text(x + 31, baseline, label, 16 if card.compact else 17, weight=500)
+        if not card.compact:
+            lines = (" ".join(lines[:2]), lines[2])
+        y = baseline + 26 if mobile else baseline
+        for line in lines:
+            card.text(tx, y, line, 15 if card.compact else 16)
+            y += 22 if card.compact else 24
+    return card.svg("What I build and my current focus", 2 * row)
+
+
 def engineering_map(card):
     items = [
         ("Interfaces", "React · TypeScript", "M3 4h18v16H3z M3 9h18 M8 9v11"),

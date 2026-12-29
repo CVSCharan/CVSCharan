@@ -5,7 +5,7 @@ from html import escape
 import json
 import xml.etree.ElementTree as ET
 
-from profile_art import engineering_map, hero
+from profile_art import INTRO, engineering_map, hero, intro
 from profile_charts import calendar, languages, overview, trends
 from profile_theme import ASSETS, ROOT, variants
 
@@ -164,6 +164,11 @@ def render_metrics(days, s, lang, trend):
     if text.count(START) != 1 or text.count(END) != 1 or text.index(END) < text.index(START):
         raise ValueError("README needs one ordered pair of metrics markers")
 
+    intro_alt = " ".join(f"{label}. {' '.join(lines)}" for label, lines, _ in INTRO)
+    before, section = text.split("<!-- intro:start -->")
+    _, after = section.split("<!-- intro:end -->")
+    text = before + "<!-- intro:start -->\n" + picture("intro", intro_alt) + "\n<!-- intro:end -->" + after
+
     last_day = days[-1][0]
     updated = datetime.fromisoformat(s["fetched_at"]).astimezone(timezone(timedelta(hours=5, minutes=30)))
     stamp = f"Updated {updated:%d %b %Y at %H:%M} IST · Activity dates use UTC"
@@ -265,6 +270,7 @@ def main():
                   ("followers", "issues", "reviews", "commits", "commit_repos", "prs", "private", "fetched_at", "ytd")})
     trend = activity_trends(days)
     variants("hero", hero, tablet=True)
+    variants("intro", intro, tablet=True)
     variants("engineering-map", engineering_map)
     render_metrics(days, stats, lang, trend)
 

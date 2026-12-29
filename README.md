@@ -16,9 +16,19 @@
 </p>
 <!-- profile-links:end -->
 
-Hi, I’m Charan. I build developer tools and web applications in TypeScript and Python, and desktop apps in C++.
-
-I’m working on how AI coding tools choose a model, stay within a budget and ask for approval before taking action.
+<!-- intro:start -->
+<p>
+  <picture>
+    <source media="(max-width: 460px) and (prefers-color-scheme: dark)" srcset="./assets/intro-mobile.svg">
+    <source media="(max-width: 460px) and (prefers-color-scheme: light)" srcset="./assets/intro-mobile-light.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/intro-tablet.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/intro-tablet-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/intro.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/intro-light.svg">
+    <img width="100%" src="./assets/intro-light.svg" alt="What I build. I build developer tools and web apps with TypeScript and Python. For desktop apps, I use C++ and Qt. Current focus. I’m designing controls for AI coding tools so teams can choose models, set budgets and approve actions.">
+  </picture>
+</p>
+<!-- intro:end -->
 
 <!-- projects:start -->
 
