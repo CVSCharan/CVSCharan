@@ -6,7 +6,7 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/hero-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img width="100%" src="./assets/hero-light.svg" alt="CVS Charan, software engineer in India">
+    <img width="100%" src="./assets/hero-light.svg" alt="CVS Charan, full-stack software engineer in India">
   </picture>
 </p>
 

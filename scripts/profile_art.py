@@ -1,44 +1,93 @@
 """Profile illustrations, drawn in the same coordinate system as the charts."""
 
 
-def hero(card):
-    c = card.c
-    small = card.compact
-    w, h = card.width, 152 if small else 210
-    cx, scale = (278, .47) if small else (633, 1)
-    if card.tablet:
-        cx, scale = 420, .68
-    connector = -134 if small else -178
-    card.add(f"""<defs>
-  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-    <circle cx="8" cy="8" r="1" fill="{c['muted']}"/>
-  </pattern>
-  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
-  <mask id="mesh"><rect x="{w//2}" width="{w//2}" height="{h}" fill="url(#fade)"/></mask>
-</defs>
-<rect x="{w//2}" y="6" width="{w//2-6}" height="{h-12}" fill="url(#dots)" mask="url(#mesh)" opacity=".48"/>
-<g transform="translate({cx} {h//2}) scale({scale})" fill="none" stroke-linejoin="round" stroke-linecap="round">
-  <g stroke="{c['muted']}" opacity=".55" stroke-width="1.3">
-    <path d="M-75 0h-32l-23 -23H{connector} M75 0h28l22 -22h16 M-52 53l-35 18h-44 M50 52l34 18h39 M0 -45v-36"/>
-    <path d="M-54 -45l-39 -20h-28 M52 -44l37 -19h24" stroke-dasharray="3 5"/>
-  </g>
-  <g fill="{c['bg']}" stroke="{c['green']}" stroke-width="1.8">
-    <circle cx="{connector}" cy="-23" r="4"/><circle cx="141" cy="-22" r="4"/>
-    <circle cx="-131" cy="71" r="4"/><circle cx="123" cy="70" r="4"/><circle cy="-81" r="4"/>
-  </g>""")
-    # Three planes with exposed edges and a small code mark on the top plane.
-    for offset, top in ((31, c["bg"]), (0, c["bg"]), (-31, c["tint"])):
-        card.add(f"""  <g transform="translate(0 {offset})" stroke="{c['green']}" stroke-width="1.6">
-    <path d="M-82 0v8L0 49l82 -41V0" fill="{c['tint']}"/>
-    <path d="M0 -41L82 0 0 41 -82 0Z" fill="{top}"/>
-    <path d="M0 41v8"/>
-  </g>""")
-    card.add(f"""  <path d="M-17 -39l-15 8 15 8 M17 -39l15 8 -15 8 M8 -44l-16 26" stroke="{c['green']}" stroke-width="4"/>
+def _platform(card, x, y, radius, depth, surface, edge, side):
+    """Draw a rounded tile on a 2:1 isometric grid."""
+    r, d = radius, depth
+    # Both visible faces share the outline of the top surface.
+    card.add(f"""<g transform="translate({x} {y})" stroke="{edge}" stroke-width="1.35" stroke-linejoin="round">
+  <path fill="{side}" d="M{-r} 0v{d}q0 2 4 4L-6 {r/2+d-1}q6 3 12 0L{r-4} {d+4}q4-2 4-4V0Z"/>
+  <path fill="{card.c['ink']}" stroke="none" opacity=".09" d="M0 0H{r}v{d}L0 {r/2+d}Z"/>
+  <path fill="{surface}" d="M-6 {-r/2+1}q6-3 12 0L{r-4}-4q8 4 0 8L6 {r/2-1}q-6 3-12 0L{-r+4} 4q-8-4 0-8Z"/>
 </g>""")
+
+
+def _architecture(card, cx, cy, scale, mobile):
+    c = card.c
+    grid_radius = 110 if mobile else 245
+    # Keep the grid behind the artwork, fading out before the name.
+    card.add(f"""<defs>
+  <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+    <path d="M0 0L48 24M0 24L48 0" stroke="{c['border']}" stroke-width=".85"/>
+    <circle cx="24" cy="12" r="1.4" fill="{c['muted']}"/>
+  </pattern>
+  <radialGradient id="fade"><stop stop-color="white"/><stop offset=".55" stop-color="white" stop-opacity=".7"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="mesh"><ellipse rx="{grid_radius}" ry="116" fill="url(#fade)"/></mask>
+  <linearGradient id="chip" x2="1" y2="1">
+    <stop stop-color="#2da44e"/><stop offset="1" stop-color="#116329"/>
+  </linearGradient>
+</defs>
+<g transform="translate({cx} {cy}) scale({scale})" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="-245" y="-116" width="490" height="232" fill="url(#grid)" mask="url(#mesh)" opacity=".65"/>""")
+
+    # Circuit traces connect the terminal, application and version control.
+    if mobile:
+        traces = "M-48-16l-30-15 M48 10l29 14 M-28 31l-37 19 M29-32l34-17"
+        nodes = [(-78, -31), (77, 24), (-65, 50), (63, -49)]
+    else:
+        traces = ("M-48 0l-42-21-44 22 M48 0l42 21 44-22 "
+                  "M-18-24l-72-36-36 18 M18 24l72 36 36-18 "
+                  "M-30 30l-48 24-54-27 M30-30l48-24 54 27")
+        nodes = [(-126, -42), (126, 42), (-78, 54), (78, -54)]
+    card.add(f'<path d="{traces}" stroke="{c["green"]}" opacity=".6" stroke-width="1.5"/>')
+    for x, y in nodes:
+        card.add(f'<circle cx="{x}" cy="{y}" r="3.5" stroke="{c["green"]}" '
+                 f'stroke-width="1.6" fill="{c["bg"]}"/>')
+
+    if not mobile:
+        for x, y in ((-132, 8), (132, -14)):
+            _platform(card, x, y, 34, 6, c["bg"], c["muted"], c["panel"])
+        card.add(f"""<g stroke="{c['green']}" stroke-width="2.6" transform="translate(-132 8) scale(1 .72)">
+  <path d="M-12-7l8 7-8 7 M0 7h12"/>
+</g>
+<g stroke="{c['green']}" stroke-width="2.3" transform="translate(132 -14) scale(1 .75)">
+  <path d="M-7-6V6 M-7 5C-7-3 8 4 8-6"/>
+  <circle cx="-7" cy="-9" r="3"/><circle cx="-7" cy="9" r="3"/><circle cx="8" cy="-9" r="3"/>
+</g>""")
+
+    for y in (19, -5):
+        _platform(card, 0, y, 66, 10, c["bg"], c["green"], c["tint"])
+        card.add(f'<path d="M-52 {y+13}l12 6m6 3 4 2" stroke="{c["green"]}" stroke-width="2.2"/>')
+    _platform(card, 0, -29, 66, 10, "url(#chip)", c["green"], "#116329")
+    card.add("""<path d="M-14-37l-12 8 12 8 M14-37l12 8-12 8 M6-41l-12 24" stroke="white" stroke-width="3.5"/>
+</g>""")
+
+
+def hero(card):
+    mobile = card.compact and not card.tablet
+    if mobile:
+        h, cx, scale = 140, 283, .70
+        name, role, location = 30, 14, 14
+        title_y, role_y, location_y = 54, 80, 110
+    elif card.tablet:
+        h, cx, scale = 158, 399, .69
+        name, role, location = 38, 17, 15
+        title_y, role_y, location_y = 62, 93, 125
+    else:
+        h, cx, scale = 192, 598, 1
+        name, role, location = 50, 21, 16
+        title_y, role_y, location_y = 76, 114, 151
+
+    _architecture(card, cx, h//2, scale, mobile)
     x = card.pad
-    card.text(x, 69 if small else 109, "CVS Charan", 32 if small else 58, weight=500)
-    card.text(x, 99 if small else 148, "Software engineer · India", 14 if small else 21, "muted")
-    return card.svg("CVS Charan, software engineer in India", h, "panel")
+    card.text(x, title_y, "CVS Charan", name, weight=500)
+    card.text(x, role_y, "Full-stack software engineer", role)
+    card.add(f"""<g transform="translate({x} {location_y-14})" fill="none" stroke="{card.c['green']}" stroke-width="1.6">
+  <path d="M15 7c0 5-6.5 10-6.5 10S2 12 2 7a6.5 6.5 0 1 1 13 0Z"/>
+  <circle cx="8.5" cy="7" r="2.3"/>
+</g>""")
+    card.text(x + 24, location_y, "India", location, "muted")
+    return card.svg("CVS Charan, full-stack software engineer in India", h, "panel")
 
 
 # Short lines fit the phone layout. Join them for wider displays and alt text.
