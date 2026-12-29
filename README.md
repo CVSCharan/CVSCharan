@@ -111,7 +111,7 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/github-calendar-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-calendar.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-calendar-light.svg">
-    <img width="100%" src="./assets/github-calendar-light.svg" alt="2,189 contributions over 158 active days, 30 Dec 2025 – 29 Dec 2026. Today (29 Dec) 30 · Last 7 days 144 · 2026 to date 2,188">
+    <img width="100%" src="./assets/github-calendar-light.svg" alt="2,195 contributions over 158 active days, 30 Dec 2025 – 29 Dec 2026. Today (29 Dec) 36 · Last 7 days 150 · 2026 to date 2,194">
   </picture>
 </p>
 
@@ -123,7 +123,7 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/github-trends-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-trends.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-trends-light.svg">
-    <img width="100%" src="./assets/github-trends-light.svg" alt="Monthly contributions and change from the previous month. Jan 2026, 35 (—). Feb 2026, 32 (-8.6%). Mar 2026, 90 (+181.2%). Apr 2026, 16 (-82.2%). May 2026, 10 (-37.5%). Jun 2026, 153 (+1430.0%). Jul 2026, 306 (+100.0%). Aug 2026, 475 (+55.2%). Sep 2026, 223 (-53.1%). Oct 2026, 79 (-64.6%). Nov 2026, 175 (+121.5%). Dec 2026, 594 (To date)">
+    <img width="100%" src="./assets/github-trends-light.svg" alt="Monthly contributions and change from the previous month. Jan 2026, 35 (—). Feb 2026, 32 (-8.6%). Mar 2026, 90 (+181.2%). Apr 2026, 16 (-82.2%). May 2026, 10 (-37.5%). Jun 2026, 153 (+1430.0%). Jul 2026, 306 (+100.0%). Aug 2026, 475 (+55.2%). Sep 2026, 223 (-53.1%). Oct 2026, 79 (-64.6%). Nov 2026, 175 (+121.5%). Dec 2026, 600 (To date)">
   </picture>
 </p>
 
@@ -137,7 +137,7 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/github-contributions-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contributions.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-contributions-light.svg">
-    <img width="100%" src="./assets/github-contributions-light.svg" alt="Profile totals. 3,428 contributions since 13 Jul 2017. Current streak of 22 days. Longest streak of 31 days.">
+    <img width="100%" src="./assets/github-contributions-light.svg" alt="Profile totals. 3,434 contributions since 13 Jul 2017. Current streak of 22 days. Longest streak of 31 days.">
   </picture>
 </p>
 
@@ -151,11 +151,11 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/github-languages-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-languages.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-languages-light.svg">
-    <img width="100%" src="./assets/github-languages-light.svg" alt="Languages by code volume. GitHub detected 24 languages across 188 public repositories (14.3 MiB of source code). Forks are excluded. TypeScript 69.0%, JavaScript 9.5%, CSS 7.1%, Python 6.2%, HTML 3.2%, QML 2.1%, Go 1.1%, C++ 0.5%, Other 1.2%">
+    <img width="100%" src="./assets/github-languages-light.svg" alt="Languages by code volume. GitHub detected 24 languages across 188 public repositories (14.3 MiB of source code). Forks are excluded. TypeScript 68.8%, JavaScript 9.4%, CSS 7.1%, Python 6.5%, HTML 3.2%, QML 2.1%, Go 1.1%, C++ 0.5%, Other 1.2%">
   </picture>
 </p>
 
-<p align="center"><sub>Updated 29 Dec 2026 at 21:39 IST · Activity dates use UTC</sub></p>
+<p align="center"><sub>Updated 30 Dec 2026 at 02:42 IST · Activity dates use UTC</sub></p>
 
 <!-- metrics:end -->
 
