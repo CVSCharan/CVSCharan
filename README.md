@@ -21,11 +21,13 @@ Hi, I’m Charan. I build developer tools and web applications in TypeScript and
 
 I’m working on how AI coding tools choose a model, stay within a budget and ask for approval before taking action.
 
-[Projects](#featured-projects) · [More projects](#more-projects) · [Tools](#tools-i-use) · [Activity](#github-activity)
+<!-- projects:start -->
+
+<p align="center">
+  <a href="#featured-projects"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/featured-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/featured-tablet.svg"><img width="25%" src="./assets/navigation/featured.svg" alt="Featured projects"></picture></a><a href="#more-projects"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/more-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/more-tablet.svg"><img width="25%" src="./assets/navigation/more.svg" alt="More projects"></picture></a><a href="#tools-i-use"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/tools-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/tools-tablet.svg"><img width="25%" src="./assets/navigation/tools.svg" alt="Tools"></picture></a><a href="#github-activity"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/activity-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/activity-tablet.svg"><img width="25%" src="./assets/navigation/activity.svg" alt="Activity"></picture></a>
+</p>
 
 ## Featured projects
-
-<!-- projects:start -->
 
 <p>
   <a href="https://github.com/CVSCharan/cvsthra-gateway"><picture><source media="(max-width: 460px)" srcset="./assets/projects/cvsthra-gateway-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/cvsthra-gateway-tablet.svg"><img width="100%" src="./assets/projects/cvsthra-gateway.svg" alt="CVSTHRA Gateway · Python · FastAPI · React · SQLite · MCP. CVSTHRA routes requests from coding tools to AI models across providers. It tracks costs locally, enforces monthly budgets and detects repeated tool calls. (Local)"></picture></a>
@@ -41,7 +43,9 @@ I’m working on how AI coding tools choose a model, stay within a budget and as
 
 ### More projects
 
-[Try URL Shortener](https://py-url-shortener-monolith.vercel.app/) · [Lead Forge demo](https://lead-forge-web-theta.vercel.app/login) · [Visit my portfolio](https://charan-cvs.dev/)
+<p align="center">
+  <a href="https://py-url-shortener-monolith.vercel.app/"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/shortener-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/shortener-tablet.svg"><img width="33.3%" src="./assets/navigation/shortener.svg" alt="Try URL Shortener"></picture></a><a href="https://lead-forge-web-theta.vercel.app/login"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/lead-forge-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/lead-forge-tablet.svg"><img width="33.3%" src="./assets/navigation/lead-forge.svg" alt="Lead Forge demo"></picture></a><a href="https://charan-cvs.dev/"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/portfolio-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/portfolio-tablet.svg"><img width="33.3%" src="./assets/navigation/portfolio.svg" alt="Visit my portfolio"></picture></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/CVSCharan/py-url-shortener-monolith"><picture><source media="(max-width: 460px)" srcset="./assets/projects/py-url-shortener-monolith-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/py-url-shortener-monolith-tablet.svg"><img width="49%" src="./assets/projects/py-url-shortener-monolith.svg" alt="URL Shortener · Python · FastAPI · HTMX · PostgreSQL. Creates QR codes and short links with optional passwords and expiry dates. (Live)"></picture></a>

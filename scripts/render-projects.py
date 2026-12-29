@@ -284,6 +284,86 @@ def project_image(label, slug, description, stack, variant):
 """
 
 
+# Keep each target a separate link. GitHub does not support interactive SVGs.
+SECTIONS = [
+    ("featured", "#featured-projects", "Featured projects", "Featured",
+     "M12 2.5l3 6 6.6 1-4.8 4.7 1.2 6.6-6-3.1-6 3.1 1.2-6.6-4.8-4.7 6.6-1Z"),
+    ("more", "#more-projects", "More projects", "More",
+     "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"),
+    ("tools", "#tools-i-use", "Tools", "Tools",
+     "M14.5 3.4a6 6 0 0 0-6.2 7.9l-5 5a2.9 2.9 0 0 0 4.1 4.1l5-5a6 6 0 0 0 8-7.2l-4 4-4.4-4.4 4-4Z"),
+    ("activity", "#github-activity", "Activity", "Activity",
+     "M2 12h5l3-9 4 18 3-9h5"),
+]
+DEMOS = [
+    ("shortener", "https://py-url-shortener-monolith.vercel.app/", "Try URL Shortener", "Shortener",
+     "M10 7l2.5-2.5a5 5 0 0 1 7 7L17 14 M14 17l-2.5 2.5a5 5 0 0 1-7-7L7 10 M8.5 15.5l7-7"),
+    ("lead-forge", "https://lead-forge-web-theta.vercel.app/login", "Lead Forge demo", "Lead Forge",
+     "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M10 8l6 4-6 4Z"),
+    ("portfolio", "https://charan-cvs.dev/", "Visit my portfolio", "Portfolio",
+     "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M2.5 12h19 M12 2.5c-5 4-5 15 0 19 5-4 5-15 0-19Z"),
+]
+
+
+def shortcut_image(item, variant, index, count):
+    _, target, label, short, icon = item
+    external = not target.startswith("#")
+    mobile = variant == "-mobile"
+    width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
+    w = width // count
+    # Split the gutters across adjacent images to keep both outside edges flush.
+    x = index * gap / count
+    right = x + w - gap * (count-1) / count
+    center = (x + right) / 2
+    pad = 12 if variant else 19
+    ix, iy = (center, 19) if mobile else (x + pad + 9, h/2)
+    tx, ty = (center, 48) if mobile else (ix + 17, h/2 + 5)
+    font = 14 if variant else 15
+    caption = short if variant or target == "#featured-projects" else label
+    arrow = ""
+    if external or not mobile:
+        path = "M-5 5L5-5 M-4-5h9v9" if external else "M-5-2l5 5 5-5"
+        ax, ay = (right - 13, 14) if mobile else (right - pad - 5, h/2)
+        arrow = f'\n    <path class="arrow" transform="translate({ax} {ay}) scale({.8 if mobile else 1})" d="{path}"/>'
+    light, dark = THEMES["light"], THEMES["dark"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+  <title>{escape(label)}</title>
+  <style>
+    rect {{fill:{light['panel']};stroke:{light['border']}}} text {{fill:{light['ink']}}}
+    path {{stroke:{light['green']}}} .arrow {{stroke:{light['muted']}}}
+    @media (prefers-color-scheme:dark) {{
+      rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
+      path {{stroke:{dark['green']}}} .arrow {{stroke:{dark['muted']}}}
+    }}
+  </style>
+  <rect x="{x+.5:g}" y=".5" width="{right-x-1:g}" height="{h-1}" rx="9"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate({ix:g} {iy:g}) scale(.83) translate(-12 -12)" d="{icon}"/>{arrow}
+  </g>
+  <text x="{tx:g}" y="{ty:g}" text-anchor="{'middle' if mobile else 'start'}" font-family="{FONT}" font-size="{font}">{escape(caption)}</text>
+</svg>
+"""
+
+
+def shortcut_row(items):
+    folder = ASSETS / "navigation"
+    folder.mkdir(exist_ok=True)
+    links = []
+    for index, item in enumerate(items):
+        slug, target, label, _, _ = item
+        base = f"./assets/navigation/{slug}"
+        sources = []
+        for suffix, media in SIZES:
+            svg = shortcut_image(item, suffix, index, len(items))
+            (folder / f"{slug}{suffix}.svg").write_text(svg, encoding="utf-8")
+            if media:
+                sources.append(f'<source media="{media}" srcset="{base}{suffix}.svg">')
+        links.append(f'<a href="{target}"><picture>{"".join(sources)}'
+                     f'<img width="{100/len(items):.3g}%" src="{base}.svg" alt="{escape(label)}"></picture></a>')
+    # Whitespace between anchors would add extra width and wrap the final link.
+    return '<p align="center">\n  ' + "".join(links) + '\n</p>'
+
+
 def project_link(slug, alt, width):
     sources = "".join(f'<source media="{media}" srcset="./assets/projects/{slug}{suffix}.svg">'
                       for suffix, media in SIZES if media)
@@ -319,10 +399,8 @@ def main():
     before, region = text.split(start)
     _, after = region.split(end)
     grid = "\n".join(['<p align="center">', *links, "</p>"])
-    demos = ("[Try URL Shortener](https://py-url-shortener-monolith.vercel.app/) · "
-             "[Lead Forge demo](https://lead-forge-web-theta.vercel.app/login) · "
-             "[Visit my portfolio](https://charan-cvs.dev/)")
-    block = "\n\n".join([start, *featured, "### More projects", demos, grid, end])
+    block = "\n\n".join([start, shortcut_row(SECTIONS), "## Featured projects", *featured,
+                          "### More projects", shortcut_row(DEMOS), grid, end])
     path.write_text(before + block + after, encoding="utf-8")
 
 
