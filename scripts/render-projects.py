@@ -574,6 +574,13 @@ def project_card(name, slug, tech, description, mark=None):
     return f"<p>\n{link}\n</p>"
 
 
+def section_heading(label):
+    """Keep native anchors and center the title with equal space on both sides."""
+    accent = ('<picture><img align="absmiddle" width="36" height="16" '
+              'src="./assets/navigation/section-accent.svg" alt=""></picture>')
+    return f'<h3 align="center">{accent}{escape(label)}{accent}</h3>'
+
+
 def main():
     for suffix, _ in SIZES:
         (ASSETS / f"contact{suffix}.svg").write_text(contact_panel(suffix), encoding="utf-8")
@@ -592,8 +599,9 @@ def main():
     start, end = "<!-- projects:start -->", "<!-- projects:end -->"
     before, region = text.split(start)
     _, after = region.split(end)
-    block = "\n\n".join([start, shortcut_row(SECTIONS), "## Featured projects", *featured,
-                          "### More projects", *more, end])
+    block = "\n\n".join([start, shortcut_row(SECTIONS),
+                          section_heading("Featured projects"), *featured,
+                          section_heading("More projects"), *more, end])
     path.write_text(before + block + after, encoding="utf-8")
 
 

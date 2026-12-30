@@ -36,7 +36,7 @@
   <a href="#featured-projects"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/featured-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/featured-tablet.svg"><img width="25%" src="./assets/navigation/featured.svg" alt="Featured projects"></picture></a><a href="#more-projects"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/more-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/more-tablet.svg"><img width="25%" src="./assets/navigation/more.svg" alt="More projects"></picture></a><a href="#tools-i-use"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/tools-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/tools-tablet.svg"><img width="25%" src="./assets/navigation/tools.svg" alt="Tools"></picture></a><a href="#github-activity"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/activity-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/activity-tablet.svg"><img width="25%" src="./assets/navigation/activity.svg" alt="Activity"></picture></a>
 </p>
 
-## Featured projects
+<h3 align="center"><picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture>Featured projects<picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture></h3>
 
 <p>
   <a href="https://github.com/CVSCharan/cvsthra-gateway"><picture><source media="(max-width: 365px)" srcset="./assets/projects/cvsthra-gateway-small.svg"><source media="(max-width: 451px)" srcset="./assets/projects/cvsthra-gateway-mobile.svg"><source media="(max-width: 550px), (min-width: 768px) and (max-width: 840px)" srcset="./assets/projects/cvsthra-gateway-compact.svg"><source media="(max-width: 668px), (min-width: 768px) and (max-width: 954px)" srcset="./assets/projects/cvsthra-gateway-tablet.svg"><source media="(max-width: 1144px)" srcset="./assets/projects/cvsthra-gateway-wide.svg"><img width="100%" src="./assets/projects/cvsthra-gateway.svg" alt="CVSTHRA Gateway · Python · FastAPI · React · SQLite · MCP. CVSTHRA routes requests from coding tools to AI models across providers. It tracks costs locally, enforces monthly budgets and detects repeated tool calls. (Local)" title="View CVSTHRA Gateway on GitHub"></picture></a>
@@ -50,7 +50,7 @@
   <a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp"><picture><source media="(max-width: 365px)" srcset="./assets/projects/activity-tracker-desktop-cpp-small.svg"><source media="(max-width: 451px)" srcset="./assets/projects/activity-tracker-desktop-cpp-mobile.svg"><source media="(max-width: 550px), (min-width: 768px) and (max-width: 840px)" srcset="./assets/projects/activity-tracker-desktop-cpp-compact.svg"><source media="(max-width: 668px), (min-width: 768px) and (max-width: 954px)" srcset="./assets/projects/activity-tracker-desktop-cpp-tablet.svg"><source media="(max-width: 1144px)" srcset="./assets/projects/activity-tracker-desktop-cpp-wide.svg"><img width="100%" src="./assets/projects/activity-tracker-desktop-cpp.svg" alt="Activity Tracker · C++17 · Qt 6 · QML · Qt Quick · CMake. Activity Tracker lets you prioritize tasks and move them across a Kanban board. It totals the time you plan for each day and saves your tasks locally in JSON. (Prototype)" title="View Activity Tracker on GitHub"></picture></a>
 </p>
 
-### More projects
+<h3 align="center"><picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture>More projects<picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture></h3>
 
 <p>
   <a href="https://github.com/CVSCharan/py-url-shortener-monolith"><picture><source media="(max-width: 365px)" srcset="./assets/projects/py-url-shortener-monolith-small.svg"><source media="(max-width: 451px)" srcset="./assets/projects/py-url-shortener-monolith-mobile.svg"><source media="(max-width: 550px), (min-width: 768px) and (max-width: 840px)" srcset="./assets/projects/py-url-shortener-monolith-compact.svg"><source media="(max-width: 668px), (min-width: 768px) and (max-width: 954px)" srcset="./assets/projects/py-url-shortener-monolith-tablet.svg"><source media="(max-width: 1144px)" srcset="./assets/projects/py-url-shortener-monolith-wide.svg"><img width="100%" align="top" src="./assets/projects/py-url-shortener-monolith.svg" alt="URL Shortener · Python · FastAPI · HTMX · PostgreSQL. Creates QR codes and short links with optional passwords and expiry dates. (Live)" title="View URL Shortener on GitHub"></picture><br><picture><source media="(max-width: 365px)" srcset="./assets/navigation/source-small.svg"><source media="(max-width: 451px)" srcset="./assets/navigation/source-mobile.svg"><source media="(max-width: 550px), (min-width: 768px) and (max-width: 840px)" srcset="./assets/navigation/source-compact.svg"><source media="(max-width: 668px), (min-width: 768px) and (max-width: 954px)" srcset="./assets/navigation/source-tablet.svg"><source media="(max-width: 1144px)" srcset="./assets/navigation/source-wide.svg"><img width="50%" src="./assets/navigation/source.svg" alt="Source code"></picture></a><a href="https://url-shortener.charan-cvs.dev/"><picture><source media="(max-width: 365px)" srcset="./assets/navigation/shortener-small.svg"><source media="(max-width: 451px)" srcset="./assets/navigation/shortener-mobile.svg"><source media="(max-width: 550px), (min-width: 768px) and (max-width: 840px)" srcset="./assets/navigation/shortener-compact.svg"><source media="(max-width: 668px), (min-width: 768px) and (max-width: 954px)" srcset="./assets/navigation/shortener-tablet.svg"><source media="(max-width: 1144px)" srcset="./assets/navigation/shortener-wide.svg"><img width="50%" src="./assets/navigation/shortener.svg" alt="Try URL Shortener"></picture></a>
@@ -94,7 +94,7 @@
 
 <!-- projects:end -->
 
-## Tools I use
+<h3 align="center"><picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture>Tools I use<picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture></h3>
 
 <p>
   <picture>
@@ -128,7 +128,7 @@
   </a>
 </p>
 
-## GitHub activity
+<h3 align="center"><picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture>GitHub activity<picture><img align="absmiddle" width="36" height="16" src="./assets/navigation/section-accent.svg" alt=""></picture></h3>
 
 <!-- metrics:start -->
 

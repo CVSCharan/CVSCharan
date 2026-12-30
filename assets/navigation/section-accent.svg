@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="16" viewBox="0 0 36 16">
+  <style>
+    rect {fill:#137333}
+    @media (prefers-color-scheme:dark) {rect {fill:#56d364}}
+  </style>
+  <rect x="8" y="7" width="20" height="2" rx="1" opacity=".72"/>
+</svg>
