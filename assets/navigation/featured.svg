@@ -2,10 +2,10 @@
   <title>Featured projects</title>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    path {stroke:#137333} .arrow {stroke:#59636e}
+    path {stroke:#137333}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      path {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      path {stroke:#56d364}
     }
   </style>
   <rect x="0.5" y=".5" width="210.5" height="45" rx="9"/>

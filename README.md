@@ -39,39 +39,39 @@
 ## Featured projects
 
 <p>
-  <a href="https://github.com/CVSCharan/cvsthra-gateway"><picture><source media="(max-width: 460px)" srcset="./assets/projects/cvsthra-gateway-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/cvsthra-gateway-tablet.svg"><img width="100%" src="./assets/projects/cvsthra-gateway.svg" alt="CVSTHRA Gateway · Python · FastAPI · React · SQLite · MCP. CVSTHRA routes requests from coding tools to AI models across providers. It tracks costs locally, enforces monthly budgets and detects repeated tool calls. (Local)"></picture></a>
+  <a href="https://github.com/CVSCharan/cvsthra-gateway" title="View CVSTHRA Gateway on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/cvsthra-gateway-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/cvsthra-gateway-tablet.svg"><img width="100%" src="./assets/projects/cvsthra-gateway.svg" alt="CVSTHRA Gateway · Python · FastAPI · React · SQLite · MCP. CVSTHRA routes requests from coding tools to AI models across providers. It tracks costs locally, enforces monthly budgets and detects repeated tool calls. (Local)"></picture></a>
 </p>
 
 <p>
-  <a href="https://github.com/CVSCharan/opscopilot"><picture><source media="(max-width: 460px)" srcset="./assets/projects/opscopilot-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/opscopilot-tablet.svg"><img width="100%" src="./assets/projects/opscopilot.svg" alt="OpsCopilot · Python · Google ADK · Gemini · SQLite · MCP. OpsCopilot answers incident questions using your team’s runbooks. It drafts tickets for human review and records approvals in an audit log. (v0.1.0)"></picture></a>
+  <a href="https://github.com/CVSCharan/opscopilot" title="View OpsCopilot on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/opscopilot-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/opscopilot-tablet.svg"><img width="100%" src="./assets/projects/opscopilot.svg" alt="OpsCopilot · Python · Google ADK · Gemini · SQLite · MCP. OpsCopilot answers incident questions using your team’s runbooks. It drafts tickets for human review and records approvals in an audit log. (v0.1.0)"></picture></a>
 </p>
 
 <p>
-  <a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp"><picture><source media="(max-width: 460px)" srcset="./assets/projects/activity-tracker-desktop-cpp-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/activity-tracker-desktop-cpp-tablet.svg"><img width="100%" src="./assets/projects/activity-tracker-desktop-cpp.svg" alt="Activity Tracker · C++17 · Qt 6 · QML · Qt Quick · CMake. Activity Tracker lets you prioritize tasks and move them across a Kanban board. It totals the time you plan for each day and saves your tasks locally in JSON. (Prototype)"></picture></a>
+  <a href="https://github.com/CVSCharan/activity-tracker-desktop-cpp" title="View Activity Tracker on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/activity-tracker-desktop-cpp-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/activity-tracker-desktop-cpp-tablet.svg"><img width="100%" src="./assets/projects/activity-tracker-desktop-cpp.svg" alt="Activity Tracker · C++17 · Qt 6 · QML · Qt Quick · CMake. Activity Tracker lets you prioritize tasks and move them across a Kanban board. It totals the time you plan for each day and saves your tasks locally in JSON. (Prototype)"></picture></a>
 </p>
 
 ### More projects
 
 <p align="center">
-  <a href="https://github.com/CVSCharan/py-url-shortener-monolith"><picture><source media="(max-width: 460px)" srcset="./assets/projects/py-url-shortener-monolith-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/py-url-shortener-monolith-tablet.svg"><img width="50%" src="./assets/projects/py-url-shortener-monolith.svg" alt="URL Shortener · Python · FastAPI · HTMX · PostgreSQL. Creates QR codes and short links with optional passwords and expiry dates. (Live)"></picture></a><a href="https://github.com/CVSCharan/ai-trading-monolith"><picture><source media="(max-width: 460px)" srcset="./assets/projects/ai-trading-monolith-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/ai-trading-monolith-tablet.svg"><img width="50%" src="./assets/projects/ai-trading-monolith.svg" alt="AI Trader · TypeScript · React · Elysia · PostgreSQL. Tests options strategies with simulated trades on Indian markets. (Paper trading)"></picture></a><br>
+  <a href="https://github.com/CVSCharan/py-url-shortener-monolith" title="View URL Shortener on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/py-url-shortener-monolith-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/py-url-shortener-monolith-tablet.svg"><img width="50%" src="./assets/projects/py-url-shortener-monolith.svg" alt="URL Shortener · Python · FastAPI · HTMX · PostgreSQL. Creates QR codes and short links with optional passwords and expiry dates. (Live)"></picture></a><a href="https://github.com/CVSCharan/ai-trading-monolith" title="View AI Trader on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/ai-trading-monolith-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/ai-trading-monolith-tablet.svg"><img width="50%" src="./assets/projects/ai-trading-monolith.svg" alt="AI Trader · TypeScript · React · Elysia · PostgreSQL. Tests options strategies with simulated trades on Indian markets. (Paper trading)"></picture></a><br>
   <a href="https://url-shortener.charan-cvs.dev/"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/shortener-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/shortener-tablet.svg"><img width="50%" src="./assets/navigation/shortener.svg" alt="Try URL Shortener"></picture></a><a href="https://ai-trader.charan-cvs.dev/"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/ai-trader-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/ai-trader-tablet.svg"><img width="50%" src="./assets/navigation/ai-trader.svg" alt="AI Trader demo"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/CVSCharan/lead-forge-web"><picture><source media="(max-width: 460px)" srcset="./assets/projects/lead-forge-web-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/lead-forge-web-tablet.svg"><img width="50%" src="./assets/projects/lead-forge-web.svg" alt="Lead Forge Web · Next.js · TypeScript · Prisma · Supabase. Helps teams review leads, share notes and track which prospects convert. (Demo)"></picture></a><a href="https://github.com/CVSCharan/lead-forge-engine"><picture><source media="(max-width: 460px)" srcset="./assets/projects/lead-forge-engine-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/lead-forge-engine-tablet.svg"><img width="50%" src="./assets/projects/lead-forge-engine.svg" alt="Lead Forge Engine · Python · YouTube API · HTTPX · Supabase. Finds creators on YouTube, audits their websites and scores sales leads. (Live)"></picture></a><br>
+  <a href="https://github.com/CVSCharan/lead-forge-web" title="View Lead Forge Web on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/lead-forge-web-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/lead-forge-web-tablet.svg"><img width="50%" src="./assets/projects/lead-forge-web.svg" alt="Lead Forge Web · Next.js · TypeScript · Prisma · Supabase. Helps teams review leads, share notes and track which prospects convert. (Demo)"></picture></a><a href="https://github.com/CVSCharan/lead-forge-engine" title="View Lead Forge Engine on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/lead-forge-engine-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/lead-forge-engine-tablet.svg"><img width="50%" src="./assets/projects/lead-forge-engine.svg" alt="Lead Forge Engine · Python · YouTube API · HTTPX · Supabase. Finds creators on YouTube, audits their websites and scores sales leads. (Live)"></picture></a><br>
   <a href="https://lead-forge.charan-cvs.dev/login"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/lead-forge-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/lead-forge-tablet.svg"><img width="50%" src="./assets/navigation/lead-forge.svg" alt="Lead Forge demo"></picture></a><a href="https://github.com/CVSCharan/lead-forge-engine/blob/main/docs/context-retrieval.md"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/engine-docs-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/engine-docs-tablet.svg"><img width="50%" src="./assets/navigation/engine-docs.svg" alt="Engine documentation"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/CVSCharan/signal-scout"><picture><source media="(max-width: 460px)" srcset="./assets/projects/signal-scout-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/signal-scout-tablet.svg"><img width="50%" src="./assets/projects/signal-scout.svg" alt="SignalScout · Python · Google ADK · Gemini · Trafilatura. Turns web articles, search results and YouTube transcripts into research briefs. (v0.1.0)"></picture></a><a href="https://github.com/CVSCharan/devpulse"><picture><source media="(max-width: 460px)" srcset="./assets/projects/devpulse-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/devpulse-tablet.svg"><img width="50%" src="./assets/projects/devpulse.svg" alt="DevPulse · Python · Google ADK · Gemini · GitHub API. Turns Git commits and GitHub releases into short updates for developers. (v0.1.0)"></picture></a>
+  <a href="https://github.com/CVSCharan/signal-scout" title="View SignalScout on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/signal-scout-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/signal-scout-tablet.svg"><img width="50%" src="./assets/projects/signal-scout.svg" alt="SignalScout · Python · Google ADK · Gemini · Trafilatura. Turns web articles, search results and YouTube transcripts into research briefs. (v0.1.0)"></picture></a><a href="https://github.com/CVSCharan/devpulse" title="View DevPulse on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/devpulse-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/devpulse-tablet.svg"><img width="50%" src="./assets/projects/devpulse.svg" alt="DevPulse · Python · Google ADK · Gemini · GitHub API. Turns Git commits and GitHub releases into short updates for developers. (v0.1.0)"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/CVSCharan/specforge"><picture><source media="(max-width: 460px)" srcset="./assets/projects/specforge-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/specforge-tablet.svg"><img width="50%" src="./assets/projects/specforge.svg" alt="SpecForge · TypeScript · Vitest · Google ADK · Gemini. Reviews specs and code changes for security, speed and usability issues. (v0.1.0)"></picture></a><a href="https://github.com/CVSCharan/ott-monolith"><picture><source media="(max-width: 460px)" srcset="./assets/projects/ott-monolith-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/ott-monolith-tablet.svg"><img width="50%" src="./assets/projects/ott-monolith.svg" alt="StreamForge · Next.js · hls.js · PostgreSQL · Redis. Adjusts video quality to network speed and saves a watchlist for each profile. (MVP)"></picture></a>
+  <a href="https://github.com/CVSCharan/specforge" title="View SpecForge on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/specforge-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/specforge-tablet.svg"><img width="50%" src="./assets/projects/specforge.svg" alt="SpecForge · TypeScript · Vitest · Google ADK · Gemini. Reviews specs and code changes for security, speed and usability issues. (v0.1.0)"></picture></a><a href="https://github.com/CVSCharan/ott-monolith" title="View StreamForge on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/ott-monolith-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/ott-monolith-tablet.svg"><img width="50%" src="./assets/projects/ott-monolith.svg" alt="StreamForge · Next.js · hls.js · PostgreSQL · Redis. Adjusts video quality to network speed and saves a watchlist for each profile. (MVP)"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/CVSCharan/swamyshotfoods-pwa"><picture><source media="(max-width: 460px)" srcset="./assets/projects/swamyshotfoods-pwa-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/swamyshotfoods-pwa-tablet.svg"><img width="50%" src="./assets/projects/swamyshotfoods-pwa.svg" alt="Swamy’s Hot Foods · React · TypeScript · Vite · Tailwind CSS. Lets staff update the menu, opening hours and shop notices in real time. (Live)"></picture></a><a href="https://github.com/CVSCharan/portfolio-v5"><picture><source media="(max-width: 460px)" srcset="./assets/projects/portfolio-v5-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/portfolio-v5-tablet.svg"><img width="50%" src="./assets/projects/portfolio-v5.svg" alt="Portfolio V5 · Next.js · Prisma · PostgreSQL · Gemini. Lets visitors explore my projects and ask a chatbot about my work experience. (Live)"></picture></a><br>
+  <a href="https://github.com/CVSCharan/swamyshotfoods-pwa" title="View Swamy’s Hot Foods on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/swamyshotfoods-pwa-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/swamyshotfoods-pwa-tablet.svg"><img width="50%" src="./assets/projects/swamyshotfoods-pwa.svg" alt="Swamy’s Hot Foods · React · TypeScript · Vite · Tailwind CSS. Lets staff update the menu, opening hours and shop notices in real time. (Live)"></picture></a><a href="https://github.com/CVSCharan/portfolio-v5" title="View Portfolio V5 on GitHub"><picture><source media="(max-width: 460px)" srcset="./assets/projects/portfolio-v5-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/projects/portfolio-v5-tablet.svg"><img width="50%" src="./assets/projects/portfolio-v5.svg" alt="Portfolio V5 · Next.js · Prisma · PostgreSQL · Gemini. Lets visitors explore my projects and ask a chatbot about my work experience. (Live)"></picture></a><br>
   <a href="https://swamyshotfoods-pwa.vercel.app/"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/swamys-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/swamys-tablet.svg"><img width="50%" src="./assets/navigation/swamys.svg" alt="Staff sign-in"></picture></a><a href="https://www.charan-cvs.dev/"><picture><source media="(max-width: 460px)" srcset="./assets/navigation/portfolio-mobile.svg"><source media="(max-width: 960px)" srcset="./assets/navigation/portfolio-tablet.svg"><img width="50%" src="./assets/navigation/portfolio.svg" alt="Visit portfolio"></picture></a>
 </p>
 
@@ -81,24 +81,24 @@
 
 <p>
   <picture>
-    <source media="(max-width: 460px) and (prefers-color-scheme: dark)" srcset="./assets/toolkit-mobile.svg">
-    <source media="(max-width: 460px) and (prefers-color-scheme: light)" srcset="./assets/toolkit-mobile-light.svg">
-    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/toolkit-tablet.svg">
-    <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/toolkit-tablet-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-light.svg">
-    <img width="100%" src="./assets/toolkit-light.svg" alt="Languages — TypeScript, Python, C++, JavaScript, Go, Java. Interfaces — React, Next.js, Tailwind CSS, React Native, Flutter, Qt / QML. Backend &amp; data — FastAPI, Node.js, PostgreSQL, SQLite, Redis, MongoDB. AI &amp; DevOps — Google ADK, MCP, OpenTelemetry, Docker, AWS, GitHub.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/engineering-map-mobile.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/engineering-map-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/engineering-map.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/engineering-map-light.svg">
+    <img width="100%" src="./assets/engineering-map-light.svg" alt="I build interfaces in React and TypeScript, backends in Python and PostgreSQL, and AI tools with MCP and OpenTelemetry.">
   </picture>
 </p>
 
-<p align="center">
-  <a href="./assets/tools.md">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-button.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-button-light.svg">
-      <img src="./assets/toolkit-button-light.svg" width="224" alt="View full toolkit">
-    </picture>
-  </a>
+<p>
+  <picture>
+    <source media="(max-width: 460px) and (prefers-color-scheme: dark)" srcset="./assets/tech-stack-mobile.svg">
+    <source media="(max-width: 460px) and (prefers-color-scheme: light)" srcset="./assets/tech-stack-mobile-light.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/tech-stack-tablet.svg">
+    <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/tech-stack-tablet-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-stack.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech-stack-light.svg">
+    <img width="100%" src="./assets/tech-stack-light.svg" alt="Languages — TypeScript, JavaScript, Python, Go, Java, C. Frontend — React, Next.js, Redux, Tailwind CSS, HTML, CSS. Backend — Node.js, Express, FastAPI, Django, Flask, REST. Mobile &amp; native — React Native, Expo, Flutter, Qt / QML, C++, CMake. SQL &amp; NoSQL — PostgreSQL, SQLite, MongoDB, MySQL, Redis, Snowflake. Analytics — pandas, NumPy, Matplotlib, scikit-learn, Power BI, Tableau. AI &amp; tooling — TensorFlow, Google ADK, MCP, Model routing, RAG, OpenTelemetry. Cloud &amp; ops — AWS, Azure, Google Cloud, Docker, Kubernetes, Nginx. Dev tools — Git, GitHub, VS Code, Postman, Figma, Vercel.">
+  </picture>
 </p>
 
 <p align="center">
@@ -117,7 +117,7 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/github-calendar-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-calendar.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-calendar-light.svg">
-    <img width="100%" src="./assets/github-calendar-light.svg" alt="2,208 contributions over 158 active days, 31 Dec 2025 – 30 Dec 2026. Today (30 Dec) 13 · Last 7 days 151 · 2026 to date 2,208">
+    <img width="100%" src="./assets/github-calendar-light.svg" alt="Activity · 31 Dec 2025 – 30 Dec 2026. Today (30 Dec) 13 · Last 7 days 151 · 2026 to date 2,208 · Contributions 2,208 · Active days 158 of 365 (43%) · Daily average 6.0 · Busiest day 91 on 1 Sep 2026 · Commits 1,852 · Pull requests 120 · Issues opened 7 · Pull request reviews 0 · Repositories with commits 38 · External repositories contributed to 12 · Public contributions 2,041 · Private contributions 167 · Weekdays 1,589 (72.0%) · Weekends 619 (28.0%)">
   </picture>
 </p>
 
@@ -143,7 +143,7 @@
     <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/github-contributions-tablet-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contributions.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/github-contributions-light.svg">
-    <img width="100%" src="./assets/github-contributions-light.svg" alt="Profile totals. 3,448 contributions since 13 Jul 2017. Current streak of 23 days. Longest streak of 31 days.">
+    <img width="100%" src="./assets/github-contributions-light.svg" alt="Profile totals. Contributions 3,448 (since 13 Jul 2017) · Current streak 23 days (8 Dec – 30 Dec 2026) · Longest streak 31 days (5 Aug – 4 Sep 2026) · Commits 2,423 · Pull requests 148 · Repositories 236 · Non-fork repositories 193 · Followers 3 · Stars received 9 · Forks by others 8 · Watchers 148">
   </picture>
 </p>
 
@@ -164,13 +164,3 @@
 <p align="center"><sub>Updated 30 Dec 2026 at 10:02 IST · Activity dates use UTC</sub></p>
 
 <!-- metrics:end -->
-
-<p align="center">
-  <a href="./assets/metrics.md">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-button.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-button-light.svg">
-      <img src="./assets/metrics-button-light.svg" width="224" alt="View metrics report">
-    </picture>
-  </a>
-</p>

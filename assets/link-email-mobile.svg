@@ -2,16 +2,15 @@
   <title>Email</title>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    path {stroke:#137333} .arrow {stroke:#59636e}
+    path {stroke:#137333}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      path {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      path {stroke:#56d364}
     }
   </style>
   <rect x="3.5" y=".5" width="84.5" height="61" rx="9"/>
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <image x="36.75" y="10" width="18" height="18" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHN0eWxlPnN2ZyB7Y29sb3I6IzEzNzMzMztmaWxsOmN1cnJlbnRDb2xvcn1AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspIHtzdmcge2NvbG9yOiM1NmQzNjR9fTwvc3R5bGU+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMS43NSAyaDEyLjVjLjk2NiAwIDEuNzUuNzg0IDEuNzUgMS43NXY4LjVBMS43NSAxLjc1IDAgMCAxIDE0LjI1IDE0SDEuNzVBMS43NSAxLjc1IDAgMCAxIDAgMTIuMjV2LTguNUMwIDIuNzg0Ljc4NCAyIDEuNzUgMk0xLjUgMTIuMjUxYzAgLjEzOC4xMTIuMjUuMjUuMjVoMTIuNWEuMjUuMjUgMCAwIDAgLjI1LS4yNVY1LjgwOUw4LjM4IDkuMzk3YS43NS43NSAwIDAgMS0uNzYgMEwxLjUgNS44MDl6bTEzLTguMTgxdi0uMzJhLjI1LjI1IDAgMCAwLS4yNS0uMjVIMS43NWEuMjUuMjUgMCAwIDAtLjI1LjI1di4zMkw4IDcuODhaIi8+PC9zdmc+Cg=="/>
-    <path class="arrow" transform="translate(75.5 14) scale(0.8)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
   <text x="45.75" y="48" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">Email</text>
 </svg>

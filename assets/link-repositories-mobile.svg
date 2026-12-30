@@ -2,16 +2,15 @@
   <title>Repositories</title>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
-    path {stroke:#137333} .arrow {stroke:#59636e}
+    path {stroke:#137333}
     @media (prefers-color-scheme:dark) {
       rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
-      path {stroke:#56d364} .arrow {stroke:#a4aeb9}
+      path {stroke:#56d364}
     }
   </style>
   <rect x="5" y=".5" width="84.5" height="61" rx="9"/>
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <image x="38.25" y="10" width="18" height="18" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHN0eWxlPnN2ZyB7Y29sb3I6IzEzNzMzMztmaWxsOmN1cnJlbnRDb2xvcn1AbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspIHtzdmcge2NvbG9yOiM1NmQzNjR9fTwvc3R5bGU+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMiAyLjVBMi41IDIuNSAwIDAgMSA0LjUgMGg4Ljc1YS43NS43NSAwIDAgMSAuNzUuNzV2MTIuNWEuNzUuNzUgMCAwIDEtLjc1Ljc1aC0yLjVhLjc1Ljc1IDAgMCAxIDAtMS41aDEuNzV2LTJoLThhMSAxIDAgMCAwLS43MTQgMS43YS43NS43NSAwIDEgMS0xLjA3MiAxLjA1QTIuNSAyLjUgMCAwIDEgMiAxMS41Wm0xMC41LTFoLThhMSAxIDAgMCAwLTEgMXY2LjcwOEEyLjUgMi41IDAgMCAxIDQuNSA5aDhaTTUgMTIuMjVhLjI1LjI1IDAgMCAxIC4yNS0uMjVoMy41YS4yNS4yNSAwIDAgMSAuMjUuMjV2My4yNWEuMjUuMjUgMCAwIDEtLjQuMmwtMS40NS0xLjA4N2EuMjUuMjUgMCAwIDAtLjMgMEw1LjQgMTUuN2EuMjUuMjUgMCAwIDEtLjQtLjJaIi8+PC9zdmc+Cg=="/>
-    <path class="arrow" transform="translate(77.0 14) scale(0.8)" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
   <text x="47.25" y="48" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">Repos</text>
 </svg>

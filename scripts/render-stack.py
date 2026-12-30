@@ -164,21 +164,22 @@ def stack(card, packs, groups):
 
 
 def toolkit_buttons(packs):
-    """Match the size and typography of the metrics report link."""
+    """Use one centered icon and label for the report and profile links."""
     for theme, suffix in (("light", "-light"), ("dark", "")):
         c = THEMES[theme]
-        for name, label, icon, back in (
-            ("toolkit-button", "View full toolkit", "apps", False),
-            ("profile-button", "Back to profile", "person", True),
+        # Measured label widths at 15 px keep the combined content centered.
+        for name, label, icon, width in (
+            ("toolkit-button", "View full toolkit", "apps", 106),
+            ("profile-button", "Back to profile", "person", 102),
+            ("metrics-button", "View metrics report", "file", 138),
         ):
             box, body = mark(packs, f"octicon:{icon}-24", c["green"])
-            arrow = "M33 22H20m5-5-5 5 5 5" if back else "M191 22h13m-5-5 5 5-5 5"
+            left = (224 - 20 - 10 - width) // 2
             svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="224" height="44" viewBox="0 0 224 44" role="img" aria-labelledby="title">
   <title id="title">{label}</title>
   <rect x=".5" y=".5" width="223" height="43" rx="9" fill="{c['panel']}" stroke="{c['border']}"/>
-  <svg x="{187 if back else 17}" y="12" width="20" height="20" {box}>{body}</svg>
-  <path d="{arrow}" fill="none" stroke="{c['muted']}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="112" y="27" font-size="15" font-weight="500" font-family="{FONT}" text-anchor="middle" fill="{c['ink']}">{label}</text>
+  <svg x="{left}" y="12" width="20" height="20" {box}>{body}</svg>
+  <text x="127" y="27" font-size="15" font-weight="500" font-family="{FONT}" text-anchor="middle" fill="{c['ink']}">{label}</text>
 </svg>
 """
             (ASSETS / f"{name}{suffix}.svg").write_text(svg, encoding="utf-8")

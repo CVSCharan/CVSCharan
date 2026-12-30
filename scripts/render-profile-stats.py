@@ -98,7 +98,7 @@ def activity_trends(days):
         share = f"{count/total:.1%}" if total else "—"
         split.append((name, count, share))
     return dict(months=months, through=days[-1][0], split=split,
-                comparison=f"{previous:%b} → {latest:%b}", change=growth(before, after))
+                comparison=f"{latest:%b} vs {previous:%b}", change=growth(before, after))
 
 
 def profile_stats(days):
@@ -254,14 +254,16 @@ def render_metrics(days, s, lang, trend):
     ]
     (ASSETS / "metrics.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
 
+    # Keep every figure available on the profile when images are unavailable.
+    def describe(rows):
+        return " · ".join(f"{label} {value}" for label, value in rows)
+
     sections = [
-        picture("github-calendar", f"{s['year']:,} contributions over {s['active']} active days, {period}. "
-                + " · ".join(f"{label} {value}" for label, value in recent)),
+        picture("github-calendar", f"Activity · {period}. " + describe(recent + summary + activity)),
         picture("github-trends", "Monthly contributions and change from the previous month. "
                 + ". ".join(f"{month}, {total} ({change})" for month, total, change in monthly)),
         '<a name="profile-totals"></a>',
-        picture("github-contributions", f"Profile totals. {s['lifetime']:,} contributions since {s['since']}. "
-                f"Current streak of {duration(s['current'])}. Longest streak of {duration(s['longest'])}."),
+        picture("github-contributions", "Profile totals. " + describe(streaks + profile)),
         '<a name="languages-by-code-volume"></a>',
         picture("github-languages", "Languages by code volume. " + scope + " "
                 + ", ".join(f"{name} {value}" for name, value in shares)),

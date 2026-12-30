@@ -111,10 +111,10 @@ def project_style():
 
     return f"""  <style>
     rect {{fill:{light['panel']};stroke:{light['border']}}} text {{fill:{light['ink']}}}
-    .chip {{fill:{light['bg']};stroke-opacity:.72}} .arrow {{stroke:{light['muted']}}} .tech {{fill:{light['muted']}}}
+    .chip {{fill:{light['bg']};stroke-opacity:.72}} .tech {{fill:{light['muted']}}}
     @media (prefers-color-scheme:dark) {{
       rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
-      .chip {{fill:{dark['bg']};stroke-opacity:.72}} .arrow {{stroke:{dark['muted']}}} .tech {{fill:{dark['muted']}}}
+      .chip {{fill:{dark['bg']};stroke-opacity:.72}} .tech {{fill:{dark['muted']}}}
     }}
   </style>
 """
@@ -233,7 +233,7 @@ STATUS_STYLES = {
 
 
 def status_badge(label, right, center, compact=False, mobile=False):
-    """Align the badge with the link arrow, independently of title length."""
+    """Align the badge with the repository mark."""
     status = STATUS.get(label)
     if not status:
         return ""
@@ -258,6 +258,13 @@ def status_badge(label, right, center, compact=False, mobile=False):
          stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{icon}</g>
       <text x="{tx}" y="{height//2+4.5:g}" font-size="{font}">{escape(status)}</text>
     </g>"""
+
+
+def repository_mark(right, center, size):
+    """The whole card opens the source repository."""
+    uri = logo_uri("github.svg", "tech-icons")
+    return (f'<image class="repo" x="{right-size}" y="{center-size//2}" '
+            f'width="{size}" height="{size}" opacity=".65" href="{uri}"/>')
 
 
 def balanced_lines(text):
@@ -288,11 +295,11 @@ def featured_image(label, tech, description, mark, variant):
 {project_style()}  <rect x=".5" y=".5" width="{w-1}" height="{height-1}" rx="10"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     {mark(pad)}
-    <path class="arrow" transform="translate({w-pad-6} 33)" d="M-6 6L6-6 M-5-6h11V5"/>
+    {repository_mark(w-pad, 33, 18)}
   </g>
   <g font-family="{FONT}">
     <text x="{pad+36}" y="40" font-size="{18 if small else 20}" font-weight="500">{escape(label)}</text>
-{status_badge(label, w-pad-24, 33, compact=small)}
+{status_badge(label, w-pad-28, 33, compact=small)}
 {tools}
 {body}
   </g>
@@ -322,17 +329,19 @@ def project_image(label, slug, description, stack, variant, column):
     tx, ty = (14, 58) if small else (60, 36)
     title_size = 15 if variant else 17
     tracking = ""
-    arrow = w - (22 if small else 30)
     pad, step = (14, 18) if small else (22, 22)
     lines = description if small else (" ".join(description[:2]), " ".join(description[2:]))
     if tablet:
-        tx, ty, arrow = 50, 34, w-22
+        tx, ty = 50, 34
         # The longest names share a single line with the badge on tablets.
         if len(label) > 16:
             title_size = 14
             tracking = ' letter-spacing="-.38"'
         pad, step = 17, 20
         lines = balanced_lines(" ".join(description))
+    mark_size = 14 if tablet else 16
+    mark_right = w - (13 if tablet else pad)
+    badge_right = mark_right - mark_size - (7 if tablet else 9)
     tools, bottom = tech_labels(" · ".join(stack), pad, 72 if small else 53, 1 if small else 2,
                                 compact=bool(variant), narrow=tablet, cell=cell)
     top = bottom + (24 if variant else 28)
@@ -350,11 +359,11 @@ def project_image(label, slug, description, stack, variant, column):
   <rect x=".5" y=".5" width="{w-1}" height="{card_height-1}" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     {tile}<image x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" href="{uri}"/>
-    <path class="arrow" transform="translate({arrow} {cy})" d="M-5 5L5-5 M-4-5h9v9"/>
+    {repository_mark(mark_right, cy, mark_size)}
   </g>
   <g font-family="{FONT}">
     <text x="{tx}" y="{ty}" font-size="{title_size}" font-weight="500"{tracking}>{escape(label)}</text>
-{status_badge(label, arrow-(12 if tablet else 17), cy, compact=bool(variant), mobile=small)}
+{status_badge(label, badge_right, cy, compact=bool(variant), mobile=small)}
 {tools}
 {body}
   </g>
@@ -400,19 +409,28 @@ PROJECT_ACTIONS = {
 }
 
 
+# Approximate label widths in em, used to center each icon and caption as a unit.
+LABEL_EM = {
+    "Featured": 4.1, "More projects": 6.3, "Tools": 2.35, "Activity": 3.25,
+    "Portfolio": 3.85, "LinkedIn": 3.95, "Email": 2.45, "Repositories": 5.65, "Repos": 2.85,
+    "Try URL Shortener": 8.45, "Shorten a URL": 6.65, "AI Trader demo": 7, "Trader demo": 5.85,
+    "Lead Forge demo": 8, "Try demo": 4.3, "Engine documentation": 10.3, "Engine docs": 5.65,
+    "Staff sign-in": 5.65, "Visit portfolio": 6.1,
+}
+
+
 def shortcut_image(item, variant, index, count, *, card_action=False):
     _, target, label, short, icon = item
     external = not target.startswith("#")
     mobile = variant == "-mobile"
     if card_action:
-        # Single-line actions follow the same insets as their project cards.
-        width, h, gap, pad = {
-            "-mobile": (360, 44, 6, 14), "-tablet": (550, 42, 8, 17), "": (800, 42, 12, 22)
+        # Single-line actions follow the same gutters as their project cards.
+        width, h, gap = {
+            "-mobile": (360, 44, 6), "-tablet": (550, 42, 8), "": (800, 42, 12)
         }[variant]
         caption = short if mobile else label
     else:
         width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
-        pad = 12 if variant else 19
         caption = short if mobile or (variant and external) or target == "#featured-projects" else label
     stacked = mobile and not card_action
     w = width // count
@@ -423,7 +441,6 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
         right = x + w - gap * (count-1) / count
         center = (x + right) / 2
         background = f'<rect x="{x+.5:g}" y=".5" width="{right-x-1:g}" height="{h-1}" rx="9"/>'
-        ix = center if stacked else x + pad + 9
     else:
         # Clip the inner rounded ends to make a continuous bar of separate links.
         center = w / 2
@@ -432,9 +449,7 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
         background = f'<rect x="{left:g}" y=".5" width="{end-left:g}" height="{h-1}" rx="9"/>'
         if index:
             background += f'\n  <rect x=".5" y="{h//4}" width="0.1" height="{h//2}"/>'
-        # Approximate label widths in em for centering each icon and label together.
-        em = {"Featured": 4.1, "More projects": 6.3, "Tools": 2.35, "Activity": 3.25}
-        ix = center if stacked else center - (em[caption]*font + 8) / 2
+    ix = center if stacked else center - (LABEL_EM[caption]*font + 8) / 2
     iy = 19 if stacked else h/2
     tx, ty = (center, 48) if stacked else (ix + 17, h/2 + 5)
     if icon.endswith(".svg"):
@@ -442,25 +457,20 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
         symbol = f'<image x="{ix-9:g}" y="{iy-9:g}" width="18" height="18" href="{uri}"/>'
     else:
         symbol = f'<path transform="translate({ix:g} {iy:g}) scale(.83) translate(-12 -12)" d="{icon}"/>'
-    arrow = ""
-    if external:
-        path = "M-5 5L5-5 M-4-5h9v9"
-        ax, ay = (right - 13, 14) if stacked else (right - pad - 5, h/2)
-        arrow = f'\n    <path class="arrow" transform="translate({ax} {ay}) scale({.8 if stacked else 1})" d="{path}"/>'
     light, dark = THEMES["light"], THEMES["dark"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <title>{escape(label)}</title>
   <style>
     rect {{fill:{light['panel']};stroke:{light['border']}}} text {{fill:{light['ink']}}}
-    path {{stroke:{light['green']}}} .arrow {{stroke:{light['muted']}}}
+    path {{stroke:{light['green']}}}
     @media (prefers-color-scheme:dark) {{
       rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
-      path {{stroke:{dark['green']}}} .arrow {{stroke:{dark['muted']}}}
+      path {{stroke:{dark['green']}}}
     }}
   </style>
   {background}
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    {symbol}{arrow}
+    {symbol}
   </g>
   <text x="{tx:g}" y="{ty:g}" text-anchor="{'middle' if stacked else 'start'}" font-family="{FONT}" font-size="{font}">{escape(caption)}</text>
 </svg>
@@ -491,10 +501,11 @@ def shortcut_row(items, prefix="navigation/", *, card_action=False):
 def project_link(slug, alt, width):
     sources = "".join(f'<source media="{media}" srcset="./assets/projects/{slug}{suffix}.svg">'
                       for suffix, media in SIZES if media)
-    status = STATUS.get(alt.split(" · ")[0])
+    name = alt.split(" · ")[0]
+    status = STATUS.get(name)
     if status:
         alt += f" ({status})"
-    return (f'  <a href="https://github.com/CVSCharan/{slug}"><picture>{sources}'
+    return (f'  <a href="https://github.com/CVSCharan/{slug}" title="View {escape(name)} on GitHub"><picture>{sources}'
             f'<img width="{width}%" src="./assets/projects/{slug}.svg" alt="{escape(alt)}"></picture></a>')
 
 

@@ -82,5 +82,5 @@
 <rect x="100" y="530" width="266.00" height="8" rx="4" fill="#137333" fill-opacity=".55"/>
 <path d="M22 560 L518 560" stroke="#d1d9e0"/>
 <text x="22" y="587" text-anchor="start" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Change between the last two full months</text>
-<text x="518" y="587" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">Oct → Nov   +121.5%</text>
+<text x="518" y="587" text-anchor="end" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">Nov vs Oct   +121.5%</text>
 </svg>
