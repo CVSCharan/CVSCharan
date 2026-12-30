@@ -111,31 +111,51 @@ def project_style():
 
     return f"""  <style>
     rect {{fill:{light['panel']};stroke:{light['border']}}} text {{fill:{light['ink']}}}
-    .divider {{stroke:{light['border']}}} .arrow {{stroke:{light['muted']}}} .tech {{fill:{light['muted']}}}
+    .chip {{fill:{light['bg']};stroke-opacity:.72}} .arrow {{stroke:{light['muted']}}} .tech {{fill:{light['muted']}}}
     @media (prefers-color-scheme:dark) {{
       rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
-      .divider {{stroke:{dark['border']}}} .arrow {{stroke:{dark['muted']}}} .tech {{fill:{dark['muted']}}}
+      .chip {{fill:{dark['bg']};stroke-opacity:.72}} .arrow {{stroke:{dark['muted']}}} .tech {{fill:{dark['muted']}}}
     }}
   </style>
 """
 
 
+# Each mark is paired with the measured label width at 14 px in the profile
+# font stack, including Arial fallback. Rendering stays independent of host fonts.
 TECH_ICONS = {
-    "Python": "python.svg", "FastAPI": "fastapi.svg", "React": "react.svg",
-    "SQLite": "sqlite.svg", "MCP": "mcp-24.svg", "Google ADK": "adk.svg",
-    "Gemini": "gemini.svg", "C++17": "cplusplus.svg", "Qt 6": "qt.svg",
-    "QML": "qml32.png", "Qt Quick": "qt.svg", "CMake": "cmake.svg",
-    "HTMX": "htmx.svg", "PostgreSQL": "postgresql.svg", "TypeScript": "typescript.svg",
-    "Elysia": "elysia.svg", "Next.js": "nextjs.svg", "Prisma": "prisma.svg",
-    "Supabase": "supabase-icon.svg", "YouTube API": "youtube-icon.svg",
-    "HTTPX": "httpx.jpg", "Trafilatura": "trafilatura.png", "GitHub API": "github.svg",
-    "Vitest": "vitest.svg", "hls.js": "hls.svg", "Redis": "redis.svg",
-    "Vite": "vitejs.svg", "Tailwind CSS": "tailwindcss.svg",
+    "Python": ("python.svg", 46),
+    "FastAPI": ("fastapi.svg", 50),
+    "React": ("react.svg", 37),
+    "SQLite": ("sqlite.svg", 44),
+    "MCP": ("mcp-24.svg", 32),
+    "Google ADK": ("adk.svg", 79),
+    "Gemini": ("gemini.svg", 45),
+    "C++17": ("cplusplus.svg", 43),
+    "Qt 6": ("qt.svg", 29),
+    "QML": ("qml32.png", 32),
+    "Qt Quick": ("qt.svg", 57),
+    "CMake": ("cmake.svg", 45),
+    "HTMX": ("htmx.svg", 42),
+    "PostgreSQL": ("postgresql.svg", 78),
+    "TypeScript": ("typescript.svg", 70),
+    "Elysia": ("elysia.svg", 38),
+    "Next.js": ("nextjs.svg", 45),
+    "Prisma": ("prisma.svg", 45),
+    "Supabase": ("supabase-icon.svg", 64),
+    "YouTube API": ("youtube-icon.svg", 82),
+    "HTTPX": ("httpx.jpg", 46),
+    "Trafilatura": ("trafilatura.png", 66),
+    "GitHub API": ("github.svg", 71),
+    "Vitest": ("vitest.svg", 38),
+    "hls.js": ("hls.svg", 34),
+    "Redis": ("redis.svg", 36),
+    "Vite": ("vitejs.svg", 26),
+    "Tailwind CSS": ("tailwindcss.svg", 84),
 }
 
 
 def tech_mark(name, size):
-    uri = logo_uri(TECH_ICONS[name], "tech-icons")
+    uri = logo_uri(TECH_ICONS[name][0], "tech-icons")
     if name == "Trafilatura":
         # Show the bird from the original lockup, since the name is already printed.
         bird = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 199">'
@@ -147,27 +167,29 @@ def tech_mark(name, size):
     return f'<image width="{size}" height="{size}" href="{uri}"/>'
 
 
-def tech_grid(stack, width, pad, top, *, columns, size, font, pitch):
-    """Keep the logo and label together and align their centers across rows."""
-    parts = [f'    <path class="divider" d="M{pad} {top+.5}H{width-pad}"/>']
-    step = (width - 2*pad) / columns
-    # Leave more room for Google ADK in the middle of the phone layout.
-    offsets = [round(i*step) for i in range(columns)]
-    if columns == 3:
-        offsets = (0, 92, 216)
-    elif columns == 5 and width == 550:
-        offsets = (0, 94, 216, 315, 422)
-    for index, name in enumerate(stack.split(" · ")):
-        row, col = divmod(index, columns)
-        x = pad + offsets[col]
-        y = top + 13 + pitch*row
+def tech_labels(stack, x, y, columns, *, compact=False, narrow=False, cell=None):
+    """Size tags to their contents and align labels in the same column."""
+    names = stack.split(" · ")
+    font, size, height = (13, 15, 26) if compact else (14, 17, 30)
+    inset = 6 if narrow else 9
+    gap = 6 if narrow else 8
+    left = x
+    parts = []
+    for i, name in enumerate(names):
+        row, col = divmod(i, columns)
+        if col == 0:
+            left = x
+        width = cell or 2*inset + size + 5 + round(TECH_ICONS[name][1]*font/14)
+        top = y + row*(height+6)
         parts.append(
-            f'    <g transform="translate({x} {y})">\n'
-            f'      {tech_mark(name, size)}\n'
-            f'      <text class="tech" x="{size+6}" y="{size//2+5}" font-size="{font}">{escape(name)}</text>\n'
+            f'    <g transform="translate({left} {top})">\n'
+            f'      <rect class="chip" x=".5" y=".5" width="{width-1}" height="{height-1}" rx="7"/>\n'
+            f'      <g transform="translate({inset} {(height-size)/2:g})">{tech_mark(name, size)}</g>\n'
+            f'      <text class="tech" x="{inset+size+5}" y="{height//2+5}" font-size="{font}">{escape(name)}</text>\n'
             '    </g>'
         )
-    return "\n".join(parts)
+        left += width + gap
+    return "\n".join(parts), top + height
 
 
 # GitHub adds the profile sidebar at desktop widths. Use the same compact
@@ -203,15 +225,14 @@ def balanced_lines(text):
 
 def featured_image(label, tech, description, mark, variant):
     small = variant == "-mobile"
-    w, pad, y, step = (360, 20, 70, 22) if small else (800, 28, 76, 24)
+    w, pad, step = (360, 20, 22) if small else (800, 28, 24)
     lines = description.splitlines() if small else description.replace("\n", " ").replace(". ", ".\n").splitlines()
     if variant == "-tablet":
-        w, pad, y, step = 550, 22, 72, 22
+        w, pad, step = 550, 22, 22
         lines = balanced_lines(description.replace("\n", " "))
-    footer = y + len(lines)*step
-    height = footer + (76 if small else 52)
-    tools = tech_grid(tech, w, pad, footer, columns=3 if small else 5,
-                      size=16 if variant else 18, font=14, pitch=26)
+    tools, bottom = tech_labels(tech, pad, 58, 3 if small else 5, compact=bool(variant))
+    y = bottom + (28 if small else 30)
+    height = y + (len(lines)-1)*step + 23
     body = "\n".join(
         f'    <text x="{pad}" y="{y+i*step}" font-size="16">{escape(line)}</text>'
         for i, line in enumerate(lines)
@@ -227,19 +248,20 @@ def featured_image(label, tech, description, mark, variant):
   <g font-family="{FONT}">
     <text x="{pad+36}" y="40" font-size="{18 if small else 20}" font-weight="500">{escape(label)}</text>
 {status_text(label, w-pad-30, 38)}
-{body}
 {tools}
+{body}
   </g>
 </svg>
 """
 
 
-def project_image(label, slug, description, stack, variant):
+def project_image(label, slug, description, stack, variant, column):
     small, tablet = variant == "-mobile", variant == "-tablet"
-    w, h = (176, 276) if small else (390, 192)
+    # Each card owns half of the center gap. Outer edges line up with the full-width cards.
+    canvas, gutter, cell = {"": (400, 6, 124), "-tablet": (275, 4, 112), "-mobile": (180, 3, 116)}[variant]
+    w = canvas - gutter
     cx, cy, size = (26, 24, 24) if small else (35, 30, 26)
     if tablet:
-        w, h = 258, 221
         cx, cy, size = 30, 28, 24
     extension = ".png" if slug in {"portfolio-v5", "swamyshotfoods-pwa"} else ".svg"
     uri = logo_uri(slug + extension)
@@ -254,22 +276,25 @@ def project_image(label, slug, description, stack, variant):
         size += 4
     tx, ty = (14, 58) if small else (60, 36)
     arrow = w - (22 if small else 30)
-    pad, top, step, footer = (14, 86, 18, 156) if small else (22, 69, 21, 109)
+    pad, step = (14, 18) if small else (22, 22)
     lines = description if small else (" ".join(description[:2]), " ".join(description[2:]))
     if tablet:
         tx, ty, arrow = 50, 34, w-22
-        pad, top, step, footer = 17, 65, 20, 127
+        pad, step = 17, 20
         lines = balanced_lines(" ".join(description))
+    tools, bottom = tech_labels(" · ".join(stack), pad, 72 if small else 53, 1 if small else 2,
+                                compact=bool(variant), narrow=tablet, cell=cell)
+    top = bottom + (24 if variant else 28)
+    h = top + (len(lines)-1)*step + (18 if small else 22) + gutter*2
     body = "\n".join(
         f'    <text x="{pad}" y="{top+i*step}" font-size="{14 if small else 15 if tablet else 16}">{escape(line)}</text>'
         for i, line in enumerate(lines)
     )
-    tools = tech_grid(" · ".join(stack), w, pad, footer, columns=1 if small else 2,
-                      size=16, font=13 if variant else 14, pitch=23 if small else 26)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{h}" viewBox="0 0 {canvas} {h}">
   <title>{escape(label)}</title>
   <desc>{escape(" ".join(description))} {escape(" · ".join(stack))}</desc>
-{project_style()}  <rect x="3.5" y=".5" width="{w-7}" height="{h-9 if small else h-11}" rx="9"/>
+{project_style()}  <g transform="translate({column*gutter} 0)">
+  <rect x=".5" y=".5" width="{w-1}" height="{h-2*gutter-1}" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     {tile}<image x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" href="{uri}"/>
     <path class="arrow" transform="translate({arrow} {cy})" d="M-5 5L5-5 M-4-5h9v9"/>
@@ -277,8 +302,9 @@ def project_image(label, slug, description, stack, variant):
   <g font-family="{FONT}">
     <text x="{tx}" y="{ty}" font-size="{15 if variant else 17}" font-weight="500">{escape(label)}</text>
 {status_text(label, arrow-19, cy+5, 12 if tablet else 13)}
-{body}
 {tools}
+{body}
+  </g>
   </g>
 </svg>
 """
@@ -411,12 +437,12 @@ def main():
         featured.append(f"<p>\n{project_link(slug, alt, 100)}\n</p>")
 
     links = []
-    for name, slug, description, stack in PROJECTS:
+    for index, (name, slug, description, stack) in enumerate(PROJECTS):
         for suffix, _ in SIZES:
-            image = project_image(name, slug, description, stack, suffix)
+            image = project_image(name, slug, description, stack, suffix, index % 2)
             (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
         alt = f"{name} · {' · '.join(stack)}. {' '.join(description)}"
-        links.append(project_link(slug, alt, 49))
+        links.append(project_link(slug, alt, 50).strip())
 
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
@@ -428,7 +454,9 @@ def main():
     start, end = "<!-- projects:start -->", "<!-- projects:end -->"
     before, region = text.split(start)
     _, after = region.split(end)
-    grid = "\n".join(['<p align="center">', *links, "</p>"])
+    # Do not introduce whitespace between two 50% images on the same row.
+    pairs = ["  " + "".join(links[i:i+2]) for i in range(0, len(links), 2)]
+    grid = "\n".join(['<p align="center">', *pairs, "</p>"])
     block = "\n\n".join([start, shortcut_row(SECTIONS), "## Featured projects", *featured,
                           "### More projects", shortcut_row(DEMOS), grid, end])
     path.write_text(before + block + after, encoding="utf-8")
