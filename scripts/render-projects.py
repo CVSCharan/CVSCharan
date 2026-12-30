@@ -3,51 +3,40 @@
 from base64 import b64encode
 from functools import lru_cache
 from html import escape
-from textwrap import wrap
 from profile_theme import ASSETS, FONT, ROOT, THEMES
 
-# Each pair of phone lines forms one desktop line.
+# Keep descriptions and tool names independent of the layout.
 PROJECTS = [
     ("URL Shortener", "py-url-shortener-monolith",
-     ("Creates QR codes", "and short links with",
-      "optional passwords", "and expiry dates."),
-     ("Python · FastAPI", "HTMX · PostgreSQL")),
+     "Creates QR codes and short links with optional passwords and expiry dates.",
+     "Python · FastAPI · HTMX · PostgreSQL"),
     ("AI Trader", "ai-trading-monolith",
-     ("Tests options", "strategies with",
-      "simulated trades", "on Indian markets."),
-     ("TypeScript · React", "Elysia · PostgreSQL")),
+     "Tests options strategies with simulated trades on Indian markets.",
+     "TypeScript · React · Elysia · PostgreSQL"),
     ("Lead Forge Web", "lead-forge-web",
-     ("Helps teams review", "leads, share notes",
-      "and track which", "prospects convert."),
-     ("Next.js · TypeScript", "Prisma · Supabase")),
+     "Helps teams review leads, share notes and track which prospects convert.",
+     "Next.js · TypeScript · Prisma · Supabase"),
     ("Lead Forge Engine", "lead-forge-engine",
-     ("Finds creators on", "YouTube, audits",
-      "their websites and", "scores sales leads."),
-     ("Python · YouTube API", "HTTPX · Supabase")),
+     "Finds creators on YouTube, audits their websites and scores sales leads.",
+     "Python · YouTube API · HTTPX · Supabase"),
     ("SignalScout", "signal-scout",
-     ("Turns web articles,", "search results and",
-      "YouTube transcripts", "into research briefs."),
-     ("Python · Google ADK", "Gemini · Trafilatura")),
+     "Turns web articles, search results and YouTube transcripts into research briefs.",
+     "Python · Google ADK · Gemini · Trafilatura"),
     ("DevPulse", "devpulse",
-     ("Turns Git commits", "and GitHub releases",
-      "into short updates", "for developers."),
-     ("Python · Google ADK", "Gemini · GitHub API")),
+     "Turns Git commits and GitHub releases into short updates for developers.",
+     "Python · Google ADK · Gemini · GitHub API"),
     ("SpecForge", "specforge",
-     ("Reviews specs and", "code changes for",
-      "security, speed and", "usability issues."),
-     ("TypeScript · Vitest", "Google ADK · Gemini")),
+     "Reviews specs and code changes for security, speed and usability issues.",
+     "TypeScript · Vitest · Google ADK · Gemini"),
     ("StreamForge", "ott-monolith",
-     ("Adjusts video quality", "to network speed",
-      "and saves a watchlist", "for each profile."),
-     ("Next.js · hls.js", "PostgreSQL · Redis")),
+     "Adjusts video quality to network speed and saves a watchlist for each profile.",
+     "Next.js · hls.js · PostgreSQL · Redis"),
     ("Swamy’s Hot Foods", "swamyshotfoods-pwa",
-     ("Lets staff update", "the menu, opening",
-      "hours and shop", "notices in real time."),
-     ("React · TypeScript", "Vite · Tailwind CSS")),
+     "Lets staff update the menu, opening hours and shop notices in real time.",
+     "React · TypeScript · Vite · Tailwind CSS"),
     ("Portfolio V5", "portfolio-v5",
-     ("Lets visitors explore", "my projects and ask",
-      "a chatbot about my", "work experience."),
-     ("Next.js · Prisma", "PostgreSQL · Gemini")),
+     "Lets visitors explore my projects and ask a chatbot about my work experience.",
+     "Next.js · Prisma · PostgreSQL · Gemini"),
 ]
 
 
@@ -83,24 +72,24 @@ def project_logo(filename):
     return render
 
 
-# Keep deliberate phone line breaks, with one sentence per line on desktop.
+
 FEATURED = [
     ("CVSTHRA Gateway", "cvsthra-gateway", "Python · FastAPI · React · SQLite · MCP",
-     "CVSTHRA routes requests from coding\n"
-     "tools to AI models across providers.\n"
-     "It tracks costs locally, enforces monthly\n"
+     "CVSTHRA routes requests from coding "
+     "tools to AI models across providers. "
+     "It tracks costs locally, enforces monthly "
      "budgets and detects repeated tool calls.",
      cvsthra_logo),
     ("OpsCopilot", "opscopilot", "Python · Google ADK · Gemini · SQLite · MCP",
-     "OpsCopilot answers incident questions\n"
-     "using your team’s runbooks.\n"
-     "It drafts tickets for human review and\n"
+     "OpsCopilot answers incident questions "
+     "using your team’s runbooks. "
+     "It drafts tickets for human review and "
      "records approvals in an audit log.",
      project_logo("opscopilot.svg")),
     ("Activity Tracker", "activity-tracker-desktop-cpp", "C++17 · Qt 6 · QML · Qt Quick · CMake",
-     "Activity Tracker lets you prioritize tasks\n"
-     "and move them across a Kanban board.\n"
-     "It totals the time you plan for each day\n"
+     "Activity Tracker lets you prioritize tasks "
+     "and move them across a Kanban board. "
+     "It totals the time you plan for each day "
      "and saves your tasks locally in JSON.",
      project_logo("activity-tracker.svg")),
 ]
@@ -167,34 +156,65 @@ def tech_mark(name, size):
     return f'<image width="{size}" height="{size}" href="{uri}"/>'
 
 
-def tech_labels(stack, x, y, columns, *, compact=False, narrow=False, cell=None):
-    """Size tags to their contents and align labels in the same column."""
-    names = stack.split(" · ")
-    font, size, height = (13, 15, 26) if compact else (14, 17, 30)
-    inset = 6 if narrow else 9
-    gap = 6 if narrow else 8
-    left = x
-    parts = []
-    for i, name in enumerate(names):
-        row, col = divmod(i, columns)
-        if col == 0:
-            left = x
-        width = cell or 2*inset + size + 5 + round(TECH_ICONS[name][1]*font/14)
-        top = y + row*(height+6)
-        parts.append(
-            f'    <g transform="translate({left} {top})">\n'
-            f'      <rect class="chip" x=".5" y=".5" width="{width-1}" height="{height-1}" rx="7"/>\n'
-            f'      <g transform="translate({inset} {(height-size)/2:g})">{tech_mark(name, size)}</g>\n'
-            f'      <text class="tech" x="{inset+size+5}" y="{height//2+5}" font-size="{font}">{escape(name)}</text>\n'
-            '    </g>'
-        )
-        left += width + gap
-    return "\n".join(parts), top + height
-
-
-# GitHub adds the profile sidebar at desktop widths. Use the same compact
-# layout for small laptops and tablets, with the phone variant first.
 SIZES = (("-mobile", "(max-width: 460px)"), ("-tablet", "(max-width: 960px)"), ("", None))
+
+# GitHub reserves 82 px around the README on phones, then adds the profile
+# sidebar at 768 px. Pick artwork for the available column, including that reset.
+# Suffix, picture media, canvas width, content inset.
+CARD_LAYOUTS = (
+    ("-small", "(max-width: 365px)", 264, 14),
+    ("-mobile", "(max-width: 451px)", 324, 16),
+    ("-compact", "(max-width: 550px), (min-width: 768px) and (max-width: 840px)", 414, 20),
+    ("-tablet", "(max-width: 668px), (min-width: 768px) and (max-width: 954px)", 524, 22),
+    ("-wide", "(max-width: 1144px)", 640, 24),
+    ("", None, 800, 28),
+)
+
+
+def tech_labels(stack, width, pad, top):
+    """Fit the stack into one line, or two balanced rows on small screens."""
+    names = stack.split(" · ")
+    font, size, height = (13, 15, 28) if width < 400 else (14, 16, 30)
+    inset = 6 if width <= 524 else 9
+    if width < 300:
+        inset, size = 5, 14
+    gap = 6 if width < 400 else 8
+    available = width - 2*pad
+    parts = []
+    featured = len(names) == 5
+    # Measure each column against the longest label in the same section.
+    # Aligned columns keep short labels such as Qt 6 from shifting the next tag.
+    stacks = [r[2] for r in FEATURED] if featured else [r[3] for r in PROJECTS]
+    columns = list(zip(*(s.split(" · ") for s in stacks), strict=True))
+    cells = [2*inset + size + 5 + round(max(TECH_ICONS[n][1] for n in col)*font/14)
+             for col in columns]
+    if sum(cells) + gap*(len(names)-1) <= available:
+        rows = [len(names)]
+    elif featured:
+        rows = [3, 2] if sum(cells[:3])+2*gap <= available else [2, 3]
+    else:
+        rows = [2, 2]
+        cells = [min(138, (available-gap)//2)]*4
+    i = 0
+    for row, count in enumerate(rows):
+        left = pad
+        y = top + row*(height+gap)
+        for _ in range(count):
+            name, cell = names[i], cells[i]
+            if left + cell > width - pad:
+                raise ValueError(f"{name} exceeds the {width}px card inset")
+            parts.append(
+                f'    <g transform="translate({left} {y})">\n'
+                f'      <rect class="chip" x=".5" y=".5" width="{cell-1}" height="{height-1}" rx="7"/>\n'
+                f'      <g transform="translate({inset} {(height-size)/2:g})">{tech_mark(name, size)}</g>\n'
+                f'      <text class="tech" x="{inset+size+5}" y="{height//2+5}" font-size="{font}">{escape(name)}</text>\n'
+                '    </g>'
+            )
+            i += 1
+            left += cell + gap
+    return "\n".join(parts), y + height
+
+
 STATUS = {
     "CVSTHRA Gateway": "Local",
     "OpsCopilot": "v0.1.0",
@@ -232,7 +252,7 @@ STATUS_STYLES = {
 }
 
 
-def status_badge(label, right, center, compact=False, mobile=False):
+def status_badge(label, right, center, compact=False):
     """Align the badge with the repository mark."""
     status = STATUS.get(label)
     if not status:
@@ -241,8 +261,6 @@ def status_badge(label, right, center, compact=False, mobile=False):
     light, dark, text_width, icon = STATUS_STYLES["Version" if version else status]
     if version:
         text_width = sum(4 if ch == "." else 8 for ch in status)
-    if mobile and status == "Paper trading":
-        status, text_width = "Paper", 35
     font, height, pad = (12, 24, 6) if compact else (13, 26, 8)
     tx = pad + 16 + 4
     width = tx + round(text_width * font / 13) + pad
@@ -267,106 +285,67 @@ def repository_mark(right, center, size):
             f'width="{size}" height="{size}" opacity=".65" href="{uri}"/>')
 
 
-def balanced_lines(text):
-    """Fit short card summaries in three lines without breaking words."""
-    for width in range(len(text)//3, len(text)+1):
-        lines = wrap(text, width, break_long_words=False, break_on_hyphens=False)
-        if len(lines) <= 3:
-            return lines
+def summary_lines(text, width, featured):
+    """Use the same line count within each section, with balanced word breaks."""
+    if width >= 640:
+        return text.replace(". ", ".\n").splitlines()
+    lines = {264: 6, 324: 5, 414: 4, 524: 3}[width] if featured else (3 if width < 400 else 2)
+    words = text.split()
+    result = []
+    while lines > 1:
+        target = len(" ".join(words)) / lines
+        split = min(range(1, len(words)-lines+2),
+                    key=lambda i: abs(len(" ".join(words[:i])) - target))
+        result.append(" ".join(words[:split]))
+        words = words[split:]
+        lines -= 1
+    return result + [" ".join(words)]
 
 
-def featured_image(label, tech, description, mark, variant):
-    small = variant == "-mobile"
-    w, pad, step = (360, 20, 22) if small else (800, 28, 24)
-    lines = description.splitlines() if small else description.replace("\n", " ").replace(". ", ".\n").splitlines()
-    if variant == "-tablet":
-        w, pad, step = 550, 22, 22
-        lines = balanced_lines(description.replace("\n", " "))
-    tools, bottom = tech_labels(tech, pad, 58, 3 if small else 5, compact=bool(variant))
-    y = bottom + (28 if small else 30)
-    height = y + (len(lines)-1)*step + 23
-    body = "\n".join(
-        f'    <text x="{pad}" y="{y+i*step}" font-size="16">{escape(line)}</text>'
-        for i, line in enumerate(lines)
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{height}" viewBox="0 0 {w} {height}">
-  <title>{escape(label)}</title>
-  <desc>{escape(description)} {escape(tech)}</desc>
-{project_style()}  <rect x=".5" y=".5" width="{w-1}" height="{height-1}" rx="10"/>
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    {mark(pad)}
-    {repository_mark(w-pad, 33, 18)}
-  </g>
-  <g font-family="{FONT}">
-    <text x="{pad+36}" y="40" font-size="{18 if small else 20}" font-weight="500">{escape(label)}</text>
-{status_badge(label, w-pad-28, 33, compact=small)}
-{tools}
-{body}
-  </g>
-</svg>
-"""
-
-
-def project_image(label, slug, description, stack, variant, column):
-    small, tablet = variant == "-mobile", variant == "-tablet"
-    # Each card owns half of the center gap. Outer edges line up with the full-width cards.
-    canvas, gutter, cell = {"": (400, 6, 124), "-tablet": (275, 4, 112), "-mobile": (180, 3, 116)}[variant]
-    w = canvas - gutter
-    cx, cy, size = (26, 24, 24) if small else (35, 30, 26)
-    if tablet:
-        cx, cy, size = 30, 28, 24
+def more_logo(slug, pad):
     extension = ".png" if slug in {"portfolio-v5", "swamyshotfoods-pwa"} else ".svg"
     uri = logo_uri(slug + extension)
     tile = ""
+    size = 26
     if slug == "portfolio-v5":
-        # Keep the thin blue monogram legible on both backgrounds.
         tile = (f'<rect style="fill:#fff;stroke:#d1d9e0" stroke-width="1" '
-                f'x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" rx="6"/>')
-        size -= 2
+                f'x="{pad}" y="20" width="26" height="26" rx="6"/>')
+        size = 24
     elif slug == "swamyshotfoods-pwa":
-        # Compensate for the app PNG's transparent margins.
-        size += 4
-    tx, ty = (14, 58) if small else (60, 36)
-    title_size = 15 if variant else 17
-    tracking = ""
-    pad, step = (14, 18) if small else (22, 22)
-    lines = description if small else (" ".join(description[:2]), " ".join(description[2:]))
-    if tablet:
-        tx, ty = 50, 34
-        # The longest names share a single line with the badge on tablets.
-        if len(label) > 16:
-            title_size = 14
-            tracking = ' letter-spacing="-.38"'
-        pad, step = 17, 20
-        lines = balanced_lines(" ".join(description))
-    mark_size = 14 if tablet else 16
-    mark_right = w - (13 if tablet else pad)
-    badge_right = mark_right - mark_size - (7 if tablet else 9)
-    tools, bottom = tech_labels(" · ".join(stack), pad, 72 if small else 53, 1 if small else 2,
-                                compact=bool(variant), narrow=tablet, cell=cell)
-    top = bottom + (24 if variant else 28)
-    card_height = top + (len(lines)-1)*step + (18 if small else 22)
-    # Keep each action closer to its card than to the next pair.
-    h = card_height + (5 if slug in PROJECT_ACTIONS else 0)
+        size = 30
+    return tile + f'<image x="{pad+13-size//2}" y="{33-size//2}" width="{size}" height="{size}" href="{uri}"/>'
+
+
+def project_image(label, slug, tech, description, width, pad, mark=None):
+    """A common header, paragraph and stack for both sections."""
+    tiny = width < 300
+    compact = width < 400
+    featured = mark is not None
+    title_size = 17 if compact else 20 if featured else 18
+    cy = 28 if compact else 34 if featured else 32
+    title_x = pad if tiny else pad + (34 if compact else 38)
+    title_y = cy + (36 if tiny else 6 if compact else 7)
+    icon = mark(pad) if featured else more_logo(slug, pad)
+    first = title_y + (31 if compact else 32)
+    lines = summary_lines(description, width, featured)
+    step = 22 if compact else 23
     body = "\n".join(
-        f'    <text x="{pad}" y="{top+i*step}" font-size="{14 if small else 15 if tablet else 16}">{escape(line)}</text>'
+        f'    <text x="{pad}" y="{first+i*step}" font-size="16">{escape(line)}</text>'
         for i, line in enumerate(lines)
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{h}" viewBox="0 0 {canvas} {h}">
+    tools, bottom = tech_labels(tech, width, pad, first + (len(lines)-1)*step + (16 if compact else 19))
+    h = bottom + (16 if compact else 20)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}">
   <title>{escape(label)}</title>
-  <desc>{escape(" ".join(description))} {escape(" · ".join(stack))}</desc>
-{project_style()}  <g transform="translate({column*gutter} 0)">
-  <rect x=".5" y=".5" width="{w-1}" height="{card_height-1}" rx="9"/>
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-    {tile}<image x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" href="{uri}"/>
-    {repository_mark(mark_right, cy, mark_size)}
-  </g>
+  <desc>{escape(description)} {escape(tech)}</desc>
+{project_style()}  <rect x=".5" y=".5" width="{width-1}" height="{h-1}" rx="10"/>
+  <g transform="translate(0 {cy-33})" fill="none" stroke-linecap="round">{icon}</g>
+  {repository_mark(width-pad, cy, 18)}
   <g font-family="{FONT}">
-    <text x="{tx}" y="{ty}" font-size="{title_size}" font-weight="500"{tracking}>{escape(label)}</text>
-{status_badge(label, badge_right, cy, compact=bool(variant), mobile=small)}
-{tools}
+    <text x="{title_x}" y="{title_y}" font-size="{title_size}" font-weight="500">{escape(label)}</text>
+{status_badge(label, width-pad-28, cy, compact=compact)}
 {body}
-  </g>
+{tools}
   </g>
 </svg>
 """
@@ -391,8 +370,7 @@ SECTIONS = [
      "M2 12h5l3-9 4 18 3-9h5"),
 ]
 PLAY = "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M10 8l6 4-6 4Z"
-# Card bodies link to source. Pair each web action with its own card, even if
-# the project list is reordered. The engine has docs and no public UI.
+# Keep each optional action next to its project, independent of list order.
 PROJECT_ACTIONS = {
     "py-url-shortener-monolith": ("shortener", "https://url-shortener.charan-cvs.dev/",
         "Try URL Shortener", "Shorten a URL", "M10 7l2.5-2.5a5 5 0 0 1 7 7L17 14 M14 17l-2.5 2.5a5 5 0 0 1-7-7L7 10 M8.5 15.5l7-7"),
@@ -424,17 +402,15 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
     external = not target.startswith("#")
     mobile = variant == "-mobile"
     if card_action:
-        # Single-line actions follow the same gutters as their project cards.
-        width, h, gap = {
-            "-mobile": (360, 44, 6), "-tablet": (550, 42, 8), "": (800, 42, 12)
-        }[variant]
-        caption = short if mobile else label
+        width = next(w for suffix, _, w, _ in CARD_LAYOUTS if suffix == variant)
+        h, gap = 46, 0
+        caption = label
     else:
         width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
         caption = short if mobile or (variant and external) or target == "#featured-projects" else label
     stacked = mobile and not card_action
     w = width // count
-    font = 14 if variant else 15
+    font = 15 if card_action or not variant else 14
     if external:
         # Split the gutters between adjacent buttons to keep both outside edges flush.
         x = index * gap / count
@@ -485,7 +461,8 @@ def shortcut_row(items, prefix="navigation/", *, card_action=False):
         path.parent.mkdir(exist_ok=True)
         base = f"./assets/{prefix}{slug}"
         sources = []
-        for suffix, media in SIZES:
+        sizes = [(s, m) for s, m, _, _ in CARD_LAYOUTS] if card_action else SIZES
+        for suffix, media in sizes:
             svg = shortcut_image(item, suffix, index, len(items), card_action=card_action)
             path.with_name(f"{path.name}{suffix}.svg").write_text(svg, encoding="utf-8")
             if media:
@@ -545,38 +522,29 @@ def contact_panel(variant):
 """
 
 
-def project_link(slug, alt, width):
-    sources = "".join(f'<source media="{media}" srcset="./assets/projects/{slug}{suffix}.svg">'
-                      for suffix, media in SIZES if media)
-    name = alt.split(" · ")[0]
-    status = STATUS.get(name)
-    if status:
-        alt += f" ({status})"
-    return (f'  <a href="https://github.com/CVSCharan/{slug}" title="View {escape(name)} on GitHub"><picture>{sources}'
-            f'<img width="{width}%" src="./assets/projects/{slug}.svg" alt="{escape(alt)}"></picture></a>')
+def project_card(name, slug, tech, description, mark=None):
+    base = f"./assets/projects/{slug}"
+    sources = []
+    for suffix, media, width, pad in CARD_LAYOUTS:
+        svg = project_image(name, slug, tech, description, width, pad, mark)
+        (ASSETS / "projects" / f"{slug}{suffix}.svg").write_text(svg, encoding="utf-8")
+        if media:
+            sources.append(f'<source media="{media}" srcset="{base}{suffix}.svg">')
+    alt = f"{name} · {tech}. {description} ({STATUS[name]})"
+    link = (f'  <a href="https://github.com/CVSCharan/{slug}" title="View {escape(name)} on GitHub">'
+            f'<picture>{"".join(sources)}<img width="100%" src="{base}.svg" alt="{escape(alt)}"></picture></a>')
+    if slug in PROJECT_ACTIONS:
+        link += "<br>\n  " + shortcut_row([PROJECT_ACTIONS[slug]], card_action=True)
+    return f"<p>\n{link}\n</p>"
 
 
 def main():
     for suffix, _ in SIZES:
         (ASSETS / f"contact{suffix}.svg").write_text(contact_panel(suffix), encoding="utf-8")
 
-    folder = ASSETS / "projects"
-    folder.mkdir(exist_ok=True)
-    featured = []
-    for name, slug, tech, description, mark in FEATURED:
-        for suffix, _ in SIZES:
-            image = featured_image(name, tech, description, mark, suffix)
-            (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
-        alt = f"{name} · {tech}. {description}".replace("\n", " ")
-        featured.append(f"<p>\n{project_link(slug, alt, 100)}\n</p>")
-
-    links = []
-    for index, (name, slug, description, stack) in enumerate(PROJECTS):
-        for suffix, _ in SIZES:
-            image = project_image(name, slug, description, stack, suffix, index % 2)
-            (folder / f"{slug}{suffix}.svg").write_text(image, encoding="utf-8")
-        alt = f"{name} · {' · '.join(stack)}. {' '.join(description)}"
-        links.append(project_link(slug, alt, 50).strip())
+    (ASSETS / "projects").mkdir(exist_ok=True)
+    featured = [project_card(*project) for project in FEATURED]
+    more = [project_card(name, slug, stack, description) for name, slug, description, stack in PROJECTS]
 
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
@@ -588,19 +556,8 @@ def main():
     start, end = "<!-- projects:start -->", "<!-- projects:end -->"
     before, region = text.split(start)
     _, after = region.split(end)
-    # Do not introduce whitespace between two 50% images on the same row.
-    groups = []
-    for i in range(0, len(links), 2):
-        pair = "".join(links[i:i+2])
-        actions = [PROJECT_ACTIONS.get(project[1]) for project in PROJECTS[i:i+2]]
-        if any(actions):
-            if not all(actions):
-                raise ValueError("Both columns in an action row need a destination")
-            pair += "<br>\n  " + shortcut_row(actions, card_action=True)
-        groups.append('<p align="center">\n  ' + pair + "\n</p>")
-    grid = "\n\n".join(groups)
     block = "\n\n".join([start, shortcut_row(SECTIONS), "## Featured projects", *featured,
-                          "### More projects", grid, end])
+                          "### More projects", *more, end])
     path.write_text(before + block + after, encoding="utf-8")
 
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="46" viewBox="0 0 414 46">
+  <title>Engine documentation</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    path {stroke:#137333}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      path {stroke:#56d364}
+    }
+  </style>
+  <rect x="0.5" y=".5" width="413" height="45" rx="9"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(125.75 23) scale(.83) translate(-12 -12)" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+  </g>
+  <text x="142.75" y="28" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15">Engine documentation</text>
+</svg>
