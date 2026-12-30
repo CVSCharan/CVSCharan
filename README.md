@@ -101,8 +101,14 @@
   </picture>
 </p>
 
-<p align="center">
-  Testing AI agents or tracing failures in an open-source project? <a href="mailto:charan.cvs@gmail.com">Let’s talk.</a>
+<p>
+  <a href="mailto:charan.cvs@gmail.com">
+    <picture>
+      <source media="(max-width: 460px)" srcset="./assets/contact-mobile.svg">
+      <source media="(max-width: 960px)" srcset="./assets/contact-tablet.svg">
+      <img width="100%" src="./assets/contact.svg" alt="Testing AI agents or tracing failures in an open-source project? Let’s talk. Email Charan at charan.cvs@gmail.com.">
+    </picture>
+  </a>
 </p>
 
 ## GitHub activity

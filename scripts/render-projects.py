@@ -498,6 +498,53 @@ def shortcut_row(items, prefix="navigation/", *, card_action=False):
     return '<p align="center">\n  ' + "".join(links) + '\n</p>'
 
 
+def contact_panel(variant):
+    """One email link with a full-width touch target on phones."""
+    mobile = variant == "-mobile"
+    w, h, pad = {"": (800, 88, 28), "-tablet": (550, 100, 22), "-mobile": (360, 146, 20)}[variant]
+    cy = 46 if mobile else h // 2
+    lines = ["Testing AI agents or tracing", "failures in an open-source project?"]
+    question = " ".join(lines)
+    if not variant:
+        lines = [question]
+    prompt = "\n".join(
+        f'    <text x="{pad+38}" y="{cy+6+(2*i-len(lines)+1)*12}">{line}</text>'
+        for i, line in enumerate(lines)
+    )
+    bw = w-2*pad if mobile else 132
+    bx, by = w-pad-bw, h-pad-44 if mobile else cy-22
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+  <title>{question} Let’s talk.</title>
+  <style>
+    .panel {{fill:#effaf3;stroke:#abdab8}}
+    text {{fill:{THEMES['light']['ink']}}}
+    .chat {{stroke:{THEMES['light']['green']}}}
+    .button {{fill:{THEMES['light']['green']}}}
+    .label {{fill:#fff}}
+    @media (prefers-color-scheme:dark) {{
+      .panel {{fill:#0e211b;stroke:#28583c}}
+      text {{fill:{THEMES['dark']['ink']}}}
+      .chat {{stroke:{THEMES['dark']['green']}}}
+      .button {{fill:{THEMES['dark']['green']}}}
+      .label {{fill:{THEMES['dark']['bg']}}}
+    }}
+  </style>
+  <rect class="panel" x=".5" y=".5" width="{w-1}" height="{h-1}" rx="10"/>
+  <g font-family="{FONT}" font-size="16">
+    <path class="chat" transform="translate({pad} {cy-12})" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"
+          d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z M7 9h10 M7 13h6"/>
+{prompt}
+    <g transform="translate({bx} {by})">
+      <rect class="button" width="{bw}" height="44" rx="8"/>
+      <path class="label" fill-rule="evenodd" transform="translate({bw//2-44} 13)"
+            d="M2 2h14q2 0 2 2v10q0 2-2 2H2q-2 0-2-2V4q0-2 2-2Zm0 1.7 7 5.2 7-5.2Zm-.3 1.9v8.7h14.6V5.6L9 11Z"/>
+      <text class="label" x="{bw//2-17}" y="27" font-size="15" font-weight="500">Let’s talk</text>
+    </g>
+  </g>
+</svg>
+"""
+
+
 def project_link(slug, alt, width):
     sources = "".join(f'<source media="{media}" srcset="./assets/projects/{slug}{suffix}.svg">'
                       for suffix, media in SIZES if media)
@@ -510,6 +557,9 @@ def project_link(slug, alt, width):
 
 
 def main():
+    for suffix, _ in SIZES:
+        (ASSETS / f"contact{suffix}.svg").write_text(contact_panel(suffix), encoding="utf-8")
+
     folder = ASSETS / "projects"
     folder.mkdir(exist_ok=True)
     featured = []
