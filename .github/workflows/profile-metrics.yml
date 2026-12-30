@@ -15,7 +15,8 @@ permissions:
 
 concurrency:
   group: profile-statistics
-  cancel-in-progress: false
+  # A new main revision supersedes refreshes that would publish older artwork.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   stats:
