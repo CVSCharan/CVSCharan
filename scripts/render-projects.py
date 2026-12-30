@@ -365,14 +365,15 @@ PROFILE_LINKS = [
     ("email", "mailto:charan.cvs@gmail.com", "Email", "Email", "mail-16.svg"),
     ("repositories", "https://github.com/CVSCharan?tab=repositories", "Repositories", "Repos", "repo-16.svg"),
 ]
+# Match the native IDs on GitHub so jumps also work before its scripts load.
 SECTIONS = [
-    ("featured", "#featured-projects", "Featured projects", "Featured",
+    ("featured", "#user-content-featured-projects", "Featured projects", "Featured",
      "M12 2.5l3 6 6.6 1-4.8 4.7 1.2 6.6-6-3.1-6 3.1 1.2-6.6-4.8-4.7 6.6-1Z"),
-    ("more", "#more-projects", "More projects", "More",
+    ("more", "#user-content-more-projects", "More projects", "More",
      "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"),
-    ("tools", "#tools-i-use", "Tools", "Tools",
+    ("tools", "#user-content-tools-i-use", "Tools", "Tools",
      "M14.5 3.4a6 6 0 0 0-6.2 7.9l-5 5a2.9 2.9 0 0 0 4.1 4.1l5-5a6 6 0 0 0 8-7.2l-4 4-4.4-4.4 4-4Z"),
-    ("activity", "#github-activity", "Activity", "Activity",
+    ("activity", "#user-content-github-activity", "Activity", "Activity",
      "M2 12h5l3-9 4 18 3-9h5"),
 ]
 PLAY = "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M10 8l6 4-6 4Z"
@@ -418,7 +419,7 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
                        "Visit portfolio": "Portfolio"}.get(short, short)
     else:
         width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
-        caption = short if mobile or (variant and external) or target == "#featured-projects" else label
+        caption = short if mobile or (variant and external) or target == "#user-content-featured-projects" else label
     stacked = mobile and not card_action
     w = width // count
     font = 14 if variant and (not card_action or width < 400) else 15
