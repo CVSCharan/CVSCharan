@@ -334,16 +334,22 @@ def project_image(label, slug, tech, description, width, pad, mark=None):
         for i, line in enumerate(lines)
     )
     tools, bottom = tech_labels(tech, width, pad, first + (len(lines)-1)*step + (16 if compact else 19))
+    footer = slug in PROJECT_ACTIONS
     h = bottom + (16 if compact else 20)
+    # Extend the panel past the viewport to clip the bottom corners. The
+    # two links below draw the lower edge of the same card.
+    panel_h = h+12 if footer else h-1
+    repo = "" if footer else "  " + repository_mark(width-pad, cy, 18)
+    status_right = width - pad - (0 if footer else 28)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}">
   <title>{escape(label)}</title>
   <desc>{escape(description)} {escape(tech)}</desc>
-{project_style()}  <rect x=".5" y=".5" width="{width-1}" height="{h-1}" rx="10"/>
+{project_style()}  <rect x=".5" y=".5" width="{width-1}" height="{panel_h}" rx="10"/>
   <g transform="translate(0 {cy-33})" fill="none" stroke-linecap="round">{icon}</g>
-  {repository_mark(width-pad, cy, 18)}
+{repo}
   <g font-family="{FONT}">
     <text x="{title_x}" y="{title_y}" font-size="{title_size}" font-weight="500">{escape(label)}</text>
-{status_badge(label, width-pad-28, cy, compact=compact)}
+{status_badge(label, status_right, cy, compact=compact)}
 {body}
 {tools}
   </g>
@@ -393,7 +399,8 @@ LABEL_EM = {
     "Portfolio": 3.85, "LinkedIn": 3.95, "Email": 2.45, "Repositories": 5.65, "Repos": 2.85,
     "Try URL Shortener": 8.45, "Shorten a URL": 6.65, "AI Trader demo": 7, "Trader demo": 5.85,
     "Lead Forge demo": 8, "Try demo": 4.3, "Engine documentation": 10.3, "Engine docs": 5.65,
-    "Staff sign-in": 5.65, "Visit portfolio": 6.1,
+    "Staff sign-in": 5.65, "Visit portfolio": 6.1, "Source code": 5.65,
+    "Open app": 4.55, "Demo": 2.7, "Docs": 2.35, "Sign in": 3.1,
 }
 
 
@@ -404,14 +411,26 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
     if card_action:
         width = next(w for suffix, _, w, _ in CARD_LAYOUTS if suffix == variant)
         h, gap = 46, 0
-        caption = label
+        caption = short if width < 524 else label
+        if width < 300:
+            caption = {"Shorten a URL": "Open app", "Trader demo": "Demo",
+                       "Try demo": "Demo", "Engine docs": "Docs", "Staff sign-in": "Sign in",
+                       "Visit portfolio": "Portfolio"}.get(short, short)
     else:
         width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
         caption = short if mobile or (variant and external) or target == "#featured-projects" else label
     stacked = mobile and not card_action
     w = width // count
-    font = 15 if card_action or not variant else 14
-    if external:
+    font = 14 if variant and (not card_action or width < 400) else 15
+    if card_action:
+        center = w / 2
+        x = .5 if index == 0 else -12
+        right = w + 12 if index == 0 else w - .5
+        background = (f'<rect x="{x:g}" y="-12" width="{right-x:g}" height="{h+11.5}" rx="10"/>'
+                      f'\n  <line x1="0" x2="{w}" y1=".5" y2=".5"/>')
+        if index:
+            background += f'\n  <line x1=".5" x2=".5" y1="12" y2="{h-12}"/>'
+    elif external:
         # Split the gutters between adjacent buttons to keep both outside edges flush.
         x = index * gap / count
         right = x + w - gap * (count-1) / count
@@ -434,6 +453,14 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
     else:
         symbol = f'<path transform="translate({ix:g} {iy:g}) scale(.83) translate(-12 -12)" d="{icon}"/>'
     light, dark = THEMES["light"], THEMES["dark"]
+    extra = ""
+    if card_action:
+        ink = "green" if index else "ink"
+        extra = f"""
+    line {{stroke:{light['border']}}} text {{fill:{light[ink]};font-weight:500}}
+    @media (prefers-color-scheme:dark) {{
+      line {{stroke:{dark['border']}}} text {{fill:{dark[ink]}}}
+    }}"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <title>{escape(label)}</title>
   <style>
@@ -442,7 +469,7 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
     @media (prefers-color-scheme:dark) {{
       rect {{fill:{dark['panel']};stroke:{dark['border']}}} text {{fill:{dark['ink']}}}
       path {{stroke:{dark['green']}}}
-    }}
+    }}{extra}
   </style>
   {background}
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -453,7 +480,8 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
 """
 
 
-def shortcut_row(items, prefix="navigation/", *, card_action=False):
+def shortcut_row(items, prefix="navigation/", *, project=""):
+    card_action = bool(project)
     links = []
     for index, item in enumerate(items):
         slug, target, label, _, _ = item
@@ -467,7 +495,9 @@ def shortcut_row(items, prefix="navigation/", *, card_action=False):
             path.with_name(f"{path.name}{suffix}.svg").write_text(svg, encoding="utf-8")
             if media:
                 sources.append(f'<source media="{media}" srcset="{base}{suffix}.svg">')
-        links.append(f'<a href="{target}"><picture>{"".join(sources)}'
+        # Keep the header and source link in one anchor and one keyboard stop.
+        content = project + "<br>" if card_action and index == 0 else ""
+        links.append(f'<a href="{target}">{content}<picture>{"".join(sources)}'
                      f'<img width="{100/len(items):.3g}%" src="{base}.svg" alt="{escape(label)}"></picture></a>')
     # Whitespace between anchors would add extra width and wrap the final link.
     if card_action:
@@ -531,10 +561,16 @@ def project_card(name, slug, tech, description, mark=None):
         if media:
             sources.append(f'<source media="{media}" srcset="{base}{suffix}.svg">')
     alt = f"{name} · {tech}. {description} ({STATUS[name]})"
-    link = (f'  <a href="https://github.com/CVSCharan/{slug}" title="View {escape(name)} on GitHub">'
-            f'<picture>{"".join(sources)}<img width="100%" src="{base}.svg" alt="{escape(alt)}"></picture></a>')
+    url = f"https://github.com/CVSCharan/{slug}"
+    # Top alignment removes GitHub's inline image baseline gap before the footer.
+    align = ' align="top"' if slug in PROJECT_ACTIONS else ""
+    image = (f'<picture>{"".join(sources)}<img width="100%"{align} src="{base}.svg" '
+             f'alt="{escape(alt)}" title="View {escape(name)} on GitHub"></picture>')
     if slug in PROJECT_ACTIONS:
-        link += "<br>\n  " + shortcut_row([PROJECT_ACTIONS[slug]], card_action=True)
+        source = ("source", url, "Source code", "Source code", "github.svg")
+        link = "  " + shortcut_row([source, PROJECT_ACTIONS[slug]], project=image)
+    else:
+        link = f'  <a href="{url}">{image}</a>'
     return f"<p>\n{link}\n</p>"
 
 
