@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="46" viewBox="0 0 160 46">
+  <title>Tools</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    path {stroke:#137333}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      path {stroke:#56d364}
+    }
+  </style>
+  <rect x="-10" y=".5" width="180" height="45" rx="9"/>
+  <rect x=".5" y="11" width="0.1" height="23"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(59.55 23) scale(.83) translate(-12 -12)" d="M14.5 3.4a6 6 0 0 0-6.2 7.9l-5 5a2.9 2.9 0 0 0 4.1 4.1l5-5a6 6 0 0 0 8-7.2l-4 4-4.4-4.4 4-4Z"/>
+  </g>
+  <text x="76.55" y="28" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">Tools</text>
+</svg>

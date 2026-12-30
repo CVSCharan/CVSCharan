@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="46" viewBox="0 0 160 46">
+  <title>Featured projects</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    path {stroke:#137333}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      path {stroke:#56d364}
+    }
+  </style>
+  <rect x="0.5" y=".5" width="169.5" height="45" rx="9"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(47.3 23) scale(.83) translate(-12 -12)" d="M12 2.5l3 6 6.6 1-4.8 4.7 1.2 6.6-6-3.1-6 3.1 1.2-6.6-4.8-4.7 6.6-1Z"/>
+  </g>
+  <text x="64.3" y="28" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">Featured</text>
+</svg>

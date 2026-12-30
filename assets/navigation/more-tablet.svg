@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="138" height="46" viewBox="0 0 138 46">
+<svg xmlns="http://www.w3.org/2000/svg" width="131" height="46" viewBox="0 0 131 46">
   <title>More projects</title>
   <style>
     rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
@@ -8,10 +8,10 @@
       path {stroke:#56d364}
     }
   </style>
-  <rect x="-10" y=".5" width="158" height="45" rx="9"/>
+  <rect x="-10" y=".5" width="151" height="45" rx="9"/>
   <rect x=".5" y="11" width="0.1" height="23"/>
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path transform="translate(20.9 23) scale(.83) translate(-12 -12)" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
+    <path transform="translate(17.4 23) scale(.83) translate(-12 -12)" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
   </g>
-  <text x="37.9" y="28" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">More projects</text>
+  <text x="34.4" y="28" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">More projects</text>
 </svg>

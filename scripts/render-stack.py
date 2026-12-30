@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import tarfile
 
-from profile_theme import ASSETS, FONT, THEMES, variants
+from profile_theme import ASSETS, FONT, THEMES, responsive_variants
 
 # Names without a prefix are Devicon marks. Octicons represent concepts.
 GROUPS = {
@@ -138,13 +138,18 @@ def tool_mark(card, packs, label, name, x, y, size):
 def stack(card, packs, groups):
     mobile = card.compact and not card.tablet
     # On narrower screens move the heading above the tools to free up label space.
-    if mobile:
-        pitch, columns, size, left, first = 168, 2, 20, card.pad, 54
+    stacked = card.width == 264
+    if stacked:
+        pitch, columns, size, left, first = 224, 2, 22, card.pad, 50
+    elif mobile:
+        pitch, columns, size, left, first = 164, 2, 20, card.pad, 50
     elif card.tablet:
-        pitch, columns, size, left, first = 134, 3, 22, card.pad, 55
+        pitch, columns, size, left, first = 140, 3, 22, card.pad, 55
     else:
         pitch, columns, size, left, first = 102, 3, 24, 230, 20
-    step = (card.right - left + 14) / columns
+    gap = 0 if stacked else 10 if card.width == 324 else 14
+    step = (card.right - left + gap) / columns
+    spacing = 58 if stacked else 37 if mobile else 40 if card.tablet else 38
     for row, (heading, entries) in enumerate(groups.items()):
         top = row * pitch
         if row:
@@ -152,14 +157,20 @@ def stack(card, packs, groups):
         center = top + (28 if card.compact else pitch//2)
         box, icon = mark(packs, f"octicon:{CATEGORY_ICONS[heading]}-24", card.c["green"])
         card.add(f'<svg x="{card.pad}" y="{center-11}" width="22" height="22" {box}>{icon}</svg>')
-        card.text(card.pad + 31, center + 6, heading, 16 if card.compact else 17, weight=500)
+        card.text(card.pad + 31, center + 6, heading, 17, weight=500)
         if not card.compact:
             card.line(202, top + 20, 202, top + pitch - 20)
         for i, (label, name) in enumerate(entries):
             x = left + (i % columns) * step
-            y = top + first + (i // columns) * (36 if mobile else 38)
-            tool_mark(card, packs, label, name, x, y, size)
-            card.text(x + size + 10, y + size//2 + 5, label, 14 if mobile else 15)
+            y = top + first + (i // columns) * spacing
+            if stacked:
+                center = x + step/2
+                tool_mark(card, packs, label, name, center-size/2, y, size)
+                card.text(center, y+41, label, 15, anchor="middle")
+            else:
+                tool_mark(card, packs, label, name, x, y, size)
+                offset = 10
+                card.text(x + size + offset, y + size//2 + 5, label, 15)
     return card.svg("Languages, frameworks and developer tools", len(groups)*pitch, "panel")
 
 
@@ -189,10 +200,12 @@ def main():
     packs = load_icons(Path(sys.argv[1]))
     project_icons(packs)
     toolkit_buttons(packs)
-    variants("tech-stack", stack, packs, GROUPS, tablet=True)
+    responsive_variants("tech-stack", stack, packs, GROUPS)
     lookup = dict(entry for entries in GROUPS.values() for entry in entries)
     short = {title: [(label, lookup[label]) for label in labels] for title, labels in HIGHLIGHTS.items()}
-    variants("toolkit", stack, packs, short, tablet=True)
+    # Preserve the three original URLs for the former 24-tool summary.
+    legacy = (("-mobile", None, 360, 20), ("-tablet", None, 540, 22), ("", None, 800, 28))
+    responsive_variants("toolkit", stack, packs, short, layouts=legacy)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103.5" height="56" viewBox="0 0 103.5 56">
+  <title>More projects</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    path {stroke:#137333}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      path {stroke:#56d364}
+    }
+  </style>
+  <rect x="-10" y=".5" width="123.5" height="55" rx="9"/>
+  <rect x=".5" y="14" width="0.1" height="28"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(51.75 17) scale(.83) translate(-12 -12)" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/>
+  </g>
+  <text x="51.75" y="43" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">More</text>
+</svg>

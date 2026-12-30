@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Rebuild all README graphics and text from saved data, without network access."""
 from datetime import date, datetime, timedelta, timezone
-from html import escape
 import json
 import xml.etree.ElementTree as ET
 
 from profile_art import INTRO, engineering_map, hero, intro
 from profile_charts import calendar, languages, overview, trends
-from profile_theme import ASSETS, ROOT, variants
+from profile_theme import ASSETS, ROOT, responsive_picture, responsive_variants
 
 START = "<!-- metrics:start -->"
 END = "<!-- metrics:end -->"
@@ -135,20 +134,6 @@ def duration(count):
     return f"{count:,} day" if count == 1 else f"{count:,} days"
 
 
-def picture(name, alt):
-    return f"""<p>
-  <picture>
-    <source media="(max-width: 460px) and (prefers-color-scheme: dark)" srcset="./assets/{name}-mobile.svg">
-    <source media="(max-width: 460px) and (prefers-color-scheme: light)" srcset="./assets/{name}-mobile-light.svg">
-    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="./assets/{name}-tablet.svg">
-    <source media="(max-width: 960px) and (prefers-color-scheme: light)" srcset="./assets/{name}-tablet-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/{name}.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/{name}-light.svg">
-    <img width="100%" src="./assets/{name}-light.svg" alt="{escape(alt)}">
-  </picture>
-</p>"""
-
-
 def text_table(headers, rows):
     """Selectable text for readers who prefer the data without graphics."""
     def row(values):
@@ -167,7 +152,7 @@ def render_metrics(days, s, lang, trend):
     intro_alt = " ".join(f"{label}. {' '.join(lines)}" for label, lines, _ in INTRO)
     before, section = text.split("<!-- intro:start -->")
     _, after = section.split("<!-- intro:end -->")
-    text = before + "<!-- intro:start -->\n" + picture("intro", intro_alt) + "\n<!-- intro:end -->" + after
+    text = before + "<!-- intro:start -->\n" + responsive_picture("intro", intro_alt) + "\n<!-- intro:end -->" + after
 
     last_day = days[-1][0]
     updated = datetime.fromisoformat(s["fetched_at"]).astimezone(timezone(timedelta(hours=5, minutes=30)))
@@ -220,10 +205,10 @@ def render_metrics(days, s, lang, trend):
         ("Forks by others", f"{s['forks']:,}"),
         ("Watchers", f"{s['watchers']:,}"),
     ]
-    variants("github-calendar", calendar, days, s, recent, activity, tablet=True)
-    variants("github-trends", trends, trend, monthly, tablet=True)
-    variants("github-contributions", overview, metrics, profile, tablet=True)
-    variants("github-languages", languages, lang, tablet=True)
+    responsive_variants("github-calendar", calendar, days, s, recent, activity)
+    responsive_variants("github-trends", trends, trend, monthly)
+    responsive_variants("github-contributions", overview, metrics, profile)
+    responsive_variants("github-languages", languages, lang)
 
     period = date_range(days[0][0], days[-1][0])
     scope = (f"GitHub detected {lang['languages']} languages across {lang['repositories']} public repositories "
@@ -259,15 +244,15 @@ def render_metrics(days, s, lang, trend):
         return " · ".join(f"{label} {value}" for label, value in rows)
 
     sections = [
-        picture("github-calendar", f"Activity · {period}. " + describe(recent + summary + activity)),
-        picture("github-trends", "Monthly contributions and change from the previous month. "
+        responsive_picture("github-calendar", f"Activity · {period}. " + describe(recent + summary + activity)),
+        responsive_picture("github-trends", "Monthly contributions and change from the previous month. "
                 + ". ".join(f"{month}, {total} ({change})" for month, total, change in monthly)),
         '<a name="profile-totals"></a>',
-        picture("github-contributions", "Profile totals. " + describe(streaks + profile)),
+        responsive_picture("github-contributions", "Profile totals. " + describe(streaks + profile)),
         '<a name="languages-by-code-volume"></a>',
-        picture("github-languages", "Languages by code volume. " + scope + " "
+        responsive_picture("github-languages", "Languages by code volume. " + scope + " "
                 + ", ".join(f"{name} {value}" for name, value in shares)),
-        f'<p align="center"><sub>{stamp}</sub></p>',
+        f'<p align="center">{stamp}</p>',
     ]
     block = "\n\n".join([START, *sections, END])
     path.write_text(text.split(START)[0] + block + text.split(END)[1], encoding="utf-8")
@@ -281,9 +266,9 @@ def main():
     stats.update({name: snapshot[name] for name in
                   ("followers", "issues", "reviews", "commits", "commit_repos", "prs", "private", "fetched_at", "ytd")})
     trend = activity_trends(days)
-    variants("hero", hero, tablet=True)
-    variants("intro", intro, tablet=True)
-    variants("engineering-map", engineering_map)
+    responsive_variants("hero", hero)
+    responsive_variants("intro", intro)
+    responsive_variants("engineering-map", engineering_map)
     render_metrics(days, stats, lang, trend)
 
 

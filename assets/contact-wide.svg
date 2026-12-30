@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="100" viewBox="0 0 640 100">
+  <title>Testing AI agents or tracing failures in an open-source project? Let’s talk.</title>
+  <style>
+    .panel {fill:#effaf3;stroke:#abdab8}
+    text {fill:#1f2328}
+    .chat {stroke:#137333}
+    .button {fill:#137333}
+    .label {fill:#fff}
+    @media (prefers-color-scheme:dark) {
+      .panel {fill:#0e211b;stroke:#28583c}
+      text {fill:#f0f6fc}
+      .chat {stroke:#56d364}
+      .button {fill:#56d364}
+      .label {fill:#0d1117}
+    }
+  </style>
+  <rect class="panel" x=".5" y=".5" width="639" height="99" rx="10"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16">
+    <path class="chat" transform="translate(24 38)" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"
+          d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z M7 9h10 M7 13h6"/>
+    <text x="62" y="44">Testing AI agents or tracing</text>
+    <text x="62" y="68">failures in an open-source project?</text>
+    <g transform="translate(484 28)">
+      <rect class="button" width="132" height="44" rx="8"/>
+      <path class="label" fill-rule="evenodd" transform="translate(22 13)"
+            d="M2 2h14q2 0 2 2v10q0 2-2 2H2q-2 0-2-2V4q0-2 2-2Zm0 1.7 7 5.2 7-5.2Zm-.3 1.9v8.7h14.6V5.6L9 11Z"/>
+      <text class="label" x="49" y="27" font-size="15" font-weight="500">Let’s talk</text>
+    </g>
+  </g>
+</svg>

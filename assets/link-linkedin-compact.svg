@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103.5" height="56" viewBox="0 0 103.5 56">
+  <title>LinkedIn</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    path {stroke:#137333}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      path {stroke:#56d364}
+    }
+  </style>
+  <rect x="2" y=".5" width="98" height="55" rx="9"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <image x="42" y="8" width="18" height="18" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA3NmIyIiBkPSJNMTE2IDNIMTJhOC45MSA4LjkxIDAgMCAwLTkgOC44djEwNC40MmE4LjkxIDguOTEgMCAwIDAgOSA4Ljc4aDEwNGE4LjkzIDguOTMgMCAwIDAgOS04LjgxVjExLjc3QTguOTMgOC45MyAwIDAgMCAxMTYgMyIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yMS4wNiA0OC43M2gxOC4xMVYxMDdIMjEuMDZ6bTkuMDYtMjlhMTAuNSAxMC41IDAgMSAxLTEwLjUgMTAuNDlhMTAuNSAxMC41IDAgMCAxIDEwLjUtMTAuNDltMjAuNDEgMjloMTcuMzZ2OGguMjRjMi40Mi00LjU4IDguMzItOS40MSAxNy4xMy05LjQxQzEwMy42IDQ3LjI4IDEwNyA1OS4zNSAxMDcgNzV2MzJIODguODlWNzguNjVjMC02Ljc1LS4xMi0xNS40NC05LjQxLTE1LjQ0cy0xMC44NyA3LjM2LTEwLjg3IDE1VjEwN0g1MC41M3oiLz48L3N2Zz4K"/>
+  </g>
+  <text x="51" y="43" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">LinkedIn</text>
+</svg>

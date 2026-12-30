@@ -16,7 +16,7 @@
   <line x1="0" x2="320" y1=".5" y2=".5"/>
   <line x1=".5" x2=".5" y1="12" y2="34"/>
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path transform="translate(78.75 23) scale(.83) translate(-12 -12)" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+    <path transform="translate(83.9 23) scale(.83) translate(-12 -12)" d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
   </g>
-  <text x="95.75" y="28" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15">Engine documentation</text>
+  <text x="100.9" y="28" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">Engine documentation</text>
 </svg>

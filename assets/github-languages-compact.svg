@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="365" viewBox="0 0 414 365" role="img" aria-labelledby="title">
+<title id="title">Languages by code volume, 24 languages · 188 repositories · 14.3 MiB</title>
+<rect x=".5" y=".5" width="413" height="364" rx="10" fill="#151b23" stroke="#30363d"/>
+<path transform="translate(20 20) scale(0.916667)" d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18" stroke="#56d364" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="51" y="37" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">Languages by code volume</text>
+<text x="20" y="62" text-anchor="start" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">24 languages · 188 repositories · 14.3 MiB</text>
+<path d="M20 82 L394 82" stroke="#30363d"/>
+<clipPath id="bar"><rect x="20" y="104" width="374" height="14" rx="6"/></clipPath>
+<rect x="20.000" y="104" width="256.938" height="14" fill="#3178c6" clip-path="url(#bar)"/>
+<circle cx="25" cy="148" r="5" fill="#3178c6" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="38" y="153" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">TypeScript</text>
+<text x="198" y="153" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">68.7%</text>
+<rect x="276.938" y="104" width="35.156" height="14" fill="#f1e05a" clip-path="url(#bar)"/>
+<circle cx="221" cy="148" r="5" fill="#f1e05a" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="234" y="153" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">JavaScript</text>
+<text x="394" y="153" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">9.4%</text>
+<rect x="312.094" y="104" width="26.554" height="14" fill="#663399" clip-path="url(#bar)"/>
+<path d="M20 166.5 L198 166.5" stroke="#30363d"/>
+<circle cx="25" cy="185" r="5" fill="#663399" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="38" y="190" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">CSS</text>
+<text x="198" y="190" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">7.1%</text>
+<rect x="338.648" y="104" width="25.058" height="14" fill="#3572a5" clip-path="url(#bar)"/>
+<path d="M216 166.5 L394 166.5" stroke="#30363d"/>
+<circle cx="221" cy="185" r="5" fill="#3572a5" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="234" y="190" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Python</text>
+<text x="394" y="190" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">6.7%</text>
+<rect x="363.706" y="104" width="11.968" height="14" fill="#e34c26" clip-path="url(#bar)"/>
+<path d="M20 203.5 L198 203.5" stroke="#30363d"/>
+<circle cx="25" cy="222" r="5" fill="#e34c26" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="38" y="227" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">HTML</text>
+<text x="198" y="227" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">3.2%</text>
+<rect x="375.674" y="104" width="7.854" height="14" fill="#44a51c" clip-path="url(#bar)"/>
+<path d="M216 203.5 L394 203.5" stroke="#30363d"/>
+<circle cx="221" cy="222" r="5" fill="#44a51c" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="234" y="227" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">QML</text>
+<text x="394" y="227" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">2.1%</text>
+<rect x="383.528" y="104" width="4.114" height="14" fill="#00add8" clip-path="url(#bar)"/>
+<path d="M20 240.5 L198 240.5" stroke="#30363d"/>
+<circle cx="25" cy="259" r="5" fill="#00add8" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="38" y="264" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Go</text>
+<text x="198" y="264" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">1.1%</text>
+<rect x="387.642" y="104" width="1.870" height="14" fill="#f34b7d" clip-path="url(#bar)"/>
+<path d="M216 240.5 L394 240.5" stroke="#30363d"/>
+<circle cx="221" cy="259" r="5" fill="#f34b7d" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="234" y="264" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">C++</text>
+<text x="394" y="264" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">0.5%</text>
+<rect x="389.512" y="104" width="4.488" height="14" fill="#8b949e" clip-path="url(#bar)"/>
+<path d="M20 277.5 L198 277.5" stroke="#30363d"/>
+<circle cx="25" cy="296" r="5" fill="#8b949e" stroke="#f0f6fc" stroke-opacity=".2"/>
+<text x="38" y="301" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Other</text>
+<text x="198" y="301" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">1.2%</text>
+<path d="M20 320 L394 320" stroke="#30363d"/>
+<text x="20" y="347" text-anchor="start" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Public repositories only. Forks are excluded.</text>
+</svg>

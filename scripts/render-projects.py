@@ -3,7 +3,7 @@
 from base64 import b64encode
 from functools import lru_cache
 from html import escape
-from profile_theme import ASSETS, FONT, ROOT, THEMES
+from profile_theme import ASSETS, CARD_LAYOUTS, FONT, ROOT, THEMES
 
 # Keep descriptions and tool names independent of the layout.
 PROJECTS = [
@@ -156,21 +156,6 @@ def tech_mark(name, size):
     return f'<image width="{size}" height="{size}" href="{uri}"/>'
 
 
-SIZES = (("-mobile", "(max-width: 460px)"), ("-tablet", "(max-width: 960px)"), ("", None))
-
-# GitHub reserves 82 px around the README on phones, then adds the profile
-# sidebar at 768 px. Pick artwork for the available column, including that reset.
-# Suffix, picture media, canvas width, content inset.
-CARD_LAYOUTS = (
-    ("-small", "(max-width: 365px)", 264, 14),
-    ("-mobile", "(max-width: 451px)", 324, 16),
-    ("-compact", "(max-width: 550px), (min-width: 768px) and (max-width: 840px)", 414, 20),
-    ("-tablet", "(max-width: 668px), (min-width: 768px) and (max-width: 954px)", 524, 22),
-    ("-wide", "(max-width: 1144px)", 640, 24),
-    ("", None, 800, 28),
-)
-
-
 def tech_labels(stack, width, pad, top):
     """Fit the stack into one line, or two balanced rows on small screens."""
     names = stack.split(" · ")
@@ -321,16 +306,17 @@ def project_image(label, slug, tech, description, width, pad, mark=None):
     tiny = width < 300
     compact = width < 400
     featured = mark is not None
-    title_size = 17 if compact else 20 if featured else 18
+    title_size = 16 if compact else 17 if width == 414 else 20 if featured else 18
+    body_size = 14 if width < 500 else 15 if width < 800 else 16
     cy = 28 if compact else 34 if featured else 32
     title_x = pad if tiny else pad + (34 if compact else 38)
     title_y = cy + (36 if tiny else 6 if compact else 7)
     icon = mark(pad) if featured else more_logo(slug, pad)
-    first = title_y + (31 if compact else 32)
+    first = title_y + (27 if width < 500 else 32)
     lines = summary_lines(description, width, featured)
-    step = 22 if compact else 23
+    step = 20 if width < 500 else 22 if width < 800 else 23
     body = "\n".join(
-        f'    <text x="{pad}" y="{first+i*step}" font-size="16">{escape(line)}</text>'
+        f'    <text x="{pad}" y="{first+i*step}" font-size="{body_size}">{escape(line)}</text>'
         for i, line in enumerate(lines)
     )
     tools, bottom = tech_labels(tech, width, pad, first + (len(lines)-1)*step + (16 if compact else 19))
@@ -408,9 +394,9 @@ LABEL_EM = {
 def shortcut_image(item, variant, index, count, *, card_action=False):
     _, target, label, short, icon = item
     external = not target.startswith("#")
-    mobile = variant == "-mobile"
+    width = next(w for suffix, _, w, _ in CARD_LAYOUTS if suffix == variant)
+    mobile = width < 500
     if card_action:
-        width = next(w for suffix, _, w, _ in CARD_LAYOUTS if suffix == variant)
         h, gap = 46, 0
         caption = short if width < 524 else label
         if width < 300:
@@ -418,11 +404,11 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
                        "Try demo": "Demo", "Engine docs": "Docs", "Staff sign-in": "Sign in",
                        "Visit portfolio": "Portfolio"}.get(short, short)
     else:
-        width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
+        h, gap = (56, 6) if mobile else (46, 8) if variant else (46, 12)
         caption = short if mobile or (variant and external) or target == "#user-content-featured-projects" else label
     stacked = mobile and not card_action
-    w = width // count
-    font = 14 if variant and (not card_action or width < 400) else 15
+    w = width // count if width % count == 0 else width / count
+    font = 13 if mobile and not card_action else 14 if variant else 15
     if card_action:
         center = w / 2
         x = .5 if index == 0 else -12
@@ -446,8 +432,8 @@ def shortcut_image(item, variant, index, count, *, card_action=False):
         if index:
             background += f'\n  <rect x=".5" y="{h//4}" width="0.1" height="{h//2}"/>'
     ix = center if stacked else center - (LABEL_EM[caption]*font + 8) / 2
-    iy = 19 if stacked else h/2
-    tx, ty = (center, 48) if stacked else (ix + 17, h/2 + 5)
+    iy = 17 if stacked else h/2
+    tx, ty = (center, 43) if stacked else (ix + 17, h/2 + 5)
     if icon.endswith(".svg"):
         uri = logo_uri(icon, "tech-icons")
         symbol = f'<image x="{ix-9:g}" y="{iy-9:g}" width="18" height="18" href="{uri}"/>'
@@ -490,8 +476,7 @@ def shortcut_row(items, prefix="navigation/", *, project=""):
         path.parent.mkdir(exist_ok=True)
         base = f"./assets/{prefix}{slug}"
         sources = []
-        sizes = [(s, m) for s, m, _, _ in CARD_LAYOUTS] if card_action else SIZES
-        for suffix, media in sizes:
+        for suffix, media, _, _ in CARD_LAYOUTS:
             svg = shortcut_image(item, suffix, index, len(items), card_action=card_action)
             path.with_name(f"{path.name}{suffix}.svg").write_text(svg, encoding="utf-8")
             if media:
@@ -506,14 +491,16 @@ def shortcut_row(items, prefix="navigation/", *, project=""):
     return '<p align="center">\n  ' + "".join(links) + '\n</p>'
 
 
-def contact_panel(variant):
+def contact_panel(w, pad):
     """One email link with a full-width touch target on phones."""
-    mobile = variant == "-mobile"
-    w, h, pad = {"": (800, 88, 28), "-tablet": (550, 100, 22), "-mobile": (360, 146, 20)}[variant]
-    cy = 46 if mobile else h // 2
+    mobile = w < 500
+    h = {264: 172, 324: 146, 414: 150, 524: 100, 640: 100, 800: 88}[w]
+    cy = (58 if w == 264 else 46) if mobile else h // 2
     lines = ["Testing AI agents or tracing", "failures in an open-source project?"]
     question = " ".join(lines)
-    if not variant:
+    if w == 264:
+        lines = ["Testing AI agents or", "tracing failures in an", "open-source project?"]
+    elif w == 800:
         lines = [question]
     prompt = "\n".join(
         f'    <text x="{pad+38}" y="{cy+6+(2*i-len(lines)+1)*12}">{line}</text>'
@@ -538,7 +525,7 @@ def contact_panel(variant):
     }}
   </style>
   <rect class="panel" x=".5" y=".5" width="{w-1}" height="{h-1}" rx="10"/>
-  <g font-family="{FONT}" font-size="16">
+  <g font-family="{FONT}" font-size="{14 if mobile else 16}">
     <path class="chat" transform="translate({pad} {cy-12})" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"
           d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z M7 9h10 M7 13h6"/>
 {prompt}
@@ -583,8 +570,8 @@ def section_heading(label):
 
 
 def main():
-    for suffix, _ in SIZES:
-        (ASSETS / f"contact{suffix}.svg").write_text(contact_panel(suffix), encoding="utf-8")
+    for suffix, _, width, pad in CARD_LAYOUTS:
+        (ASSETS / f"contact{suffix}.svg").write_text(contact_panel(width, pad), encoding="utf-8")
 
     (ASSETS / "projects").mkdir(exist_ok=True)
     featured = [project_card(*project) for project in FEATURED]
