@@ -336,7 +336,9 @@ def project_image(label, slug, description, stack, variant, column):
     tools, bottom = tech_labels(" · ".join(stack), pad, 72 if small else 53, 1 if small else 2,
                                 compact=bool(variant), narrow=tablet, cell=cell)
     top = bottom + (24 if variant else 28)
-    h = top + (len(lines)-1)*step + (18 if small else 22) + gutter*2
+    card_height = top + (len(lines)-1)*step + (18 if small else 22)
+    # Keep each action closer to its card than to the next pair.
+    h = card_height + (5 if slug in PROJECT_ACTIONS else 0)
     body = "\n".join(
         f'    <text x="{pad}" y="{top+i*step}" font-size="{14 if small else 15 if tablet else 16}">{escape(line)}</text>'
         for i, line in enumerate(lines)
@@ -345,7 +347,7 @@ def project_image(label, slug, description, stack, variant, column):
   <title>{escape(label)}</title>
   <desc>{escape(" ".join(description))} {escape(" · ".join(stack))}</desc>
 {project_style()}  <g transform="translate({column*gutter} 0)">
-  <rect x=".5" y=".5" width="{w-1}" height="{h-2*gutter-1}" rx="9"/>
+  <rect x=".5" y=".5" width="{w-1}" height="{card_height-1}" rx="9"/>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
     {tile}<image x="{cx-size//2}" y="{cy-size//2}" width="{size}" height="{size}" href="{uri}"/>
     <path class="arrow" transform="translate({arrow} {cy})" d="M-5 5L5-5 M-4-5h9v9"/>
@@ -379,31 +381,49 @@ SECTIONS = [
     ("activity", "#github-activity", "Activity", "Activity",
      "M2 12h5l3-9 4 18 3-9h5"),
 ]
-DEMOS = [
-    ("shortener", "https://py-url-shortener-monolith.vercel.app/", "Try URL Shortener", "Shortener",
-     "M10 7l2.5-2.5a5 5 0 0 1 7 7L17 14 M14 17l-2.5 2.5a5 5 0 0 1-7-7L7 10 M8.5 15.5l7-7"),
-    ("lead-forge", "https://lead-forge-web-theta.vercel.app/login", "Lead Forge demo", "Lead Forge",
-     "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M10 8l6 4-6 4Z"),
-    ("portfolio", "https://charan-cvs.dev/", "Visit my portfolio", "Portfolio", GLOBE),
-]
+PLAY = "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0Z M10 8l6 4-6 4Z"
+# Card bodies link to source. Pair each web action with its own card, even if
+# the project list is reordered. The engine has docs and no public UI.
+PROJECT_ACTIONS = {
+    "py-url-shortener-monolith": ("shortener", "https://url-shortener.charan-cvs.dev/",
+        "Try URL Shortener", "Shorten a URL", "M10 7l2.5-2.5a5 5 0 0 1 7 7L17 14 M14 17l-2.5 2.5a5 5 0 0 1-7-7L7 10 M8.5 15.5l7-7"),
+    "ai-trading-monolith": ("ai-trader", "https://ai-trader.charan-cvs.dev/",
+        "AI Trader demo", "Trader demo", PLAY),
+    "lead-forge-web": ("lead-forge", "https://lead-forge.charan-cvs.dev/login",
+        "Lead Forge demo", "Try demo", PLAY),
+    "lead-forge-engine": ("engine-docs", "https://github.com/CVSCharan/lead-forge-engine/blob/main/docs/context-retrieval.md",
+        "Engine documentation", "Engine docs", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"),
+    "swamyshotfoods-pwa": ("swamys", "https://swamyshotfoods-pwa.vercel.app/",
+        "Staff sign-in", "Staff sign-in", "M7 10V7a5 5 0 0 1 10 0v3 M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z M12 14v3"),
+    "portfolio-v5": ("portfolio", "https://www.charan-cvs.dev/",
+        "Visit portfolio", "Visit portfolio", GLOBE),
+}
 
 
-def shortcut_image(item, variant, index, count):
+def shortcut_image(item, variant, index, count, *, card_action=False):
     _, target, label, short, icon = item
     external = not target.startswith("#")
     mobile = variant == "-mobile"
-    width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
+    if card_action:
+        # Single-line actions follow the same insets as their project cards.
+        width, h, gap, pad = {
+            "-mobile": (360, 44, 6, 14), "-tablet": (550, 42, 8, 17), "": (800, 42, 12, 22)
+        }[variant]
+        caption = short if mobile else label
+    else:
+        width, h, gap = {"-mobile": (360, 62, 6), "-tablet": (552, 46, 8), "": (804, 46, 12)}[variant]
+        pad = 12 if variant else 19
+        caption = short if mobile or (variant and external) or target == "#featured-projects" else label
+    stacked = mobile and not card_action
     w = width // count
     font = 14 if variant else 15
-    caption = short if mobile or (variant and external) or target == "#featured-projects" else label
     if external:
         # Split the gutters between adjacent buttons to keep both outside edges flush.
         x = index * gap / count
         right = x + w - gap * (count-1) / count
         center = (x + right) / 2
-        pad = 12 if variant else 19
         background = f'<rect x="{x+.5:g}" y=".5" width="{right-x-1:g}" height="{h-1}" rx="9"/>'
-        ix = center if mobile else x + pad + 9
+        ix = center if stacked else x + pad + 9
     else:
         # Clip the inner rounded ends to make a continuous bar of separate links.
         center = w / 2
@@ -414,9 +434,9 @@ def shortcut_image(item, variant, index, count):
             background += f'\n  <rect x=".5" y="{h//4}" width="0.1" height="{h//2}"/>'
         # Approximate label widths in em for centering each icon and label together.
         em = {"Featured": 4.1, "More projects": 6.3, "Tools": 2.35, "Activity": 3.25}
-        ix = center if mobile else center - (em[caption]*font + 8) / 2
-    iy = 19 if mobile else h/2
-    tx, ty = (center, 48) if mobile else (ix + 17, h/2 + 5)
+        ix = center if stacked else center - (em[caption]*font + 8) / 2
+    iy = 19 if stacked else h/2
+    tx, ty = (center, 48) if stacked else (ix + 17, h/2 + 5)
     if icon.endswith(".svg"):
         uri = logo_uri(icon, "tech-icons")
         symbol = f'<image x="{ix-9:g}" y="{iy-9:g}" width="18" height="18" href="{uri}"/>'
@@ -425,8 +445,8 @@ def shortcut_image(item, variant, index, count):
     arrow = ""
     if external:
         path = "M-5 5L5-5 M-4-5h9v9"
-        ax, ay = (right - 13, 14) if mobile else (right - pad - 5, h/2)
-        arrow = f'\n    <path class="arrow" transform="translate({ax} {ay}) scale({.8 if mobile else 1})" d="{path}"/>'
+        ax, ay = (right - 13, 14) if stacked else (right - pad - 5, h/2)
+        arrow = f'\n    <path class="arrow" transform="translate({ax} {ay}) scale({.8 if stacked else 1})" d="{path}"/>'
     light, dark = THEMES["light"], THEMES["dark"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <title>{escape(label)}</title>
@@ -442,12 +462,12 @@ def shortcut_image(item, variant, index, count):
   <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     {symbol}{arrow}
   </g>
-  <text x="{tx:g}" y="{ty:g}" text-anchor="{'middle' if mobile else 'start'}" font-family="{FONT}" font-size="{font}">{escape(caption)}</text>
+  <text x="{tx:g}" y="{ty:g}" text-anchor="{'middle' if stacked else 'start'}" font-family="{FONT}" font-size="{font}">{escape(caption)}</text>
 </svg>
 """
 
 
-def shortcut_row(items, prefix="navigation/"):
+def shortcut_row(items, prefix="navigation/", *, card_action=False):
     links = []
     for index, item in enumerate(items):
         slug, target, label, _, _ = item
@@ -456,13 +476,15 @@ def shortcut_row(items, prefix="navigation/"):
         base = f"./assets/{prefix}{slug}"
         sources = []
         for suffix, media in SIZES:
-            svg = shortcut_image(item, suffix, index, len(items))
+            svg = shortcut_image(item, suffix, index, len(items), card_action=card_action)
             path.with_name(f"{path.name}{suffix}.svg").write_text(svg, encoding="utf-8")
             if media:
                 sources.append(f'<source media="{media}" srcset="{base}{suffix}.svg">')
         links.append(f'<a href="{target}"><picture>{"".join(sources)}'
                      f'<img width="{100/len(items):.3g}%" src="{base}.svg" alt="{escape(label)}"></picture></a>')
     # Whitespace between anchors would add extra width and wrap the final link.
+    if card_action:
+        return "".join(links)
     return '<p align="center">\n  ' + "".join(links) + '\n</p>'
 
 
@@ -506,10 +528,18 @@ def main():
     before, region = text.split(start)
     _, after = region.split(end)
     # Do not introduce whitespace between two 50% images on the same row.
-    pairs = ["  " + "".join(links[i:i+2]) for i in range(0, len(links), 2)]
-    grid = "\n".join(['<p align="center">', *pairs, "</p>"])
+    groups = []
+    for i in range(0, len(links), 2):
+        pair = "".join(links[i:i+2])
+        actions = [PROJECT_ACTIONS.get(project[1]) for project in PROJECTS[i:i+2]]
+        if any(actions):
+            if not all(actions):
+                raise ValueError("Both columns in an action row need a destination")
+            pair += "<br>\n  " + shortcut_row(actions, card_action=True)
+        groups.append('<p align="center">\n  ' + pair + "\n</p>")
+    grid = "\n\n".join(groups)
     block = "\n\n".join([start, shortcut_row(SECTIONS), "## Featured projects", *featured,
-                          "### More projects", shortcut_row(DEMOS), grid, end])
+                          "### More projects", grid, end])
     path.write_text(before + block + after, encoding="utf-8")
 
 

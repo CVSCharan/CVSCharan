@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="42" viewBox="0 0 400 42">
+  <title>Staff sign-in</title>
+  <style>
+    rect {fill:#f6f8fa;stroke:#d1d9e0} text {fill:#1f2328}
+    path {stroke:#137333} .arrow {stroke:#59636e}
+    @media (prefers-color-scheme:dark) {
+      rect {fill:#151b23;stroke:#30363d} text {fill:#f0f6fc}
+      path {stroke:#56d364} .arrow {stroke:#a4aeb9}
+    }
+  </style>
+  <rect x="0.5" y=".5" width="393" height="41" rx="9"/>
+  <g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(31 21) scale(.83) translate(-12 -12)" d="M7 10V7a5 5 0 0 1 10 0v3 M5 10h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z M12 14v3"/>
+    <path class="arrow" transform="translate(367.0 21.0) scale(1)" d="M-5 5L5-5 M-4-5h9v9"/>
+  </g>
+  <text x="48" y="26" text-anchor="start" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15">Staff sign-in</text>
+</svg>

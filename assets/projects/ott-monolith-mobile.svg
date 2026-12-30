@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="296" viewBox="0 0 180 296">
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="290" viewBox="0 0 180 290">
   <title>StreamForge</title>
   <desc>Adjusts video quality to network speed and saves a watchlist for each profile. Next.js · hls.js · PostgreSQL · Redis</desc>
   <style>
