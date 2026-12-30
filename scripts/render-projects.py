@@ -200,11 +200,15 @@ STATUS = {
     "OpsCopilot": "v0.1.0",
     "Activity Tracker": "Prototype",
     "URL Shortener": "Live",
-    "Portfolio V5": "Live",
+    "AI Trader": "Paper trading",
     "Lead Forge Web": "Demo",
+    "Lead Forge Engine": "Live",
     "SignalScout": "v0.1.0",
     "DevPulse": "v0.1.0",
     "SpecForge": "v0.1.0",
+    "StreamForge": "MVP",
+    "Swamy’s Hot Foods": "Live",
+    "Portfolio V5": "Live",
 }
 
 
@@ -215,6 +219,10 @@ STATUS_STYLES = {
              '<circle cx="8" cy="8" r="3.5" fill="currentColor" stroke="none"/>'),
     "Demo": ("#0550ae", "#79c0ff", 37,
              '<circle cx="8" cy="8" r="6.5"/><path d="M6.5 5.25 11 8l-4.5 2.75Z" fill="currentColor" stroke="none"/>'),
+    "Paper trading": ("#0550ae", "#79c0ff", 82,
+                      '<path d="M2 2v12h12M4.5 10l3-4 2.5 2.5L14 3"/>'),
+    "MVP": ("#09675c", "#56d4bc", 29,
+            '<path d="M8 1 14 4.5v7L8 15l-6-3.5v-7Z M2 4.5 8 8l6-3.5 M8 8v7"/>'),
     "Local": (THEMES["light"]["muted"], THEMES["dark"]["muted"], 32,
               '<path d="M1.5 2.5h13v9h-13Z M8 11.5V14 M5 14h6"/>'),
     "Prototype": ("#874d00", "#e3b341", 61,
@@ -224,7 +232,7 @@ STATUS_STYLES = {
 }
 
 
-def status_badge(label, right, center, compact=False):
+def status_badge(label, right, center, compact=False, mobile=False):
     """Align the badge with the link arrow, independently of title length."""
     status = STATUS.get(label)
     if not status:
@@ -233,6 +241,8 @@ def status_badge(label, right, center, compact=False):
     light, dark, text_width, icon = STATUS_STYLES["Version" if version else status]
     if version:
         text_width = sum(4 if ch == "." else 8 for ch in status)
+    if mobile and status == "Paper trading":
+        status, text_width = "Paper", 35
     font, height, pad = (12, 24, 6) if compact else (13, 26, 8)
     tx = pad + 16 + 4
     width = tx + round(text_width * font / 13) + pad
@@ -310,11 +320,17 @@ def project_image(label, slug, description, stack, variant, column):
         # Compensate for the app PNG's transparent margins.
         size += 4
     tx, ty = (14, 58) if small else (60, 36)
+    title_size = 15 if variant else 17
+    tracking = ""
     arrow = w - (22 if small else 30)
     pad, step = (14, 18) if small else (22, 22)
     lines = description if small else (" ".join(description[:2]), " ".join(description[2:]))
     if tablet:
         tx, ty, arrow = 50, 34, w-22
+        # The longest names share a single line with the badge on tablets.
+        if len(label) > 16:
+            title_size = 14
+            tracking = ' letter-spacing="-.38"'
         pad, step = 17, 20
         lines = balanced_lines(" ".join(description))
     tools, bottom = tech_labels(" · ".join(stack), pad, 72 if small else 53, 1 if small else 2,
@@ -335,8 +351,8 @@ def project_image(label, slug, description, stack, variant, column):
     <path class="arrow" transform="translate({arrow} {cy})" d="M-5 5L5-5 M-4-5h9v9"/>
   </g>
   <g font-family="{FONT}">
-    <text x="{tx}" y="{ty}" font-size="{15 if variant else 17}" font-weight="500">{escape(label)}</text>
-{status_badge(label, arrow-(12 if tablet else 17), cy, compact=bool(variant))}
+    <text x="{tx}" y="{ty}" font-size="{title_size}" font-weight="500"{tracking}>{escape(label)}</text>
+{status_badge(label, arrow-(12 if tablet else 17), cy, compact=bool(variant), mobile=small)}
 {tools}
 {body}
   </g>
