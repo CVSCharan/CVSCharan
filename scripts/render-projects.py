@@ -208,11 +208,46 @@ STATUS = {
 }
 
 
-def status_text(label, x, y, font=13):
-    if label not in STATUS:
+# Icon paths use a 16 px grid. Label widths are measured at the desktop font size.
+STATUS_STYLES = {
+    "Live": ("#116329", "#56d364", 25,
+             '<circle cx="8" cy="8" r="6" fill="currentColor" fill-opacity=".16" stroke="none"/>'
+             '<circle cx="8" cy="8" r="3.5" fill="currentColor" stroke="none"/>'),
+    "Demo": ("#0550ae", "#79c0ff", 37,
+             '<circle cx="8" cy="8" r="6.5"/><path d="M6.5 5.25 11 8l-4.5 2.75Z" fill="currentColor" stroke="none"/>'),
+    "Local": (THEMES["light"]["muted"], THEMES["dark"]["muted"], 32,
+              '<path d="M1.5 2.5h13v9h-13Z M8 11.5V14 M5 14h6"/>'),
+    "Prototype": ("#874d00", "#e3b341", 61,
+                  '<path d="M5 1.5h6 M6.5 1.5v5l-4 6a1.3 1.3 0 0 0 1 2h9a1.3 1.3 0 0 0 1-2l-4-6v-5 M5 9h6"/>'),
+    "Version": ("#6639ba", "#d2a8ff", 0,
+                '<path d="M2 2h6l6.5 6.5-6 6L2 8Z"/><circle cx="5.3" cy="5.3" r=".8"/>'),
+}
+
+
+def status_badge(label, right, center, compact=False):
+    """Align the badge with the link arrow, independently of title length."""
+    status = STATUS.get(label)
+    if not status:
         return ""
-    return (f'    <text class="tech" x="{x}" y="{y}" font-size="{font}" '
-            f'text-anchor="end">{STATUS[label]}</text>')
+    version = status.startswith("v")
+    light, dark, text_width, icon = STATUS_STYLES["Version" if version else status]
+    if version:
+        text_width = sum(4 if ch == "." else 8 for ch in status)
+    font, height, pad = (12, 24, 6) if compact else (13, 26, 8)
+    tx = pad + 16 + 4
+    width = tx + round(text_width * font / 13) + pad
+    return f"""    <g class="status" transform="translate({right-width} {center-height//2})">
+      <style>
+        .status {{color:{light}}}
+        .status rect {{fill:currentColor;fill-opacity:.065;stroke:currentColor;stroke-opacity:.24}}
+        .status text {{fill:currentColor}}
+        @media (prefers-color-scheme:dark) {{.status {{color:{dark}}}}}
+      </style>
+      <rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="7"/>
+      <g transform="translate({pad} {height//2-8})" fill="none" stroke="currentColor"
+         stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{icon}</g>
+      <text x="{tx}" y="{height//2+4.5:g}" font-size="{font}">{escape(status)}</text>
+    </g>"""
 
 
 def balanced_lines(text):
@@ -247,7 +282,7 @@ def featured_image(label, tech, description, mark, variant):
   </g>
   <g font-family="{FONT}">
     <text x="{pad+36}" y="40" font-size="{18 if small else 20}" font-weight="500">{escape(label)}</text>
-{status_text(label, w-pad-30, 38)}
+{status_badge(label, w-pad-24, 33, compact=small)}
 {tools}
 {body}
   </g>
@@ -301,7 +336,7 @@ def project_image(label, slug, description, stack, variant, column):
   </g>
   <g font-family="{FONT}">
     <text x="{tx}" y="{ty}" font-size="{15 if variant else 17}" font-weight="500">{escape(label)}</text>
-{status_text(label, arrow-19, cy+5, 12 if tablet else 13)}
+{status_badge(label, arrow-(12 if tablet else 17), cy, compact=bool(variant))}
 {tools}
 {body}
   </g>

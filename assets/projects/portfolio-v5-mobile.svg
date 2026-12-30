@@ -17,7 +17,18 @@
   </g>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
     <text x="14" y="58" font-size="15" font-weight="500">Portfolio V5</text>
-    <text class="tech" x="136" y="29" font-size="13" text-anchor="end">Live</text>
+    <g class="status" transform="translate(83 12)">
+      <style>
+        .status {color:#116329}
+        .status rect {fill:currentColor;fill-opacity:.065;stroke:currentColor;stroke-opacity:.24}
+        .status text {fill:currentColor}
+        @media (prefers-color-scheme:dark) {.status {color:#56d364}}
+      </style>
+      <rect x=".5" y=".5" width="54" height="23" rx="7"/>
+      <g transform="translate(6 4)" fill="none" stroke="currentColor"
+         stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6" fill="currentColor" fill-opacity=".16" stroke="none"/><circle cx="8" cy="8" r="3.5" fill="currentColor" stroke="none"/></g>
+      <text x="26" y="16.5" font-size="12">Live</text>
+    </g>
     <g transform="translate(14 72)">
       <rect class="chip" x=".5" y=".5" width="115" height="25" rx="7"/>
       <g transform="translate(9 5.5)"><image width="15" height="15" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48c3R5bGU+QG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKSB7Y2lyY2xlIHtzdHJva2U6d2hpdGU7c3Ryb2tlLXdpZHRoOjEwfX08L3N0eWxlPjxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjY0Ii8+PHBhdGggZmlsbD0idXJsKCNTVkd0OGhpa2VGYikiIGQ9Ik0xMDYuMzE3IDExMi4wMTRMNDkuMTY3IDM4LjRIMzguNHY1MS4xNzloOC42MTR2LTQwLjI0bDUyLjU0IDY3Ljg4NGE2NCA2NCAwIDAgMCA2Ljc2My01LjIwOSIvPjxwYXRoIGZpbGw9InVybCgjU1ZHZmZnWnpjREspIiBkPSJNODEuNzc4IDM4LjRoOC41MzN2NTEuMmgtOC41MzN6Ii8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJTVkd0OGhpa2VGYiIgeDE9IjEwOSIgeDI9IjE0NC41IiB5MT0iMTE2LjUiIHkyPSIxNjAuNSIgZ3JhZGllbnRUcmFuc2Zvcm09InNjYWxlKC43MTExMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHZmZnWnpjREsiIHgxPSIxMjEiIHgyPSIxMjAuNzk5IiB5MT0iNTQiIHkyPSIxMDYuODc1IiBncmFkaWVudFRyYW5zZm9ybT0ic2NhbGUoLjcxMTExKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPgo="/></g>

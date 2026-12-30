@@ -19,7 +19,18 @@ and saves your tasks locally in JSON. C++17 · Qt 6 · QML · Qt Quick · CMake<
   </g>
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
     <text x="56" y="40" font-size="18" font-weight="500">Activity Tracker</text>
-    <text class="tech" x="310" y="38" font-size="13" text-anchor="end">Prototype</text>
+    <g class="status" transform="translate(228 21)">
+      <style>
+        .status {color:#874d00}
+        .status rect {fill:currentColor;fill-opacity:.065;stroke:currentColor;stroke-opacity:.24}
+        .status text {fill:currentColor}
+        @media (prefers-color-scheme:dark) {.status {color:#e3b341}}
+      </style>
+      <rect x=".5" y=".5" width="87" height="23" rx="7"/>
+      <g transform="translate(6 4)" fill="none" stroke="currentColor"
+         stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1.5h6 M6.5 1.5v5l-4 6a1.3 1.3 0 0 0 1 2h9a1.3 1.3 0 0 0 1-2l-4-6v-5 M5 9h6"/></g>
+      <text x="26" y="16.5" font-size="12">Prototype</text>
+    </g>
     <g transform="translate(20 58)">
       <rect class="chip" x=".5" y=".5" width="77" height="25" rx="7"/>
       <g transform="translate(9 5.5)"><image width="15" height="15" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA1OTljIiBkPSJNMTE4Ljc2NiA5NS44MmMuODktMS41NDMgMS40NDEtMy4yOCAxLjQ0MS00Ljg0M1YzNi43OGMwLTEuNTU4LS41NS0zLjI5Ny0xLjQ0MS00Ljg0bC01NS4zMiAzMS45NFptMCAwIi8+PHBhdGggZmlsbD0iIzAwNDQ4MiIgZD0ibTY4LjM2IDEyNi41ODZsNDYuOTMzLTI3LjA5NGMxLjM1Mi0uNzgxIDIuNTgyLTIuMTI5IDMuNDczLTMuNjcybC01NS4zMi0zMS45NEw4LjEyIDk1LjgyYy44OSAxLjU0MyAyLjEyMSAyLjg5IDMuNDczIDMuNjcybDQ2LjkzMyAyNy4wOTRjMi43MDMgMS41NjIgNy4xMyAxLjU2MiA5LjgzMiAwWm0wIDAiLz48cGF0aCBmaWxsPSIjNjU5YWQyIiBkPSJNMTE4Ljc2NiAzMS45NDFjLS44OTEtMS41NDYtMi4xMjEtMi44OTQtMy40NzMtMy42NzFMNjguMzU5IDEuMTcyYy0yLjcwMy0xLjU2My03LjEyOS0xLjU2My05LjgzMiAwTDExLjU5NCAyOC4yN0M4Ljg5IDI5LjgyOCA2LjY4IDMzLjY2IDYuNjggMzYuNzh2NTQuMTk2YzAgMS41NjIuNTUgMy4zIDEuNDQxIDQuODQzTDYzLjQ0NSA2My44OFptMCAwIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYzLjQ0NSAyNi4wMzVjLTIwLjg2NyAwLTM3Ljg0MyAxNi45NzctMzcuODQzIDM3Ljg0NHMxNi45NzYgMzcuODQ0IDM3Ljg0MyAzNy44NDRjMTMuNDY1IDAgMjYuMDI0LTcuMjQ3IDMyLjc3LTE4LjkxTDc5Ljg0IDczLjMzNWMtMy4zOCA1Ljg0LTkuNjYgOS40NjUtMTYuMzk1IDkuNDY1Yy0xMC40MzMgMC0xOC45MjItOC40ODgtMTguOTIyLTE4LjkyMnM4LjQ5LTE4LjkyMiAxOC45MjItMTguOTIyYzYuNzMgMCAxMy4wMTcgMy42MjkgMTYuMzkgOS40NjVsMTYuMzgtOS40NzdjLTYuNzUtMTEuNjY0LTE5LjMwNS0xOC45MS0zMi43Ny0xOC45MXpNOTIuODggNTcuNTd2NC4yMDdoLTQuMjA3djQuMjAzaDQuMjA3djQuMjA3aDQuMjAzVjY1Ljk4aDQuMjAzdi00LjIwM2gtNC4yMDNWNTcuNTd6bTE1Ljc2NiAwdjQuMjA3aC00LjIwNHY0LjIwM2g0LjIwNHY0LjIwN2g0LjIwN1Y2NS45OGg0LjIwM3YtNC4yMDNoLTQuMjAzVjU3LjU3eiIvPjwvc3ZnPgo="/></g>
