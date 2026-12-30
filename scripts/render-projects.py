@@ -164,6 +164,7 @@ def tech_labels(stack, width, pad, top):
     if width < 300:
         inset, size = 5, 14
     gap = 6 if width < 400 else 8
+    icon_gap = 5
     available = width - 2*pad
     parts = []
     featured = len(names) == 5
@@ -171,7 +172,7 @@ def tech_labels(stack, width, pad, top):
     # Aligned columns keep short labels such as Qt 6 from shifting the next tag.
     stacks = [r[2] for r in FEATURED] if featured else [r[3] for r in PROJECTS]
     columns = list(zip(*(s.split(" · ") for s in stacks), strict=True))
-    cells = [2*inset + size + 5 + round(max(TECH_ICONS[n][1] for n in col)*font/14)
+    cells = [2*inset + size + icon_gap + round(max(TECH_ICONS[n][1] for n in col)*font/14)
              for col in columns]
     if sum(cells) + gap*(len(names)-1) <= available:
         rows = [len(names)]
@@ -188,11 +189,17 @@ def tech_labels(stack, width, pad, top):
             name, cell = names[i], cells[i]
             if left + cell > width - pad:
                 raise ValueError(f"{name} exceeds the {width}px card inset")
+            # Center this pair inside its column without moving the row or badge.
+            label_width = TECH_ICONS[name][1] * font / 14
+            icon_x = (cell - size - icon_gap - label_width) / 2
+            # Anchor the label at its midpoint to absorb font differences on both sides.
+            label_x = (cell + size + icon_gap) / 2
             parts.append(
                 f'    <g transform="translate({left} {y})">\n'
                 f'      <rect class="chip" x=".5" y=".5" width="{cell-1}" height="{height-1}" rx="7"/>\n'
-                f'      <g transform="translate({inset} {(height-size)/2:g})">{tech_mark(name, size)}</g>\n'
-                f'      <text class="tech" x="{inset+size+5}" y="{height//2+5}" font-size="{font}">{escape(name)}</text>\n'
+                f'      <g transform="translate({icon_x:g} {(height-size)/2:g})">{tech_mark(name, size)}</g>\n'
+                f'      <text class="tech" x="{label_x:g}" y="{height//2+5}" text-anchor="middle" '
+                f'font-size="{font}">{escape(name)}</text>\n'
                 '    </g>'
             )
             i += 1
