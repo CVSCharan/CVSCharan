@@ -8,20 +8,20 @@ By code volume · 14.5 MiB</title>
 <text x="14" y="83" text-anchor="start" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">By code volume · 14.5 MiB</text>
 <path d="M14 103 L250 103" stroke="#30363d"/>
 <clipPath id="bar"><rect x="14" y="125" width="236" height="14" rx="6"/></clipPath>
-<rect x="14.000" y="125" width="160.716" height="14" fill="#3178c6" clip-path="url(#bar)"/>
+<rect x="14.000" y="125" width="160.952" height="14" fill="#3178c6" clip-path="url(#bar)"/>
 <circle cx="19" cy="169" r="5" fill="#3178c6" stroke="#f0f6fc" stroke-opacity=".2"/>
 <text x="32" y="174" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">TypeScript</text>
-<text x="250" y="174" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">68.1%</text>
-<rect x="174.716" y="125" width="21.948" height="14" fill="#f1e05a" clip-path="url(#bar)"/>
+<text x="250" y="174" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">68.2%</text>
+<rect x="174.952" y="125" width="21.948" height="14" fill="#f1e05a" clip-path="url(#bar)"/>
 <path d="M14 187.5 L250 187.5" stroke="#30363d"/>
 <circle cx="19" cy="206" r="5" fill="#f1e05a" stroke="#f0f6fc" stroke-opacity=".2"/>
 <text x="32" y="211" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">JavaScript</text>
 <text x="250" y="211" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">9.3%</text>
-<rect x="196.664" y="125" width="17.700" height="14" fill="#3572a5" clip-path="url(#bar)"/>
+<rect x="196.900" y="125" width="17.464" height="14" fill="#3572a5" clip-path="url(#bar)"/>
 <path d="M14 224.5 L250 224.5" stroke="#30363d"/>
 <circle cx="19" cy="243" r="5" fill="#3572a5" stroke="#f0f6fc" stroke-opacity=".2"/>
 <text x="32" y="248" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Python</text>
-<text x="250" y="248" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">7.5%</text>
+<text x="250" y="248" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">7.4%</text>
 <rect x="214.364" y="125" width="16.520" height="14" fill="#663399" clip-path="url(#bar)"/>
 <path d="M14 261.5 L250 261.5" stroke="#30363d"/>
 <circle cx="19" cy="280" r="5" fill="#663399" stroke="#f0f6fc" stroke-opacity=".2"/>
