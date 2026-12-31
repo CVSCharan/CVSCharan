@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="524" height="299" viewBox="0 0 524 299" role="img" aria-labelledby="title">
-<title id="title">Languages by code volume, 24 languages · 188 repositories · 14.5 MiB</title>
+<title id="title">Languages by code volume, 25 languages · 189 repositories · 14.5 MiB</title>
 <rect x=".5" y=".5" width="523" height="298" rx="10" fill="#151b23" stroke="#30363d"/>
 <path transform="translate(22 20) scale(0.916667)" d="M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18" stroke="#56d364" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="53" y="37" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="500" font-variant-numeric="tabular-nums">Languages by code volume</text>
-<text x="22" y="62" text-anchor="start" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">24 languages · 188 repositories · 14.5 MiB</text>
+<text x="22" y="62" text-anchor="start" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">25 languages · 189 repositories · 14.5 MiB</text>
 <path d="M22 82 L502 82" stroke="#30363d"/>
 <clipPath id="bar"><rect x="22" y="104" width="480" height="14" rx="6"/></clipPath>
 <rect x="22.000" y="104" width="326.880" height="14" fill="#3178c6" clip-path="url(#bar)"/>
