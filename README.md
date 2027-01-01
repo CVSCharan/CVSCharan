@@ -170,7 +170,7 @@
     <source media="(max-width: 1144px) and (prefers-color-scheme: dark)" srcset="./assets/github-calendar-wide.svg">
     <source media="(max-width: 1144px)" srcset="./assets/github-calendar-wide-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-calendar.svg">
-    <img width="100%" src="./assets/github-calendar-light.svg" alt="Activity · 2 Jan 2026 – 1 Jan 2027. Today (1 Jan) 7 · Last 7 days 216 · 2027 to date 7 · Contributions 2,313 · Active days 160 of 365 (44%) · Daily average 6.3 · Busiest day 91 on 1 Sep 2026 · Commits 1,898 · Pull requests 133 · Issues opened 12 · Pull request reviews 0 · Repositories with commits 39 · External repositories contributed to 12 · Public contributions 2,107 · Private contributions 206 · Weekdays 1,694 (73.2%) · Weekends 619 (26.8%)">
+    <img width="100%" src="./assets/github-calendar-light.svg" alt="Activity · 2 Jan 2026 – 1 Jan 2027. Today (1 Jan) 8 · Last 7 days 217 · 2027 to date 8 · Contributions 2,314 · Active days 160 of 365 (44%) · Daily average 6.3 · Busiest day 91 on 1 Sep 2026 · Commits 1,899 · Pull requests 133 · Issues opened 12 · Pull request reviews 0 · Repositories with commits 39 · External repositories contributed to 12 · Public contributions 2,108 · Private contributions 206 · Weekdays 1,695 (73.2%) · Weekends 619 (26.8%)">
   </picture>
 </p>
 
@@ -187,7 +187,7 @@
     <source media="(max-width: 1144px) and (prefers-color-scheme: dark)" srcset="./assets/github-trends-wide.svg">
     <source media="(max-width: 1144px)" srcset="./assets/github-trends-wide-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-trends.svg">
-    <img width="100%" src="./assets/github-trends-light.svg" alt="Monthly contributions and change from the previous month. Feb 2026, 32 (—). Mar 2026, 90 (+181.2%). Apr 2026, 16 (-82.2%). May 2026, 10 (-37.5%). Jun 2026, 153 (+1430.0%). Jul 2026, 306 (+100.0%). Aug 2026, 475 (+55.2%). Sep 2026, 223 (-53.1%). Oct 2026, 79 (-64.6%). Nov 2026, 175 (+121.5%). Dec 2026, 712 (+306.9%). Jan 2027, 7 (To date)">
+    <img width="100%" src="./assets/github-trends-light.svg" alt="Monthly contributions and change from the previous month. Feb 2026, 32 (—). Mar 2026, 90 (+181.2%). Apr 2026, 16 (-82.2%). May 2026, 10 (-37.5%). Jun 2026, 153 (+1430.0%). Jul 2026, 306 (+100.0%). Aug 2026, 475 (+55.2%). Sep 2026, 223 (-53.1%). Oct 2026, 79 (-64.6%). Nov 2026, 175 (+121.5%). Dec 2026, 712 (+306.9%). Jan 2027, 8 (To date)">
   </picture>
 </p>
 
@@ -206,7 +206,7 @@
     <source media="(max-width: 1144px) and (prefers-color-scheme: dark)" srcset="./assets/github-contributions-wide.svg">
     <source media="(max-width: 1144px)" srcset="./assets/github-contributions-wide-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contributions.svg">
-    <img width="100%" src="./assets/github-contributions-light.svg" alt="Profile totals. Contributions 3,553 (since 13 Jul 2017) · Current streak 25 days (8 Dec 2026 – 1 Jan 2027) · Longest streak 31 days (5 Aug – 4 Sep 2026) · Commits 2,470 · Pull requests 161 · Repositories 238 · Non-fork repositories 194 · Followers 3 · Stars received 9 · Forks by others 8 · Watchers 148">
+    <img width="100%" src="./assets/github-contributions-light.svg" alt="Profile totals. Contributions 3,558 (since 13 Jul 2017) · Current streak 25 days (8 Dec 2026 – 1 Jan 2027) · Longest streak 31 days (5 Aug – 4 Sep 2026) · Commits 2,472 · Pull requests 162 · Repositories 238 · Non-fork repositories 194 · Followers 3 · Stars received 9 · Forks by others 9 · Watchers 148">
   </picture>
 </p>
 
@@ -229,6 +229,6 @@
   </picture>
 </p>
 
-<p align="center">Updated 01 Jan 2027 at 23:41 IST · Activity dates use UTC</p>
+<p align="center">Updated 02 Jan 2027 at 05:03 IST · Activity dates use UTC</p>
 
 <!-- metrics:end -->
