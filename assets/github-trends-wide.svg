@@ -76,10 +76,10 @@
 <rect x="109" y="559" width="350.00" height="8" rx="4" fill="#56d364" fill-opacity=".95"/>
 <path d="M24 584 L616 584" stroke="#30363d"/>
 <text x="24" y="610" text-anchor="start" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">Jan 2027</text>
-<text x="517" y="610" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">2</text>
+<text x="517" y="610" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="500" font-variant-numeric="tabular-nums">7</text>
 <text x="616" y="610" text-anchor="end" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" font-variant-numeric="tabular-nums">To date</text>
 <rect x="109" y="601" width="350" height="8" rx="4" fill="#30363d"/>
-<rect x="109" y="601" width="0.98" height="8" rx="4" fill="#56d364" fill-opacity=".55"/>
+<rect x="109" y="601" width="3.44" height="8" rx="4" fill="#56d364" fill-opacity=".55"/>
 <path d="M24 634 L616 634" stroke="#30363d"/>
 <text x="24" y="661" text-anchor="start" fill="#a4aeb9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" font-variant-numeric="tabular-nums">Change between the last two full months</text>
 <text x="616" y="661" text-anchor="end" fill="#f0f6fc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" font-variant-numeric="tabular-nums">Dec vs Nov   +306.9%</text>
